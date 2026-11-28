@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">BMW roundel logo</title>
+  <desc id="desc">Circular black, white and blue automotive roundel.</desc>
+  <defs>
+    <clipPath id="innerCircle"><circle cx="256" cy="256" r="145"/></clipPath>
+  </defs>
+  <!-- Outer black ring -->
+  <circle cx="256" cy="256" r="248" fill="#111111"/>
+  <!-- White lettering band -->
+  <circle cx="256" cy="256" r="190" fill="#ffffff"/>
+  <circle cx="256" cy="256" r="164" fill="#111111"/>
+  <!-- Blue and white quartered center -->
+  <g clip-path="url(#innerCircle)">
+    <rect x="111" y="111" width="290" height="290" fill="#ffffff"/>
+    <path d="M256 111 H401 V256 H256 Z" fill="#1766a5"/>
+    <path d="M111 256 H256 V401 H111 Z" fill="#1766a5"/>
+  </g>
+  <circle cx="256" cy="256" r="145" fill="none" stroke="#111111" stroke-width="10"/>
+  <!-- BMW lettering -->
+  <text x="256" y="111" text-anchor="middle" fill="#ffffff"
+        font-family="Arial, Helvetica, sans-serif" font-size="66" font-weight="700"
+        letter-spacing="3">BMW</text>
+</svg>
