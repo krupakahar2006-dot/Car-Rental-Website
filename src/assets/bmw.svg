@@ -1,23 +1,39 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
-  <title id="title">BMW roundel logo</title>
-  <desc id="desc">Circular black, white and blue automotive roundel.</desc>
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1000" viewBox="0 0 1000 1000">
   <defs>
-    <clipPath id="innerCircle"><circle cx="256" cy="256" r="145"/></clipPath>
+    <linearGradient id="chrome" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f7f7f7"/>
+      <stop offset=".22" stop-color="#777"/>
+      <stop offset=".48" stop-color="#f2f2f2"/>
+      <stop offset=".72" stop-color="#555"/>
+      <stop offset="1" stop-color="#dedede"/>
+    </linearGradient>
+    <linearGradient id="black" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#454545"/>
+      <stop offset=".45" stop-color="#080808"/>
+      <stop offset="1" stop-color="#202020"/>
+    </linearGradient>
+    <clipPath id="inner"><circle cx="500" cy="500" r="255"/></clipPath>
   </defs>
-  <!-- Outer black ring -->
-  <circle cx="256" cy="256" r="248" fill="#111111"/>
-  <!-- White lettering band -->
-  <circle cx="256" cy="256" r="190" fill="#ffffff"/>
-  <circle cx="256" cy="256" r="164" fill="#111111"/>
-  <!-- Blue and white quartered center -->
-  <g clip-path="url(#innerCircle)">
-    <rect x="111" y="111" width="290" height="290" fill="#ffffff"/>
-    <path d="M256 111 H401 V256 H256 Z" fill="#1766a5"/>
-    <path d="M111 256 H256 V401 H111 Z" fill="#1766a5"/>
+  <!-- metallic outer rim and black letter band -->
+  <circle cx="500" cy="500" r="475" fill="url(#chrome)"/>
+  <circle cx="500" cy="500" r="455" fill="url(#black)" stroke="#111" stroke-width="8"/>
+  <!-- inner silver rim -->
+  <circle cx="500" cy="500" r="270" fill="url(#chrome)"/>
+  <circle cx="500" cy="500" r="255" fill="#f4f4f4"/>
+  <!-- alternating blue and white quadrants -->
+  <g clip-path="url(#inner)">
+    <path d="M500 245 H755 V500 H500 Z" fill="#fff"/>
+    <path d="M500 500 H755 V755 H500 Z" fill="#1769d2"/>
+    <path d="M245 500 H500 V755 H245 Z" fill="#fff"/>
+    <path d="M245 245 H500 V500 H245 Z" fill="#1769d2"/>
   </g>
-  <circle cx="256" cy="256" r="145" fill="none" stroke="#111111" stroke-width="10"/>
+  <path d="M500 245 V755 M245 500 H755" stroke="#a7a7a7" stroke-width="12" fill="none"/>
+  <circle cx="500" cy="500" r="255" fill="none" stroke="#777" stroke-width="10"/>
   <!-- BMW lettering -->
-  <text x="256" y="111" text-anchor="middle" fill="#ffffff"
-        font-family="Arial, Helvetica, sans-serif" font-size="66" font-weight="700"
-        letter-spacing="3">BMW</text>
+  <g fill="#f4f4f4" stroke="#777" stroke-width="3" paint-order="stroke" font-family="Arial, Helvetica, sans-serif" font-weight="700" text-anchor="middle">
+    <text x="245" y="340" font-size="150" transform="rotate(-48 245 340)">B</text>
+    <text x="500" y="225" font-size="150">M</text>
+    <text x="755" y="340" font-size="150" transform="rotate(48 755 340)">W</text>
+  </g>
 </svg>
