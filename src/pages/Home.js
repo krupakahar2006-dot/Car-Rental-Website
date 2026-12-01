@@ -1,7 +1,6 @@
 import { Viewcar } from "../Component/Viewcar";
 import Navbar from "../Component/Navbar";
 import { Howtorent } from "../Component/Howtorent";
-import carpng from '../assets/carpng.png';
 import Footer from "../Component/Footer";
 import Whychooseus from "../Component/Whychooseus";
 import { Frequentlyquestions } from "../Component/Frequentlyquestions";
