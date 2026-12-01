@@ -56,7 +56,7 @@ export function CustomerReviews() {
         </h2>
 
         {/* Active Review Card */}
-        <div className="review-card">
+        <div className="review-card" key={activeReview.id}>
           <div className="avatar-wrapper">
             <img
               src={activeReview.avatar}
@@ -71,9 +71,8 @@ export function CustomerReviews() {
             {[1, 2, 3, 4, 5].map((star) => (
               <span
                 key={star}
-                className={`star-icon ${
-                  star <= activeReview.rating ? 'filled' : 'empty'
-                }`}
+                className={`star-icon ${star <= activeReview.rating ? 'filled' : 'empty'
+                  }`}
               >
                 ★
               </span>
@@ -88,9 +87,8 @@ export function CustomerReviews() {
           {reviewsData.map((review) => (
             <div
               key={review.id}
-              className={`reviewer-tab-card ${
-                activeId === review.id ? 'active' : ''
-              }`}
+              className={`reviewer-tab-card ${activeId === review.id ? 'active' : ''
+                }`}
               onClick={() => setActiveId(review.id)}
             >
               <img

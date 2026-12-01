@@ -89,7 +89,7 @@ body {
   margin-left: auto;
   padding-left: 50px;
   text-align: left;
-  
+
 }
 
 .hero-text h1 {
@@ -274,11 +274,7 @@ body {
 .field-icon {
   width: 20px;
   height: auto;
-}
-
-.Search-icon {
-  width: 45px;
-  height: auto;
+  cursor: pointer;
 }
 
 .field-input-box input,
@@ -293,8 +289,8 @@ body {
 }
 
 .booking-search-btn {
-  width: 52px;
-  height: 48px;
+  width: 50px;
+  height: 47px;
   background-color: #fdb713;
   color: #1a1a1a;
   border: none;
@@ -306,9 +302,23 @@ body {
   flex-shrink: 0;
 }
 
-.booking-search-btn:hover {
-  background-color: #e5a30d;
+.arrow_icon {
+  cursor: pointer;
 }
+
+.location-select {
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 14px;
+  color: #222222;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+
 
 /* ---------------- Brand Logos Section --------------------- */
 
@@ -343,6 +353,7 @@ body {
   opacity: 1;
   transform: scale(1.06);
 }
+
 
 /* ---------------- Why Choose Us --------------------- */
 
@@ -491,6 +502,7 @@ body {
   width: 18px;
   height: 18px;
   object-fit: contain;
+  transition: transform 0.3s ease;
 }
 
 .child-container {
@@ -498,6 +510,14 @@ body {
   grid-template-columns: repeat(3, 1fr);
   gap: 24px;
   width: 100%;
+}
+
+.blue-link:hover {
+  color: #f5b316;
+}
+
+.blue-link:hover .arrow-icon {
+  transform: translateX(10px);
 }
 
 .car-card {
@@ -625,14 +645,15 @@ body {
 .step-icon-svg {
   position: relative;
   z-index: 2;
-  width: 64px;
-  height: 64px;
+  width: 60px;
+  height: 60px;
   background-color: #ffffff;
   border-radius: 16px;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
   display: flex;
   align-items: center;
   justify-content: center;
+  margin: 20px 0 20px 20px;
 }
 
 .gold-text {
@@ -720,6 +741,39 @@ body {
   margin: 0;
 }
 
+.faq-answer {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.4s ease;
+  width: 100%;
+}
+
+.faq-answer p {
+  overflow: hidden;
+  font-size: 14px;
+  font-weight: 400;
+  color: #555555;
+  margin: 0;
+  padding-left: 36px;
+  line-height: 1.7;
+  opacity: 0;
+  transform: translateY(-8px);
+  transition:
+    opacity 0.3s ease,
+    transform 0.4s ease,
+    margin 0.4s ease;
+}
+
+.faq-answer.open {
+  grid-template-rows: 1fr;
+}
+
+.faq-answer.open p {
+  opacity: 1;
+  transform: translateY(0);
+  margin-top: 12px;
+}
+
 /* -------------------------- Customer Reviews -------------------------- */
 
 .reviews-section {
@@ -751,11 +805,13 @@ body {
 }
 
 .review-card {
-  background-color: #ffffff;
-  border: 1px solid #e5e7eb;
-  border-radius: 16px;
-  padding: 40px 32px;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03);
+  min-height: 420px;
+  height: 420px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.3s ease, transform 0.3s ease;
 }
 
 .avatar-wrapper {
@@ -805,7 +861,7 @@ body {
 
 .review-text {
   color: #555555;
-  font-size: 15px;
+  font-size: 14px;
   line-height: 1.9;
   max-width: 780px;
   width: 100%;
@@ -820,16 +876,20 @@ body {
 }
 
 .reviewer-tab-card {
-  background-color: #ffffff;
-  border: 1px solid #e5e7eb;
-  border-radius: 14px;
-  padding: 14px 16px;
+  width: 230px;
+  height: 90px;
+  min-height: 90px;
   display: flex;
-  align-items: center;
-  gap: 14px;
-  text-align: left;
+  padding: 12px 16px;
   cursor: pointer;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+  align-items: center;
+  box-sizing: border-box;
+  box-shadow: 0 2px 8px rgba(11, 11, 11, 0.04);
+  border-radius: 12px;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
 }
 
 .reviewer-tab-card.active {
@@ -838,12 +898,14 @@ body {
 }
 
 .tab-avatar {
-  width: 54px;
-  height: 54px;
-  border-radius: 50%;
+  width: 52px;
+  height: 52px;
+  min-width: 52px;
+  min-height: 52px;
   object-fit: cover;
-  flex-shrink: 0;
+  border-radius: 50%;
   filter: grayscale(100%);
+  transition: filter 0.3s ease, transform 0.3s ease;
 }
 
 .reviewer-tab-card.active .tab-avatar {
@@ -851,21 +913,43 @@ body {
 }
 
 .tab-info {
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
+  min-width: 0;
+  flex: 1;
 }
 
 .tab-name {
-  font-size: 15px;
-  font-weight: 700;
-  color: #1f2937;
-  margin-bottom: 4px;
+  margin: 0;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .tab-date {
-  font-size: 13px;
-  color: #6b7280;
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+
+.review-card .customer-avatar,
+.review-card .customer-name,
+.review-card .star-rating,
+.review-card .review-text {
+  animation: reviewChange 0.4s ease;
+}
+
+@keyframes reviewChange {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .reviewer-tab-card.active .tab-name,
@@ -948,6 +1032,8 @@ body {
   flex-direction: column;
   text-align: left;
   transition: transform 0.25s ease;
+  cursor: pointer;
+  text-decoration: none;
 }
 
 .magazine-card:hover {
@@ -1063,6 +1149,7 @@ body {
   font-weight: bold;
   color: #ffffff;
   margin: 0;
+  text-decoration: none;
 }
 
 .contact-divider {
@@ -1242,15 +1329,32 @@ body {
   .faq-container {
     flex-direction: column;
     align-items: center;
+    gap: 20px;
   }
 
   .question_img {
     width: 100%;
-    max-width: 400px;
+    max-width: 350px;
   }
 
   .main-question-container {
     width: 100%;
+  }
+
+  .question-container.card {
+    width: 100%;
+    padding: 16px;
+    cursor: pointer;
+  }
+
+  .faq-answer {
+    width: 100%;
+  }
+
+  .faq-answer p {
+    font-size: 14px;
+    line-height: 1.7;
+    padding-left: 36px;
   }
 
   .contact-divider {
@@ -1361,7 +1465,16 @@ body {
 
   .blue-link,
   .magazine-view-all {
-    position: static;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 16px;
+    font-weight: 700;
+    position: absolute;
+    right: 0;
+    text-decoration: none;
+    color: #2453f5;
+    transition: color 0.3s ease;
   }
 
   .child-container,
@@ -1419,5 +1532,719 @@ body {
   .price-row,
   .guarantee-row {
     font-size: 13px;
+  }
+}
+
+
+/* ================= RESPONSIVE DESIGN ================= */
+
+/* Common fixes */
+img,
+svg,
+video {
+  max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+  max-width: 100%;
+}
+
+.booking-form,
+.booking-top-row,
+.footer-middle,
+.footer-contact-box {
+  min-width: 0;
+}
+
+/* Laptop */
+@media (max-width: 1200px) {
+  .navbar,
+  .hero-container,
+  .booking-wrapper,
+  .brands-section,
+  .why-choose-section,
+  .viewcar-section,
+  .main-Container,
+  .faq-container,
+  .reviews-container,
+  .magazine-container,
+  .footer-card {
+    max-width: calc(100% - 48px);
+  }
+
+  .nav-links {
+    gap: 22px;
+  }
+
+  .hero-text {
+    padding-left: 24px;
+  }
+
+  .reviewer-tabs {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .reviewer-tab-card {
+    width: 100%;
+    min-width: 0;
+  }
+}
+
+/* Tablet */
+@media (max-width: 992px) {
+  .navbar {
+    width: 94%;
+    max-width: none;
+    min-height: 70px;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    padding: 10px 18px !important;
+  }
+
+  .nav-links {
+    gap: 16px;
+    justify-content: center;
+  }
+
+  .hero {
+    min-height: auto;
+    padding: 35px 0 100px;
+  }
+
+  .hero-container {
+    width: 92%;
+    max-width: none;
+    margin: 25px auto 0;
+    gap: 24px;
+  }
+
+  .hero-text {
+    width: 50%;
+    padding-left: 0;
+  }
+
+  .hero-text h1 {
+    font-size: clamp(30px, 4.5vw, 44px);
+  }
+
+  .booking-wrapper,
+  .brands-section,
+  .why-choose-section,
+  .viewcar-section,
+  .main-Container,
+  .faq-container,
+  .reviews-container,
+  .magazine-container,
+  .footer-card {
+    width: 92%;
+    max-width: none;
+  }
+
+  .booking-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: end;
+  }
+
+  .booking-field,
+  .booking-field.location-field {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .booking-search-btn {
+    width: 100%;
+  }
+
+  .why-cards-container {
+    width: 94%;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .child-container,
+  .magazine-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .filter-div {
+    height: auto;
+    min-height: 60px;
+    padding: 12px 0 42px;
+  }
+
+  .blue-link {
+    right: 0;
+    bottom: 0;
+    top: auto;
+  }
+
+  .main-Container {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 35px;
+  }
+
+  .steps-column {
+    width: 100%;
+    gap: 38px;
+  }
+
+  .car-column {
+    width: 100%;
+  }
+
+  .img-car {
+    max-width: 300px;
+  }
+
+  .faq-container {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .question_img {
+    width: min(100%, 360px);
+  }
+
+  .main-question-container {
+    width: 100%;
+  }
+
+  .review-card {
+    height: auto;
+    min-height: 0;
+    padding: 25px 12px;
+  }
+
+  .reviewer-tabs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .reviewer-tab-card {
+    width: 100%;
+  }
+
+  .magazine-view-all {
+    position: static;
+  }
+
+  .footer-card {
+    padding: 32px 28px 24px;
+  }
+
+  .contact-divider {
+    display: none;
+  }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .navbar {
+    width: 94%;
+    justify-content: center;
+    gap: 12px;
+    padding: 12px 14px !important;
+  }
+
+  .logo {
+    width: 125px;
+  }
+
+  .nav-links {
+    width: 100%;
+    gap: 12px 18px;
+    justify-content: center;
+    padding: 4px 0;
+  }
+
+  .nav-links a {
+    font-size: 14px;
+  }
+
+  .nav-btn {
+    margin: 0;
+  }
+
+  .hero {
+    padding: 24px 0 75px;
+    background-position: center;
+  }
+
+  .hero-container {
+    width: 92%;
+    flex-direction: column;
+    margin: 15px auto 0;
+    gap: 24px;
+    text-align: center;
+  }
+
+  .hero-text {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    text-align: center;
+  }
+
+  .hero-text h1 {
+    font-size: clamp(28px, 7vw, 40px);
+  }
+
+  .hero-text p {
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  .hero-image {
+    width: 85%;
+    max-width: 340px;
+    height: auto;
+  }
+
+  .hero-buttons {
+    justify-content: center;
+    gap: 10px;
+  }
+
+  /* Booking form */
+  .booking-wrapper {
+    width: 92%;
+    margin: -40px auto 28px;
+  }
+
+  .booking-card {
+    padding: 18px 14px;
+    border-radius: 15px;
+  }
+
+  .booking-top-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+  }
+
+  .booking-tabs {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .booking-tab {
+    width: 100%;
+    padding: 10px 12px;
+    font-size: 13px;
+  }
+
+  .booking-info-link {
+    text-align: center;
+    font-size: 13px;
+  }
+
+  .booking-form {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .booking-field,
+  .booking-field.location-field {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .field-input-box {
+    min-width: 0;
+  }
+
+  .field-input-box input,
+  .field-input-box select,
+  .location-select {
+    min-width: 0;
+    font-size: 13px;
+  }
+
+  .booking-search-btn {
+    width: 100%;
+    min-height: 48px;
+    margin-top: 2px;
+  }
+
+  /* Sections */
+  .brands-section,
+  .why-choose-section,
+  .viewcar-section,
+  .main-Container,
+  .faq-container,
+  .reviews-container,
+  .magazine-container {
+    width: 92%;
+    margin-top: 35px;
+    margin-bottom: 35px;
+  }
+
+  .brands-container {
+    justify-content: center;
+    gap: 18px 24px;
+  }
+
+  .brand-logo {
+    height: 34px;
+    max-width: 72px;
+  }
+
+  .about-banner {
+    min-height: 0;
+    padding: 32px 18px 85px;
+    background-position: center;
+  }
+
+  .why-cards-container {
+    width: 92%;
+    grid-template-columns: 1fr;
+    gap: 14px;
+    margin-top: -60px;
+  }
+
+  .why-feature-card {
+    padding: 22px 18px;
+  }
+
+  /* Car section */
+  .filter-div {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    padding: 0 0 38px;
+    margin-bottom: 18px;
+  }
+
+  .filter-buttons {
+    width: 100%;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .blue-link {
+    right: 50%;
+    bottom: 0;
+    transform: translateX(50%);
+    white-space: nowrap;
+    font-size: 14px;
+  }
+
+  .child-container,
+  .magazine-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .car-card {
+    padding: 16px;
+  }
+
+  .car-img {
+    height: 165px;
+  }
+
+  /* How to rent */
+  .main-Container {
+    gap: 28px;
+  }
+
+  .steps-column {
+    gap: 30px;
+  }
+
+  .step-card {
+    gap: 14px;
+  }
+
+  .icon-container {
+    width: 62px;
+    height: 62px;
+  }
+
+  .step-icon-svg {
+    width: 52px;
+    height: 52px;
+    margin: 16px 0 12px 12px;
+  }
+
+  .step-number-img {
+    height: 78px;
+    top: -25px;
+    left: -5px;
+  }
+
+  .step-text h3 {
+    font-size: 16px;
+  }
+
+  .step-text p {
+    font-size: 13px;
+  }
+
+  .img-car {
+    width: 85%;
+    max-width: 280px;
+  }
+
+  /* FAQ */
+  .faq-container {
+    gap: 22px;
+  }
+
+  .question_img {
+    width: 100%;
+    max-width: 300px;
+  }
+
+  .question-container.card {
+    width: 100%;
+    padding: 15px;
+    font-size: 14px;
+  }
+
+  .faq-answer p {
+    padding-left: 0;
+    font-size: 13px;
+  }
+
+  /* Reviews */
+  .reviews-section,
+  .magazine-section {
+    padding: 35px 0;
+  }
+
+  .review-card {
+    height: auto;
+    min-height: 0;
+    padding: 22px 12px;
+  }
+
+  .review-text {
+    font-size: 13px;
+    line-height: 1.7;
+  }
+
+  .reviewer-tabs {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .reviewer-tab-card {
+    width: 100%;
+    height: auto;
+    min-height: 76px;
+  }
+
+  /* Magazine */
+  .magazine-header {
+    position: static;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 22px;
+  }
+
+  .magazine-view-all {
+    position: static;
+    font-size: 14px;
+  }
+
+  .magazine-img-wrapper {
+    height: 190px;
+  }
+
+  /* Footer */
+  .footer-main {
+    padding: 25px 0;
+  }
+
+  .footer-card {
+    width: 92%;
+    padding: 22px 16px;
+  }
+
+  .footer-contact-box {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 16px;
+    gap: 18px;
+    margin-bottom: 28px;
+  }
+
+  .contact-item {
+    width: 100%;
+    flex: 1 1 auto;
+    gap: 12px;
+  }
+
+  .contact-item img {
+    width: 36px;
+    height: 36px;
+  }
+
+  .contact-value {
+    font-size: 14px;
+    overflow-wrap: anywhere;
+  }
+
+  .footer-middle {
+    flex-direction: column;
+    gap: 26px;
+  }
+
+  .footer-brand,
+  .footer-links,
+  .footer-newsletter {
+    width: 100%;
+    flex: 1 1 auto;
+  }
+
+  .footer-newsletter {
+    align-self: stretch;
+  }
+
+  .newsletter-form {
+    width: 100%;
+    max-width: none;
+  }
+
+  .footer-bottom {
+    flex-wrap: wrap;
+    line-height: 1.6;
+  }
+}
+
+/* Small mobile */
+@media (max-width: 480px) {
+  .navbar {
+    width: 96%;
+    padding: 10px 12px !important;
+  }
+
+  .nav-links {
+    gap: 10px 14px;
+  }
+
+  .nav-links a {
+    font-size: 12px;
+  }
+
+  .hero {
+    padding-bottom: 65px;
+  }
+
+  .hero-text h1 {
+    font-size: 28px;
+  }
+
+  .hero-text p {
+    font-size: 14px;
+  }
+
+  .btn-primary-yellow,
+  .btn-outline-white {
+    width: 100%;
+    padding: 11px 14px;
+    font-size: 14px;
+  }
+
+  .booking-wrapper {
+    width: 94%;
+  }
+
+  .booking-card {
+    padding: 15px 12px;
+  }
+
+  .field-label {
+    font-size: 12px;
+  }
+
+  .field-input-box {
+    height: 46px;
+    padding: 0 10px;
+  }
+
+  .field-icon {
+    width: 18px;
+  }
+
+  .about-banner {
+    padding: 28px 14px 78px;
+  }
+
+  .why-feature-card {
+    padding: 20px 15px;
+  }
+
+  .filter-buttons {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .filter-buttons button {
+    width: 100%;
+  }
+
+  .price-row,
+  .guarantee-row {
+    flex-wrap: wrap;
+    font-size: 12px;
+  }
+
+  .reviewer-tab-card {
+    padding: 10px 12px;
+  }
+
+  .tab-avatar {
+    width: 46px;
+    height: 46px;
+    min-width: 46px;
+    min-height: 46px;
+  }
+
+  .star-icon {
+    font-size: 20px;
+  }
+
+  .footer-card {
+    width: 94%;
+    padding: 20px 13px;
+  }
+
+  .newsletter-form button {
+    padding: 9px 12px;
+    font-size: 12px;
+  }
+}
+
+/* Very small mobile */
+@media (max-width: 360px) {
+  .nav-links {
+    gap: 8px 10px;
+  }
+
+  .nav-links a {
+    font-size: 11px;
+  }
+
+  .booking-tab {
+    font-size: 12px;
+  }
+
+  .field-input-box input,
+  .field-input-box select,
+  .location-select {
+    font-size: 12px;
+  }
+
+  .contact-item {
+    align-items: flex-start;
   }
 }

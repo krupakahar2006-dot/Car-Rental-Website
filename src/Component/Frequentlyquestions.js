@@ -59,11 +59,11 @@ export function Frequentlyquestions() {
                                     <img src={isOpen ? minus : add} alt="Toggle" />
                                     <p>{item.question}</p>
                                 </div>
-                                {isOpen && (
-                                    <p style={{ fontSize: "14px", fontWeight: "400", color: "#555555", marginTop: "12px", paddingLeft: "36px", lineHeight: "1.7" }}>
+                                <div className={`faq-answer ${isOpen ? "open" : ""}`}>
+                                    <p>
                                         {item.answer}
                                     </p>
-                                )}
+                                </div>
                             </div>
                         );
                     })}

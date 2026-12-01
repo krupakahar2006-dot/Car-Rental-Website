@@ -13,7 +13,7 @@ function Footer() {
                         <img src={contact} alt="Phone" />
                         <div className="contact-details">
                             <span className="contact-label">Contact Us</span>
-                            <p className="contact-value">0912-21326545</p>
+                            <a href="#contact" className="contact-value">0912-21326545</a>
                         </div>
                     </div>
 
@@ -23,7 +23,7 @@ function Footer() {
                         <img src={Email} alt="Email" />
                         <div className="contact-details">
                             <span className="contact-label">Email</span>
-                            <p className="contact-value">autorent@info.com</p>
+                            <a href="#email" className="contact-value">autorent@info.com</a>
                         </div>
                     </div>
 

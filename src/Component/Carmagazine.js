@@ -17,14 +17,15 @@ export function Carmagazine() {
                         </h2>
                     </div>
 
-                    <a href="#all-articles" className="magazine-view-all">
-                        View All <span><img src={arrowright} alt="Arrow" className="arrow-icon" /></span>
+                    <a href="#all-cars" className="blue-link">
+                        <span>View All</span>
+                        <img src={arrowright} alt="Arrow" className="arrow-icon" />
                     </a>
                 </div>
 
                 <div className="magazine-grid">
                     {/* Card 1 */}
-                    <div className="magazine-card">
+                    <a href="#article1" className="magazine-card">
                         <div className="magazine-img-wrapper">
                             <img
                                 src={article1}
@@ -48,10 +49,10 @@ export function Carmagazine() {
                                 </span>
                             </div>
                         </div>
-                    </div>
+                    </a>
 
                     {/* Card 2 */}
-                    <div className="magazine-card">
+                    <a href="#article2" className="magazine-card">
                         <div className="magazine-img-wrapper">
                             <img
                                 src={article2}
@@ -75,10 +76,10 @@ export function Carmagazine() {
                                 </span>
                             </div>
                         </div>
-                    </div>
+                    </a>
 
                     {/* Card 3 */}
-                    <div className="magazine-card">
+                    <a href="#article3"  className="magazine-card">
                         <div className="magazine-img-wrapper">
                             <img
                                 src={article3}
@@ -102,7 +103,7 @@ export function Carmagazine() {
                                 </span>
                             </div>
                         </div>
-                    </div>
+                    </a>
                 </div>
             </div>
         </section>
