@@ -7,6 +7,7 @@ import { Frequentlyquestions } from "../Component/Frequentlyquestions";
 import { CustomerReviews } from "../Component/CustomerReviews";
 import { Carmagazine } from "../Component/Carmagazine";
 import { Bookingsearchbar } from "../Component/Bookingsearchbar";
+import heroBackground from '../assets/background_img.png';
 
 import carBtnIcon from '../assets/Button_car.svg';
 import arrowBtnIcon from '../assets/Button_aroow.svg';
@@ -38,16 +39,31 @@ const brandLogos = [
 export function Home() {
   return (
     <div className="main">
-      <div className="hero">
+
+      <div
+        className="hero"
+        style={{
+          backgroundImage: `
+            linear-gradient(
+              rgba(0, 0, 0, 0.45),
+              rgba(0, 0, 0, 0.45)
+            ),
+            url(${heroBackground})
+          `,
+        }}
+      >
         <Navbar />
 
         <div className="hero-container">
+
           <div className="hero-text">
             <h1>
               AutoRent; Fast, <br />
               Easy & Affordable
             </h1>
+
             <p>Car rental service in the shortest possible time!</p>
+
             <div className="hero-buttons">
               <button type="button" className="btn-primary-yellow">
                 <img src={carBtnIcon} alt="" className="btn-icon" />
@@ -61,7 +77,7 @@ export function Home() {
           </div>
         </div>
       </div>
-
+      
       {/* Overlaps bottom edge of .hero */}
       <Bookingsearchbar />
 
@@ -86,6 +102,7 @@ export function Home() {
       <CustomerReviews />
       <Carmagazine />
       <Footer />
+
     </div>
   );
 }
