@@ -43,8 +43,6 @@ export function Home() {
         <Navbar />
 
         <div className="hero-container">
-          <img src={carpng} alt="AutoRent Car" className="hero-image" />
-
           <div className="hero-text">
             <h1>
               AutoRent; Fast, <br />

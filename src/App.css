@@ -69,10 +69,12 @@ body {
   min-height: 100vh;
   background-image:
     linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)),
-    url("./assets/background_img.png");
+    url("../src/assets/background_img.png");
+
   background-size: cover;
   background-position: center center;
   background-repeat: no-repeat;
+
   position: relative;
   padding-bottom: 120px;
 }
@@ -99,7 +101,7 @@ body {
   flex: 1;
   color: #ffffff;
   text-align: left;
-  margin:0px 0px 90px 50px;
+  margin: 0px 0px 90px 50px;
 }
 
 .hero-text h1 {
@@ -1014,7 +1016,7 @@ body {
   gap: 6px;
 }
 
-.meta-icon{
+.meta-icon {
   width: 20px;
   height: auto;
 }
@@ -1405,6 +1407,7 @@ body {
 
 /* Small Mobile (<= 480px) */
 @media (max-width: 480px) {
+
   .btn-primary-yellow,
   .btn-outline-white {
     width: 100%;
