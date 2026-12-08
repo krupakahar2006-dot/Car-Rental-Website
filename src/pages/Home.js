@@ -8,6 +8,7 @@ import { CustomerReviews } from "../Component/CustomerReviews";
 import { Carmagazine } from "../Component/Carmagazine";
 import { Bookingsearchbar } from "../Component/Bookingsearchbar";
 import heroBackground from '../assets/background_img.png';
+import '../styles/Hero.css';
 
 import carBtnIcon from '../assets/Button_car.svg';
 import arrowBtnIcon from '../assets/Button_aroow.svg';

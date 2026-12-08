@@ -1,0 +1,329 @@
+.hero {
+  min-height: 100vh;
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+  position: relative;
+  padding-bottom: 120px;
+}
+
+.hero-container {
+  width: 90%;
+  max-width: 1400px;
+  margin: 100px auto 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 0;
+}
+
+.hero-text {
+  width: 40%;
+  margin-left: auto;
+  padding-left: 50px;
+  text-align: left;
+
+}
+
+.hero-text h1 {
+  font-weight: 700;
+  color: #ffb400;
+  line-height: 1.25;
+  margin-bottom: 16px;
+  font-size: clamp(32px, 4vw, 52px);
+}
+
+.hero-text p {
+  font-size: clamp(15px, 1.5vw, 18px);
+  color: #f1f1f1;
+  margin-bottom: 28px;
+}
+
+.hero-buttons {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+
+}
+
+.btn-primary-yellow,
+.btn-outline-white {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border-radius: 4px;
+  font-size: 20px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  padding: 5px 14px;
+  overflow: hidden;
+}
+
+.btn-primary-yellow {
+  background-color: #ffb400;
+  color: #1a1a1a;
+  border: none;
+  font-weight: 600;
+  margin: 5px;
+}
+
+.btn-primary-yellow:hover {
+  background-color: #e09e00;
+}
+
+.btn-outline-white {
+  background-color: rgba(0, 0, 0, 0.35);
+  color: #ffffff;
+  border: 1.5px solid #ffffff;
+  font-weight: 500;
+}
+
+.btn-outline-white:hover {
+  background-color: #ffffff;
+  color: #1a1a1a;
+}
+
+.btn-outline-white:hover .btn-icon {
+  filter: invert(1);
+}
+
+.btn-icon {
+  width: 25px;
+  height: 25px;
+  object-fit: contain;
+}
+
+/* -------- LARGE DESKTOP (1921px - 2560px) -------- */
+
+@media (min-width: 1921px) and (max-width: 2560px) {
+
+  .hero {
+    padding-bottom: 150px;
+  }
+
+  .hero-container {
+    width: 88%;
+    max-width: 1900px;
+    margin: 130px auto 0;
+    padding: 30px 0;
+    gap: 50px;
+  }
+
+  .hero-text {
+    width: 42%;
+    padding-left: 70px;
+  }
+
+  .hero-text h1 {
+    font-size: clamp(56px, 3.2vw, 76px);
+    line-height: 1.2;
+    margin-bottom: 22px;
+  }
+
+  .hero-text p {
+    font-size: clamp(20px, 1.1vw, 25px);
+    line-height: 1.7;
+    margin-bottom: 36px;
+  }
+
+  .hero-buttons {
+    gap: 20px;
+  }
+
+  .btn-primary-yellow,
+  .btn-outline-white {
+    font-size: 22px;
+    padding: 14px 24px;
+    gap: 12px;
+  }
+
+  .btn-icon {
+    width: 28px;
+    height: 28px;
+  }
+}
+
+
+
+/* =====================================
+   UNIFIED RESPONSIVE MEDIA QUERIES
+   HERO SECTION
+===================================== */
+
+
+/* -------- TABLET (768px - 992px) -------- */
+
+@media (max-width: 992px) {
+
+  .hero {
+    min-height: auto;
+    padding-bottom: 80px;
+    background-position: center;
+  }
+
+  .hero-container {
+    width: 92%;
+    margin: 70px auto 0;
+    gap: 25px;
+  }
+
+  .hero-text {
+    width: 50%;
+    padding-left: 20px;
+  }
+
+  .hero-text h1 {
+    font-size: clamp(30px, 4vw, 42px);
+  }
+
+  .hero-text p {
+    font-size: 16px;
+  }
+
+  .hero-buttons {
+    gap: 12px;
+  }
+
+  .btn-primary-yellow,
+  .btn-outline-white {
+    padding: 11px 18px;
+    font-size: 14px;
+  }
+}
+
+
+/* -------- MOBILE (576px - 767px) -------- */
+
+@media (max-width: 767px) {
+
+  .hero {
+    min-height: auto;
+    padding-bottom: 60px;
+    background-position: center;
+  }
+
+  .hero-container {
+    width: 92%;
+    margin: 50px auto 0;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 25px;
+    padding: 15px 0;
+    text-align: center;
+  }
+
+  .hero-text {
+    width: 100%;
+    margin: 0 auto;
+    padding: 0;
+    text-align: center;
+  }
+
+  .hero-text h1 {
+    font-size: 36px;
+    line-height: 1.2;
+    text-align: center;
+  }
+
+  .hero-text p {
+    font-size: 15px;
+    line-height: 1.6;
+    margin-bottom: 20px;
+    text-align: center;
+  }
+
+  .hero-buttons {
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .btn-primary-yellow,
+  .btn-outline-white {
+    padding: 11px 18px;
+    font-size: 14px;
+  }
+}
+
+
+/* -------- SMALL MOBILE (Below 576px) -------- */
+
+@media (max-width: 575px) {
+
+  .hero {
+    min-height: auto;
+    padding-bottom: 45px;
+    background-position: center;
+  }
+
+  .hero-container {
+    width: 94%;
+    margin: 35px auto 0;
+    padding: 10px 0;
+    gap: 20px;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .hero-text {
+    width: 100%;
+    margin: 0 auto;
+    padding: 0;
+    text-align: center;
+  }
+
+  .hero-text h1 {
+    font-size: 30px;
+    line-height: 1.25;
+    margin-bottom: 12px;
+    text-align: center;
+  }
+
+  .hero-text p {
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 18px;
+    text-align: center;
+  }
+
+  .hero-buttons {
+    width: 100%;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .btn-primary-yellow,
+  .btn-outline-white {
+    width: 100%;
+    max-width: 300px;
+    padding: 12px 15px;
+    font-size: 14px;
+    margin: 0;
+  }
+
+  .btn-icon {
+    width: 18px;
+    height: 18px;
+  }
+
+}
+
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

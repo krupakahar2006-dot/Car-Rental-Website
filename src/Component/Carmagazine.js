@@ -4,6 +4,7 @@ import article3 from '../assets/article3.png';
 import clock from '../assets/clock.svg';
 import eyes from '../assets/eyes_icon.svg';
 import arrowright from '../assets/arrow-right.svg';
+import '../styles/Carmagazine.css';
 
 export function Carmagazine() {
     return (

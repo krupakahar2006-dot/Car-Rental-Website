@@ -1,0 +1,532 @@
+.booking-wrapper {
+  width: 90%;
+  max-width: 1140px;
+  margin: -75px auto 35px;
+  position: relative;
+  z-index: 10;
+}
+
+.booking-card {
+  background-color: #ffffff;
+  border-radius: 18px;
+  padding: 24px 28px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  border: 1px solid #eeeeee;
+}
+
+.booking-top-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.booking-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.booking-tab {
+  background-color: #ffffff;
+  color: #333333;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px; 
+  padding: 16px 24px;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.booking-tab.active {
+  background-color: #194bf0;
+  color: #ffffff;
+  border-color: #194bf0;
+}
+
+.booking-info-link {
+  color: #194bf0;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.booking-info-link:hover {
+  text-decoration: underline;
+}
+
+.booking-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.booking-field {
+  flex: 1 1 130px;
+  display: flex;
+  flex-direction: column;
+}
+
+.booking-field.location-field {
+  flex: 2 1 250px;
+}
+
+.field-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #333333;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.label-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border: 1px solid #555555;
+  border-radius: 50%;
+  font-size: 10px;
+}
+
+.field-input-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid #e2e2e2;
+  border-radius: 12px;
+  padding: 0 12px;
+  height: 48px;
+  background-color: #ffffff;
+}
+
+.field-icon {
+  width: 20px;
+  height: auto;
+  cursor: pointer;
+}
+
+.field-input-box input,
+.field-input-box select {
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 14px;
+  color: #222222;
+  font-family: inherit;
+}
+
+.booking-search-btn {
+  width: 50px;
+  height: 47px;
+  background-color: #fdb713;
+  color: #1a1a1a;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.arrow_icon {
+  cursor: pointer;
+}
+
+.location-select {
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 14px;
+  color: #222222;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+
+
+/* ---------------- Brand Logos Section --------------------- */
+
+.brands-section {
+  width: 90%;
+  max-width: 1140px;
+  margin: 25px auto 35px;
+  padding: 10px 0;
+}
+
+.brands-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+}
+
+.brand-logo {
+  height: 44px;
+  width: auto;
+  max-width: 85px;
+  object-fit: contain;
+  filter: grayscale(100%);
+  opacity: 0.55;
+  transition: all 0.25s ease;
+  cursor: pointer;
+}
+
+.brand-logo:hover {
+  filter: grayscale(0%);
+  opacity: 1;
+  transform: scale(1.06);
+}
+
+
+/* -------- LARGE DESKTOP (1921px - 2560px) -------- */
+
+@media (min-width: 1921px) and (max-width: 2560px) {
+
+  .booking-wrapper,
+  .brands-section {
+    width: 88%;
+    max-width: 1600px;
+  }
+
+  .booking-wrapper {
+    margin: -90px auto 45px;
+  }
+
+  .booking-card {
+    padding: 32px 38px;
+    border-radius: 22px;
+  }
+
+  .booking-top-row {
+    gap: 20px;
+    margin-bottom: 28px;
+  }
+
+  .booking-tabs {
+    gap: 14px;
+  }
+
+  .booking-tab {
+    padding: 18px 30px;
+    font-size: 17px;
+  }
+
+  .booking-info-link {
+    font-size: 16px;
+  }
+
+  .booking-form {
+    gap: 16px;
+  }
+
+  .booking-field {
+    flex-basis: 160px;
+  }
+
+  .booking-field.location-field {
+    flex-basis: 320px;
+  }
+
+  .field-label {
+    font-size: 15px;
+    margin-bottom: 10px;
+  }
+
+  .field-input-box {
+    height: 56px;
+    padding: 0 16px;
+    gap: 10px;
+  }
+
+  .field-icon {
+    width: 24px;
+  }
+
+  .field-input-box input,
+  .field-input-box select,
+  .location-select {
+    font-size: 16px;
+  }
+
+  .booking-search-btn {
+    width: 60px;
+    height: 55px;
+  }
+
+  .brands-section {
+    margin: 35px auto 45px;
+    padding: 14px 0;
+  }
+
+  .brands-container {
+    gap: 32px;
+  }
+
+  .brand-logo {
+    height: 52px;
+    max-width: 105px;
+  }
+}
+
+
+/* ==========================================
+   UNIFIED RESPONSIVE MEDIA QUERIES
+   BOOKING SEARCH BAR & BRAND LOGOS
+========================================== */
+
+
+/* -------- TABLET (Max 992px) -------- */
+
+@media (max-width: 992px) {
+
+  .booking-wrapper {
+    width: 92%;
+    margin: -60px auto 30px;
+  }
+
+  .booking-card {
+    padding: 22px;
+  }
+
+  .booking-top-row {
+    gap: 15px;
+  }
+
+  .booking-tabs {
+    gap: 8px;
+  }
+
+  .booking-tab {
+    padding: 13px 18px;
+    font-size: 14px;
+  }
+
+  .booking-form {
+    gap: 12px;
+  }
+
+  .booking-field {
+    flex: 1 1 200px;
+  }
+
+  .booking-field.location-field {
+    flex: 2 1 250px;
+  }
+
+  .field-input-box {
+    height: 46px;
+  }
+
+  .brands-section {
+    width: 92%;
+  }
+
+  .brands-container {
+    justify-content: center;
+    gap: 25px;
+  }
+
+  .brand-logo {
+    height: 40px;
+    max-width: 75px;
+  }
+}
+
+
+/* -------- MOBILE (Max 767px) -------- */
+
+@media (max-width: 767px) {
+
+  .booking-wrapper {
+    width: 94%;
+    margin: -45px auto 25px;
+  }
+
+  .booking-card {
+    padding: 18px;
+    border-radius: 15px;
+  }
+
+  .booking-top-row {
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 20px;
+  }
+
+  .booking-tabs {
+    width: 100%;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .booking-tab {
+    flex: 1;
+    padding: 12px 8px;
+    font-size: 13px;
+    text-align: center;
+  }
+
+  .booking-info-link {
+    font-size: 14px;
+    text-align: center;
+  }
+
+  .booking-form {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 15px;
+  }
+
+  .booking-field,
+  .booking-field.location-field {
+    width: 100%;
+    flex: 1 1 100%;
+  }
+
+  .field-label {
+    font-size: 13px;
+  }
+
+  .field-input-box {
+    width: 100%;
+    height: 48px;
+  }
+
+  .field-input-box input,
+  .field-input-box select,
+  .location-select {
+    font-size: 13px;
+  }
+
+  .booking-search-btn {
+    width: 100%;
+    height: 46px;
+  }
+
+  .brands-section {
+    width: 94%;
+    margin: 20px auto;
+  }
+
+  .brands-container {
+    justify-content: center;
+    gap: 20px;
+  }
+
+  .brand-logo {
+    height: 35px;
+    max-width: 65px;
+  }
+}
+
+
+/* -------- SMALL MOBILE (Max 575px) -------- */
+
+@media (max-width: 575px) {
+
+  .booking-wrapper {
+    width: 94%;
+    margin: -35px auto 20px;
+  }
+
+  .booking-card {
+    padding: 14px;
+    border-radius: 13px;
+  }
+
+  .booking-top-row {
+    gap: 15px;
+    margin-bottom: 18px;
+  }
+
+  .booking-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+
+  .booking-tab {
+    flex: 1 1 100%;
+    width: 100%;
+    padding: 12px 8px;
+    font-size: 13px;
+  }
+
+  .booking-info-link {
+    font-size: 13px;
+  }
+
+  .booking-form {
+    gap: 13px;
+  }
+
+  .field-label {
+    font-size: 12px;
+    margin-bottom: 7px;
+  }
+
+  .field-input-box {
+    height: 45px;
+    padding: 0 10px;
+    border-radius: 10px;
+  }
+
+  .field-icon {
+    width: 18px;
+  }
+
+  .field-input-box input,
+  .field-input-box select,
+  .location-select {
+    font-size: 12px;
+  }
+
+  .booking-search-btn {
+    height: 45px;
+    border-radius: 10px;
+  }
+
+  .brands-section {
+    width: 94%;
+    margin: 15px auto 25px;
+    padding: 5px 0;
+  }
+
+  .brands-container {
+    justify-content: center;
+    gap: 18px;
+  }
+
+  .brand-logo {
+    height: 30px;
+    max-width: 55px;
+  }
+
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

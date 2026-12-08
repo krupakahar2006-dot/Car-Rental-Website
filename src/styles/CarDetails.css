@@ -1,0 +1,1573 @@
+.car-details-page {
+    padding-top: 20px;
+    padding-bottom: 30px;
+}
+
+/* Common Card */
+.detail-card,
+.booking-card {
+    background: white;
+    border-radius: 10px;
+    padding: 14px;
+    margin-bottom: 12px;
+    box-shadow: 0 2px 10px rgba(5, 5, 5, 0.04);
+    font-size: 21px;
+}
+
+.title-line {
+    width: 100%;
+    height: 3px;
+    background: #e5e5e5;
+    margin-bottom: 10px;
+    position: relative;
+}
+
+.title-line span {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 80px;
+    height: 4px;
+    background: #ffc349;
+    border-radius: 10px;
+}
+
+/* Booking Form */
+.booking-card {
+    position: sticky;
+    top: 15px;
+}
+
+.booking-card h5 {
+    font-size: 16px;
+    margin-bottom: 10px;
+    font-weight: bold;
+}
+
+.booking-tabs {
+    display: flex;
+    gap: 5px;
+    margin-bottom: 12px;
+}
+
+.booking-tabs button {
+    flex: 1;
+    padding: 7px 4px;
+    border: 1px solid #ddd;
+    background: white;
+    font-size: 12px;
+    border-radius: 10px;
+}
+
+.booking-tabs button.active {
+    background: #2454e8;
+    color: white;
+}
+
+.booking-card label {
+    display: block;
+    font-size: 12px;
+    margin: 9px 0 5px;
+}
+
+.booking-card .form-control,
+.booking-card .form-select {
+    font-size: 12px;
+    padding: 7px 9px;
+}
+
+.booking-option {
+    display: flex;
+    gap: 10px;
+    margin: 10px 0;
+}
+
+.booking-option label {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12px;
+}
+
+.booking-btn {
+    width: 100%;
+    background: #2454e8;
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 5px;
+    margin-top: 10px;
+}
+
+/* Header */
+.car-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.car-header h5 {
+    font-size: 17px;
+    font-weight: bold;
+    margin: 0;
+}
+
+.car-header p {
+    font-size: 12px;
+    color: gray;
+    margin: 5px 0 0;
+}
+
+/* Car Gallery */
+.car-gallery {
+    text-align: center;
+}
+
+.main-car-img {
+    width: 100%;
+    height: 230px;
+    object-fit: contain;
+}
+
+
+.car-thumbnails {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+    width: 100%;
+    margin-top: 10px;
+}
+
+.car-thumbnails img {
+    width: 100%;
+    height: 135px;
+    object-fit: cover;
+    display: block;
+    border-radius: 8px;
+}
+
+
+/* Table */
+
+.coverage-row {
+    display: grid;
+    grid-template-columns: 40% 30% 30%;
+    align-items: center;
+    min-height: 62px;
+    border-bottom: 1px solid #e5e5e5;
+    font-size: 13px;
+    color: #222;
+}
+
+.coverage-row>div:nth-child(1) {
+    font-weight: 600;
+    text-align: left;
+}
+
+.coverage-row>div:nth-child(2),
+.coverage-row>div:nth-child(3) {
+    text-align: center;
+}
+
+.coverage-header {
+    font-size: 14px;
+    font-weight: 600;
+    min-height: 55px;
+}
+
+.insurance-option {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.insurance-option input {
+    width: 16px;
+    height: 16px;
+    accent-color: #2454e8;
+    cursor: pointer;
+}
+
+.last-row {
+    border-bottom: none;
+}
+
+/* Heading */
+
+.car-rating {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    white-space: nowrap;
+    margin-bottom: 10px;
+}
+
+.car-rating .star {
+    font-size: 21px;
+    line-height: 1;
+    font-weight: 400;
+}
+
+.car-rating .star.filled {
+    color: #f5b313;
+}
+
+.car-rating .star.empty {
+    color: #f5b313;
+}
+
+.specifications-title {
+    font-size: 21px;
+    font-weight: 700;
+    color: #333;
+    margin-bottom: 10px;
+}
+
+.car-header-divider {
+    width: 100%;
+    height: 4px;
+    background: #eeeeee;
+    margin: 28px 0 24px;
+    position: relative;
+}
+
+.car-header-divider span {
+    display: block;
+    width: 115px;
+    height: 5px;
+    background: #f5b313;
+    border-radius: 10px;
+    position: absolute;
+    left: 0;
+    top: -1px;
+}
+
+/* ---------------- Information Row ---------------- */
+.car-header {
+    width: 100%;
+    background: #ffffff;
+    border: 1px solid #eeeeee;
+    border-radius: 16px;
+    padding: 28px 30px 24px;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.05);
+}
+
+.car-header-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.car-header-title {
+    margin: 0;
+    color: #202020;
+    font-size: 36px;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+
+.car-header-info {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    flex-wrap: wrap;
+}
+
+.car-info-item {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: #4b4b4b;
+    font-size: 12px;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.car-main-div {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.car-main-div .coverage-title {
+    font-size: 21px;
+    margin-bottom: 8px;
+}
+
+/* Check box */
+
+.car-check {
+    width: 18px;
+    height: 18px;
+    border: 2px solid #777777;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    background: #ffffff;
+}
+
+.car-check i {
+    font-size: 15px;
+    font-weight: 700;
+    color: #333333;
+}
+
+
+/* ---------------- Specifications Section ---------------- */
+
+/* Specification Items */
+
+.specification-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 85px;
+}
+
+.specification-info h5 {
+    font-size: 18px;
+    color: #555555;
+    font-weight: 500;
+    margin-bottom: 4px;
+}
+
+.specification-info p {
+    font-size: 13px;
+    color: #999999;
+    margin: 0;
+}
+
+/* Specification Icons */
+
+.specification-icon {
+    width: 37px;
+    height: 37px;
+    min-width: 34px;
+    border: 2px solid #e5e5e5;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #888888;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+
+/* Features */
+.features-list {
+    row-gap: 12px;
+    margin-top: 12px;
+}
+
+.feature-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 50px;
+}
+
+.feature-icon {
+    width: 34px;
+    height: 34px;
+    min-width: 34px;
+    border: 2px solid #dedede;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.feature-icon img {
+    width: 25px;
+    height: 25px;
+    object-fit: contain;
+}
+
+.feature-item p {
+    font-size: 14px;
+    color: #555555;
+    margin: 0;
+    font-weight: 400;
+}
+
+/* About This Car */
+
+.ABOUT-title {
+    font-size: 17px;
+    font-weight: 600;
+    margin-bottom: 10px;
+    color: #696969;
+}
+
+.description {
+    color: #080808;
+    font-size: 12px;
+    line-height: 1.7;
+    text-align: justify;
+}
+
+/* Reviews */
+.review-box {
+    width: 100%;
+    border: 1px solid #e5e5e5;
+    border-radius: 22px;
+    padding: 25px 28px;
+    background: #ffffff;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.review-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.review-user {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.review-avatar img{
+    width: 56px;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.review-date {
+    font-size: 15px;
+    color: #888888;
+    font-weight: 400;
+}
+
+.review-rating {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.review-rating span {
+    font-size: 20px;
+    font-weight: 700;
+    color: #20212a;
+}
+
+.review-rating i {
+    font-size: 20px;
+    color: #ffc349;
+}
+
+.review-text {
+    font-size: 25px;
+    color: #20212a;
+    line-height: 1.5;
+    margin: 30px 0 5px;
+    font-weight: 400;
+}
+
+/* Review Hover */
+
+.review-box:hover {
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+}
+
+/* =====================================
+   SMOOTH ANIMATIONS & TRANSITIONS
+===================================== */
+
+
+/* Card hover */
+.detail-card:hover {
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+}
+
+/* Main car image */
+.main-car-img {
+    transition: transform 0.5s ease;
+}
+
+.car-gallery:hover .main-car-img {
+    transform: scale(1.035);
+}
+
+/* Car thumbnails */
+.car-thumbnails img {
+    cursor: pointer;
+    transition: transform 0.35s ease,
+        box-shadow 0.35s ease;
+}
+
+.car-thumbnails img:hover {
+    transform: translateY(-5px) scale(1.04);
+    box-shadow: 0 7px 15px rgba(0, 0, 0, 0.15);
+}
+
+/* Booking tabs */
+.booking-tabs button {
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+/* Booking button */
+.booking-btn {
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.booking-btn:hover {
+    background: #173dbb;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(36, 84, 232, 0.25);
+}
+
+.booking-btn:active {
+    transform: scale(0.97);
+}
+
+/* Form input transitions */
+.booking-card .form-control,
+.booking-card .form-select {
+    transition: border-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.booking-card .form-control:focus,
+.booking-card .form-select:focus {
+    border-color: #2454e8;
+    box-shadow: 0 0 0 3px rgba(36, 84, 232, 0.12);
+}
+
+/* Coverage table rows */
+.coverage-row {
+    transition: background 0.3s ease;
+}
+
+.coverage-row:not(.coverage-header):hover {
+    background: #f7f9ff;
+}
+
+/* Review box */
+.review-box {
+    transition: all 0.3s ease;
+}
+
+.review-box:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+}
+
+/* Rating stars */
+.car-rating .star {
+    transition: transform 0.25s ease;
+}
+
+.car-rating .star:hover {
+    transform: scale(1.25);
+}
+
+.review-box p {
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+
+/* =====================================================
+   UNIFIED RESPONSIVE MEDIA QUERIES
+   TABLET & MOBILE
+===================================================== */
+
+/* =========================================
+   LARGE DESKTOP / 2K & 4K SCREENS
+   2560px and above
+========================================= */
+@media screen and (min-width: 2560px) {
+
+    .car-details-page {
+        padding-top: 35px;
+        padding-bottom: 50px;
+    }
+
+    .detail-card,
+    .booking-card {
+        padding: 22px;
+        margin-bottom: 20px;
+        border-radius: 14px;
+        font-size: 25px;
+    }
+
+    .booking-card {
+        top: 25px;
+    }
+
+    .booking-card h5 {
+        font-size: 21px;
+        margin-bottom: 15px;
+    }
+
+    .booking-tabs {
+        gap: 8px;
+        margin-bottom: 18px;
+    }
+
+    .booking-tabs button {
+        padding: 11px 8px;
+        font-size: 16px;
+        border-radius: 12px;
+    }
+
+    .booking-card label {
+        font-size: 16px;
+        margin: 13px 0 7px;
+    }
+
+    .booking-card .form-control,
+    .booking-card .form-select {
+        font-size: 16px;
+        padding: 11px 14px;
+    }
+
+    .booking-option {
+        gap: 14px;
+        margin: 15px 0;
+    }
+
+    .booking-option label {
+        gap: 7px;
+        font-size: 15px;
+    }
+
+    .booking-btn {
+        padding: 16px;
+        font-size: 17px;
+        margin-top: 15px;
+    }
+
+    .car-header {
+        padding: 36px 40px 32px;
+        border-radius: 20px;
+    }
+
+    .car-header-top {
+        gap: 28px;
+    }
+
+    .car-header-title {
+        font-size: 46px;
+    }
+
+    .car-header-info {
+        gap: 24px;
+    }
+
+    .car-info-item {
+        gap: 9px;
+        font-size: 16px;
+    }
+
+    .car-main-div {
+        gap: 18px;
+    }
+
+    .car-main-div .coverage-title {
+        font-size: 27px;
+        margin-bottom: 12px;
+    }
+
+    .main-car-img {
+        height: 330px;
+    }
+
+    .car-thumbnails {
+        gap: 14px;
+        margin-top: 15px;
+    }
+
+    .car-thumbnails img {
+        height: 180px;
+        border-radius: 12px;
+    }
+
+    .coverage-row {
+        min-height: 78px;
+        font-size: 17px;
+    }
+
+    .coverage-header {
+        font-size: 18px;
+        min-height: 68px;
+    }
+
+    .insurance-option {
+        gap: 9px;
+        font-size: 16px;
+    }
+
+    .insurance-option input {
+        width: 20px;
+        height: 20px;
+    }
+
+    .car-rating {
+        gap: 5px;
+        margin-bottom: 14px;
+    }
+
+    .car-rating .star {
+        font-size: 27px;
+    }
+
+    .specifications-title {
+        font-size: 28px;
+        margin-bottom: 14px;
+    }
+
+    .car-header-divider {
+        height: 5px;
+        margin: 36px 0 30px;
+    }
+
+    .car-header-divider span {
+        width: 145px;
+        height: 6px;
+    }
+
+    .title-line {
+        height: 4px;
+        margin-bottom: 14px;
+    }
+
+    .title-line span {
+        width: 105px;
+        height: 5px;
+    }
+
+    .specification-item {
+        min-height: 110px;
+        gap: 14px;
+    }
+
+    .specification-info h5 {
+        font-size: 23px;
+        margin-bottom: 6px;
+    }
+
+    .specification-info p {
+        font-size: 17px;
+    }
+
+    .specification-icon {
+        width: 48px;
+        height: 48px;
+        min-width: 48px;
+        font-size: 31px;
+        border-radius: 10px;
+    }
+
+    .features-list {
+        row-gap: 17px;
+        margin-top: 17px;
+    }
+
+    .feature-item {
+        gap: 14px;
+        min-height: 65px;
+    }
+
+    .feature-icon {
+        width: 44px;
+        height: 44px;
+        min-width: 44px;
+        border-radius: 8px;
+    }
+
+    .feature-icon img {
+        width: 31px;
+        height: 31px;
+    }
+
+    .feature-item p {
+        font-size: 18px;
+    }
+
+    .ABOUT-title {
+        font-size: 23px;
+        margin-bottom: 14px;
+    }
+
+    .description {
+        font-size: 17px;
+        line-height: 1.8;
+    }
+
+    .review-box {
+        padding: 34px 38px;
+        border-radius: 26px;
+    }
+
+    .review-header {
+        gap: 20px;
+    }
+
+    .review-user {
+        gap: 14px;
+    }
+
+    .review-avatar img {
+        width: 70px;
+        height: 70px;
+    }
+
+    .review-date {
+        font-size: 19px;
+    }
+
+    .review-rating {
+        gap: 15px;
+    }
+
+    .review-rating span,
+    .review-rating i {
+        font-size: 26px;
+    }
+
+    .review-text {
+        font-size: 30px;
+        line-height: 1.6;
+        margin: 38px 0 8px;
+    }
+
+    .review-box p {
+        font-size: 17px;
+        line-height: 1.7;
+    }
+}
+
+
+/* ================================
+   TABLET (768px - 991px)
+================================ */
+
+@media (min-width: 768px) and (max-width: 991.98px) {
+
+    .car-details-page {
+        padding: 15px 10px 25px;
+    }
+
+    .detail-card,
+    .booking-card {
+        padding: 12px;
+        margin-bottom: 12px;
+    }
+
+    /* Booking Form */
+
+    .booking-card {
+        position: sticky;
+        top: 10px;
+    }
+
+    .booking-card h5 {
+        font-size: 15px;
+    }
+
+    .booking-tabs button {
+        font-size: 11px;
+        padding: 7px 3px;
+    }
+
+    .booking-card label {
+        font-size: 11px;
+    }
+
+    /* Car Header */
+
+    .car-header {
+        padding: 20px;
+    }
+
+    .car-header-title {
+        font-size: 28px;
+    }
+
+    .car-header-info {
+        gap: 12px;
+    }
+
+    .car-info-item {
+        font-size: 11px;
+    }
+
+    .car-main-div .coverage-title {
+        font-size: 19px;
+    }
+
+    /* Car Gallery */
+
+    .main-car-img {
+        height: 200px;
+    }
+
+    .car-thumbnails {
+        gap: 7px;
+    }
+
+    .car-thumbnails img {
+        height: 90px;
+    }
+
+    /* Coverage Options */
+
+    .coverage-row {
+        grid-template-columns: 38% 31% 31%;
+        font-size: 11px;
+        min-height: 55px;
+    }
+
+    .coverage-header {
+        font-size: 12px;
+    }
+
+    .insurance-option {
+        font-size: 10px;
+        gap: 4px;
+    }
+
+    /* Specifications */
+
+    .specification-item {
+        min-height: 75px;
+        gap: 8px;
+    }
+
+    .specification-info h5 {
+        font-size: 15px;
+    }
+
+    .specification-info p {
+        font-size: 12px;
+    }
+
+    .specification-icon {
+        width: 32px;
+        height: 32px;
+        min-width: 32px;
+    }
+
+    /* Features */
+
+    .feature-item {
+        gap: 7px;
+    }
+
+    .feature-item p {
+        font-size: 12px;
+    }
+
+    .feature-icon {
+        width: 30px;
+        height: 30px;
+        min-width: 30px;
+    }
+
+    /* About This Car */
+
+    .ABOUT-title {
+        font-size: 16px;
+    }
+
+    .description {
+        font-size: 12px;
+    }
+
+    /* Reviews */
+
+    .review-box {
+        padding: 18px;
+        border-radius: 16px;
+    }
+
+    .review-avatar img {
+        width: 55px;
+        height: 55px;
+        object-fit: cover;
+        border-radius: 10px;
+    }
+
+    .review-date {
+        font-size: 14px;
+    }
+
+    .review-rating span {
+        font-size: 22px;
+    }
+
+    .review-rating i {
+        font-size: 23px;
+    }
+
+    .review-text {
+        font-size: 16px;
+        margin-top: 22px;
+    }
+}
+
+
+/* ================================
+   MOBILE (576px - 767px)
+================================ */
+
+@media (min-width: 576px) and (max-width: 767.98px) {
+
+    .car-details-page {
+        padding: 12px 10px 20px;
+    }
+
+    .detail-card,
+    .booking-card {
+        padding: 13px;
+        margin-bottom: 12px;
+    }
+
+    /* Booking Form */
+
+    .booking-card {
+        position: static;
+    }
+
+    .booking-card h5 {
+        font-size: 16px;
+    }
+
+    .booking-card label {
+        font-size: 12px;
+    }
+
+    .booking-card .form-control,
+    .booking-card .form-select {
+        font-size: 12px;
+    }
+
+    /* Car Header */
+
+    .car-header {
+        padding: 18px;
+    }
+
+    .car-header-title {
+        font-size: 26px;
+    }
+
+    .car-header-info {
+        gap: 12px;
+    }
+
+    .car-info-item {
+        font-size: 11px;
+    }
+
+    /* Car Gallery */
+
+    .main-car-img {
+        height: 200px;
+    }
+
+    .car-thumbnails {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 7px;
+    }
+
+    .car-thumbnails img {
+        height: 85px;
+    }
+
+    /* Coverage Options */
+
+    .coverage-table {
+        width: 100%;
+        overflow-x: auto;
+    }
+
+    .coverage-row {
+        grid-template-columns: 38% 31% 31%;
+        min-width: 480px;
+        font-size: 12px;
+    }
+
+    .coverage-header {
+        font-size: 12px;
+    }
+
+    .insurance-option {
+        font-size: 11px;
+    }
+
+    /* Specifications */
+
+    .specifications-grid {
+        row-gap: 8px;
+    }
+
+    .specifications-grid > div {
+        width: 50%;
+    }
+
+    .specification-item {
+        min-height: 70px;
+    }
+
+    .specification-info h5 {
+        font-size: 16px;
+    }
+
+    .specification-info p {
+        font-size: 12px;
+    }
+
+    /* Features */
+
+    .features-list {
+        row-gap: 8px;
+    }
+
+    .features-list > div {
+        width: 50%;
+    }
+
+    .feature-item {
+        min-height: 42px;
+    }
+
+    .feature-item p {
+        font-size: 13px;
+    }
+
+    /* About This Car */
+
+    .ABOUT-title {
+        font-size: 16px;
+    }
+
+    .description {
+        font-size: 12px;
+        line-height: 1.6;
+    }
+
+    /* Reviews */
+
+    .review-box {
+        padding: 15px;
+        border-radius: 15px;
+    }
+
+    .review-header {
+        gap: 8px;
+    }
+
+    .review-user {
+        gap: 9px;
+    }
+
+    .review-avatar img {
+        width: 50px;
+        height: 50px;
+        object-fit: cover;
+        border-radius: 9px;
+    }
+
+    .review-date {
+        font-size: 13px;
+    }
+
+    .review-rating {
+        gap: 5px;
+    }
+
+    .review-rating span {
+        font-size: 22px;
+    }
+
+    .review-rating i {
+        font-size: 23px;
+    }
+
+    .review-text {
+        font-size: 15px;
+        margin-top: 20px;
+    }
+}
+
+
+/* ================================
+   SMALL MOBILE (Max 575px)
+================================ */
+
+@media (max-width: 575.98px) {
+
+    .car-details-page {
+        padding: 10px 8px 20px;
+    }
+
+    .detail-card,
+    .booking-card {
+        padding: 11px;
+        margin-bottom: 10px;
+        border-radius: 9px;
+    }
+
+    /* Booking Form */
+
+    .booking-card {
+        position: static;
+    }
+
+    .booking-card h5 {
+        font-size: 15px;
+    }
+
+    .booking-tabs {
+        gap: 5px;
+    }
+
+    .booking-tabs button {
+        font-size: 11px;
+        padding: 7px 3px;
+    }
+
+    .booking-card label {
+        font-size: 11px;
+    }
+
+    .booking-card .form-control,
+    .booking-card .form-select {
+        font-size: 11px;
+        padding: 7px;
+    }
+
+    .booking-option {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .booking-btn {
+        padding: 10px;
+        font-size: 13px;
+    }
+
+    /* Car Header */
+
+    .car-header {
+        padding: 14px;
+        border-radius: 10px;
+    }
+
+    .car-header-top {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .car-header-title {
+        font-size: 22px;
+    }
+
+    .car-header-info {
+        gap: 10px;
+    }
+
+    .car-info-item {
+        font-size: 10px;
+        white-space: normal;
+    }
+
+    .car-main-div {
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+
+    .car-main-div .coverage-title {
+        font-size: 18px;
+    }
+
+    .car-rating {
+        margin-bottom: 5px;
+    }
+
+    .car-rating .star {
+        font-size: 18px;
+    }
+
+    /* Car Header Divider */
+
+    .car-header-divider {
+        margin: 18px 0;
+    }
+
+    .car-header-title {
+        line-height: 1.3;
+    }
+
+    /* Car Gallery */
+
+    .main-car-img {
+        height: 175px;
+        object-fit: contain;
+    }
+
+    .car-thumbnails {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 5px;
+        margin-top: 8px;
+    }
+
+    .car-thumbnails img {
+        height: 58px;
+        border-radius: 5px;
+    }
+
+    /* Coverage Options */
+
+    .coverage-table {
+        width: 100%;
+        overflow-x: auto;
+    }
+
+    .coverage-row {
+        grid-template-columns: minmax(115px, 1.2fr) repeat(2, minmax(95px, 1fr));
+        min-width: 305px;
+        min-height: 50px;
+        font-size: 10px;
+    }
+
+    .coverage-header {
+        font-size: 10px;
+        min-height: 48px;
+    }
+
+    .insurance-option {
+        font-size: 9px;
+        gap: 3px;
+    }
+
+    .insurance-option input {
+        width: 13px;
+        height: 13px;
+    }
+
+    /* Specifications */
+
+    .specifications-grid {
+        row-gap: 5px;
+    }
+
+    .specifications-grid > div {
+        width: 50%;
+    }
+
+    .specification-item {
+        min-height: 65px;
+        gap: 7px;
+    }
+
+    .specification-icon {
+        width: 31px;
+        height: 31px;
+        min-width: 31px;
+        font-size: 19px;
+    }
+
+    .specification-info h5 {
+        font-size: 13px;
+        margin-bottom: 3px;
+    }
+
+    .specification-info p {
+        font-size: 11px;
+    }
+
+    /* Features */
+
+    .features-list {
+        row-gap: 5px;
+        margin-top: 8px;
+    }
+
+    .features-list > div {
+        width: 50%;
+    }
+
+    .feature-item {
+        gap: 7px;
+        min-height: 40px;
+    }
+
+    .feature-icon {
+        width: 27px;
+        height: 27px;
+        min-width: 27px;
+        border-width: 1px;
+    }
+
+    .feature-icon img {
+        width: 19px;
+        height: 19px;
+    }
+
+    .feature-item p {
+        font-size: 11px;
+    }
+
+    /* About This Car */
+
+    .ABOUT-title {
+        font-size: 15px;
+        margin-bottom: 8px;
+    }
+
+    .description {
+        font-size: 11px;
+        line-height: 1.6;
+        text-align: left;
+    }
+
+    /* Reviews */
+
+    .review-box {
+        padding: 12px;
+        border-radius: 12px;
+    }
+
+    .review-header {
+        align-items: center;
+        gap: 6px;
+    }
+
+    .review-user {
+        gap: 7px;
+    }
+
+    .review-avatar img {
+        width: 42px;
+        height: 42px;
+        object-fit: cover;
+        border-radius: 8px;
+    }
+
+    .review-date {
+        font-size: 11px;
+    }
+
+    .review-rating {
+        gap: 4px;
+    }
+
+    .review-rating span {
+        font-size: 19px;
+    }
+
+    .review-rating i {
+        font-size: 19px;
+    }
+
+    .review-text {
+        font-size: 13px;
+        line-height: 1.5;
+        margin: 17px 0 3px;
+    }
+
+    /* Common Heading */
+
+    .title-line {
+        margin-bottom: 9px;
+    }
+
+    .title-line span {
+        width: 65px;
+    }
+}
+
+
+/* ================================
+   VERY SMALL MOBILE (Max 359px)
+================================ */
+
+@media (max-width: 359.98px) {
+
+    .car-details-page {
+        padding-left: 6px;
+        padding-right: 6px;
+    }
+
+    .detail-card,
+    .booking-card {
+        padding: 9px;
+    }
+
+    .booking-tabs button {
+        font-size: 10px;
+    }
+
+    .car-header-title {
+        font-size: 19px;
+    }
+
+    .car-thumbnails {
+        gap: 4px;
+    }
+
+    .car-thumbnails img {
+        height: 48px;
+    }
+
+    .specifications-grid > div,
+    .features-list > div {
+        width: 100%;
+    }
+
+    .coverage-row {
+        min-width: 290px;
+    }
+
+    .review-box {
+        padding: 9px;
+    }
+
+    .review-date {
+        font-size: 10px;
+    }
+
+    .review-rating span {
+        font-size: 17px;
+    }
+
+    .review-rating i {
+        font-size: 17px;
+    }
+
+    .review-text-r {
+        font-size: 12px;
+    }
+}
+
+/* Accessibility: reduce motion */
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}

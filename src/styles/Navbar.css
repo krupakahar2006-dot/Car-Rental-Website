@@ -1,0 +1,279 @@
+
+.navbar-container {
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+}
+
+.navbar {
+    margin-top: 0 !important;
+    top: 0;
+}
+
+.navbar {
+  background-color: #ffffff;
+  min-height: 80px;
+  border-bottom-left-radius: 16px;
+  border-bottom-right-radius: 16px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 8px 10px !important;
+  box-sizing: border-box;
+}
+
+.logo {
+  width: 150px;
+  max-width: 100%;
+  height: auto;
+  padding: 6px 0;
+}
+
+.search-btn {
+  cursor: pointer;
+  width: 24px;
+  height: auto;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 32px;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #333333;
+  font-size: 15px;
+  font-weight: 500;
+  transition: color 0.3s;
+}
+
+.nav-links a:hover {
+  color: #ffb400;
+}
+
+.nav-btn {
+  margin: 5px 0;
+}
+
+.menu-checkbox,
+.hamburger {
+    display: none;
+}
+
+.nav-menu {
+    display: flex;
+    align-items: center;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+/* -------- LARGE DESKTOP (1921px to 2560px) -------- */
+
+@media (min-width: 1921px) and (max-width: 2560px) {
+
+  .navbar {
+    max-width: 1800px;
+    width: 90%;
+    min-height: 100px;
+    padding: 12px 30px !important;
+  }
+
+  .logo {
+    width: 180px;
+  }
+
+  .nav-links {
+    gap: 42px;
+  }
+
+  .nav-links a {
+    font-size: 18px;
+  }
+
+  .search-btn {
+    width: 28px;
+  }
+
+  .nav-btn {
+    font-size: 17px;
+    margin: 6px 0;
+  }
+}
+
+
+/* =================================
+   UNIFIED RESPONSIVE MEDIA QUERIES
+   TABLET & MOBILE
+================================= */
+
+
+/* -------- TABLET (Max 992px) -------- */
+
+@media (max-width: 992px) {
+
+    .navbar {
+        position: relative;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        width: 95%;
+    }
+
+    /* Logo */
+
+    .navbar > .logo {
+        order: 1;
+        width: 115px;
+    }
+
+    /* Hide checkbox */
+
+    .menu-checkbox {
+        display: none;
+    }
+
+    /* Hamburger */
+
+    .hamburger {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 6px;
+        padding: 8px;
+        cursor: pointer;
+        order: 2;
+        margin-left: auto;
+    }
+
+    .hamburger span {
+        width: 27px;
+        height: 3px;
+        background: #2452df;
+        border-radius: 5px;
+        transition: 0.3s ease;
+    }
+
+    /* Search image stays outside menu */
+
+    .navbar > .search-btn {
+        order: 3;
+        width: 23px;
+        margin: 0 5px;
+    }
+
+    /* Login button stays outside menu */
+
+    .navbar > .nav-btn {
+        order: 4;
+        width: auto;
+        margin: 0;
+        padding: 8px 12px;
+        font-size: 13px;
+    }
+
+    /* Only links inside dropdown */
+
+    .nav-menu {
+        display: none;
+        order: 5;
+        flex-basis: 100%;
+        width: 100%;
+        flex-direction: column;
+        align-items: center;
+        padding: 18px 10px;
+        margin-top: 10px;
+        background: #ffffff;
+        border-radius: 12px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.12);
+    }
+
+    /* Open menu */
+
+    .menu-checkbox:checked ~ .nav-menu {
+        display: flex;
+    }
+
+    /* Vertical links */
+
+    .nav-links {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        width: 100%;
+        gap: 18px;
+    }
+
+    .nav-links a {
+        display: block;
+        width: 100%;
+        text-align: center;
+        font-size: 15px;
+    }
+
+    /* Hamburger animation */
+
+    .menu-checkbox:checked + .hamburger span:nth-child(1) {
+        transform: translateY(9px) rotate(45deg);
+    }
+
+    .menu-checkbox:checked + .hamburger span:nth-child(2) {
+        opacity: 0;
+    }
+
+    .menu-checkbox:checked + .hamburger span:nth-child(3) {
+        transform: translateY(-9px) rotate(-45deg);
+    }
+}
+
+
+/* -------- SMALL MOBILE (Max 575px) -------- */
+
+@media (max-width: 575px) {
+
+ .navbar {
+        width: 96%;
+        gap: 5px;
+    }
+
+    .navbar > .logo {
+        width: 85px;
+    }
+
+    .hamburger {
+        padding: 6px;
+    }
+
+    .hamburger span {
+        width: 23px;
+    }
+
+    .navbar > .search-btn {
+        width: 20px;
+        margin: 0 3px;
+    }
+
+    .navbar > .nav-btn {
+        font-size: 11px;
+        padding: 7px 8px;
+    }
+
+    .nav-menu {
+        padding: 15px 10px;
+    }
+
+    .nav-links {
+        gap: 15px;
+    }
+}

@@ -1,0 +1,359 @@
+.magazine-section {
+  padding: 50px 0;
+}
+
+.magazine-container {
+  width: 90%;
+  max-width: 1140px;
+  margin: 0 auto;
+}
+
+.magazine-header {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 36px;
+}
+
+.magazine-heading-group {
+  text-align: center;
+}
+
+.magazine-subtitle {
+  color: #6c757d;
+  font-size: 16px;
+  letter-spacing: 0.5px;
+  margin-bottom: 6px;
+}
+
+.magazine-title {
+  font-size: 32px;
+  font-weight: 700;
+  color: #1f2937;
+  margin: 0;
+}
+
+.magazine-title span {
+  color: #f5b316;
+}
+
+.magazine-view-all {
+  position: absolute;
+  right: 0;
+  bottom: 4px;
+  text-decoration: none;
+  color: #1e40af;
+  font-size: 15px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.magazine-view-all:hover {
+  color: #f5b316;
+}
+
+.magazine-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.magazine-card {
+  background-color: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 16px;
+  padding: 16px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  transition: transform 0.25s ease;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.magazine-card:hover {
+  transform: translateY(-4px);
+}
+
+.magazine-img-wrapper {
+  width: 100%;
+  height: 190px;
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+
+.magazine-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.magazine-content {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 0 4px 4px;
+}
+
+.magazine-card-title {
+  font-size: 17px;
+  font-weight: 700;
+  color: #1f2937;
+  margin-bottom: 10px;
+}
+
+.magazine-card-desc {
+  font-size: 14px;
+  color: #6b7280;
+  line-height: 1.65;
+  margin-bottom: 16px;
+  flex: 1;
+}
+
+.magazine-meta {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  font-size: 13px;
+  color: #6b7280;
+}
+
+.meta-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.meta-icon {
+  width: 20px;
+  height: auto;
+}
+
+
+/* ========================================
+   UNIFIED RESPONSIVE MEDIA QUERIES
+   Tablet & Mobile
+======================================== */
+
+/* ========================================
+   LARGE DESKTOP: 2560px and above
+======================================== */
+@media screen and (min-width: 2560px) {
+  .magazine-section {
+    padding: 80px 0;
+  }
+
+  .magazine-container {
+    width: 85%;
+    max-width: 1800px;
+  }
+
+  .magazine-header {
+    margin-bottom: 50px;
+  }
+
+  .magazine-subtitle {
+    font-size: 20px;
+    margin-bottom: 10px;
+  }
+
+  .magazine-title {
+    font-size: 44px;
+  }
+
+  .magazine-view-all {
+    font-size: 18px;
+    gap: 8px;
+  }
+
+  .magazine-grid {
+    gap: 32px;
+  }
+
+  .magazine-card {
+    padding: 22px;
+    border-radius: 20px;
+  }
+
+  .magazine-img-wrapper {
+    height: 280px;
+    border-radius: 16px;
+    margin-bottom: 22px;
+  }
+
+  .magazine-content {
+    padding: 0 6px 6px;
+  }
+
+  .magazine-card-title {
+    font-size: 22px;
+    margin-bottom: 14px;
+  }
+
+  .magazine-card-desc {
+    font-size: 17px;
+    line-height: 1.75;
+    margin-bottom: 20px;
+  }
+
+  .magazine-meta {
+    gap: 22px;
+    font-size: 16px;
+  }
+
+  .meta-item {
+    gap: 8px;
+  }
+
+  .meta-icon {
+    width: 24px;
+  }
+}
+
+
+/* Tablet */
+@media (max-width: 991px) {
+
+  .magazine-section {
+    padding: 40px 0;
+  }
+
+  .magazine-container {
+    width: 92%;
+  }
+
+  .magazine-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+  }
+
+  .magazine-img-wrapper {
+    height: 180px;
+  }
+
+  .magazine-card {
+    padding: 14px;
+  }
+
+  .magazine-card-title {
+    font-size: 16px;
+  }
+
+  .magazine-card-desc {
+    font-size: 13px;
+  }
+
+}
+
+/* Mobile */
+@media (max-width: 767px) {
+
+  .magazine-section {
+    padding: 30px 0;
+  }
+
+  .magazine-container {
+    width: 92%;
+  }
+
+  .magazine-header {
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 25px;
+  }
+
+  .magazine-title {
+    font-size: 24px;
+  }
+
+  .magazine-view-all {
+    position: static;
+    font-size: 14px;
+  }
+
+  .magazine-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .magazine-card {
+    padding: 14px;
+  }
+
+  .magazine-img-wrapper {
+    height: 200px;
+    margin-bottom: 14px;
+  }
+
+  .magazine-card-title {
+    font-size: 16px;
+  }
+
+  .magazine-card-desc {
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  .magazine-meta {
+    gap: 12px;
+    font-size: 12px;
+    flex-wrap: wrap;
+  }
+
+}
+
+/* Small Mobile */
+@media (max-width: 480px) {
+
+  .magazine-container {
+    width: 94%;
+  }
+
+  .magazine-title {
+    font-size: 22px;
+  }
+
+  .magazine-subtitle {
+    font-size: 13px;
+  }
+
+  .magazine-grid {
+    gap: 15px;
+  }
+
+  .magazine-img-wrapper {
+    height: 180px;
+  }
+
+  .magazine-card {
+    padding: 12px;
+    border-radius: 12px;
+  }
+
+  .magazine-card-title {
+    font-size: 15px;
+  }
+
+  .magazine-card-desc {
+    font-size: 13px;
+  }
+
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

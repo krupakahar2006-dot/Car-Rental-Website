@@ -1,11 +1,12 @@
-import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import search from '../assets/search_yellow.svg'
 import clock from '../assets/clock.svg'
 import calendar from '../assets/calendar.svg'
 import aroow from '../assets/right-arrow-circle.svg'
+import '../styles/Bookingsearchbar.css'
+
 
 export function Bookingsearchbar() {
-    const [activeTab, setActiveTab] = useState('driver');
 
     return (
         <>
@@ -16,30 +17,27 @@ export function Bookingsearchbar() {
                         <div className="booking-tabs">
                             <button
                                 type="button"
-                                className={`booking-tab ${activeTab === 'driver' ? 'active' : ''}`}
-                                onClick={() => setActiveTab('driver')}
+                                className=""
                             >
                                 Car Rental with Driver
                             </button>
                             <button
                                 type="button"
-                                className={`booking-tab ${activeTab === 'self' ? 'active' : ''}`}
-                                onClick={() => setActiveTab('self')}
+                                className=""
                             >
                                 Self-Drive Car Rental
                             </button>
                             <button
                                 type="button"
-                                className={`booking-tab ${activeTab === 'wedding' ? 'active' : ''}`}
-                                onClick={() => setActiveTab('wedding')}
+                                className=""
                             >
                                 Wedding Car Rental
                             </button>
                         </div>
 
-                        <a href="#reservation-info" className="booking-info-link">
+                        <Link to="#reservation-info" className="booking-info-link">
                             More info about car reservation
-                        </a>
+                        </Link>
                     </div>
 
                     {/* Bottom Row: Search Inputs & Yellow Button */}
@@ -100,7 +98,6 @@ export function Bookingsearchbar() {
                         <button type="submit" className="booking-search-btn">
                             <img src={search} alt='search_icon' />
                         </button>
-
                     </form>
                 </div>
             </section>

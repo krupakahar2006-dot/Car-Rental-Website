@@ -1,0 +1,332 @@
+.main-Container {
+  width: 90%;
+  max-width: 1140px;
+  margin: 60px auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+}
+
+.steps-column {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 100px;
+}
+
+.step-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+}
+
+.icon-container {
+  position: relative;
+  flex-shrink: 0;
+  width: 72px;
+  height: 72px;
+}
+
+.step-number-img {
+  position: absolute;
+  top: -36px;
+  left: -8px;
+  height: 95px;
+  width: auto;
+  z-index: 1;
+  mix-blend-mode: multiply;
+}
+
+.step-icon-svg {
+  position: relative;
+  z-index: 2;
+  width: 60px;
+  height: 60px;
+  background-color: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 20px 0 20px 20px;
+}
+
+.gold-text {
+  color: #e5a91a;
+}
+
+.car-column {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.img-car {
+  width: 100%;
+  max-width: 340px;
+  height: auto;
+}
+
+.step-text h3 {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  color: #1f2937;
+}
+
+.step-text p {
+  font-size: 14px;
+  color: #666666;
+  line-height: 1.6;
+}
+
+/* ==========================================
+   LARGE DESKTOP (1921px - 2560px)
+   HOW TO RENT SECTION
+========================================== */
+
+@media (min-width: 1921px) and (max-width: 2560px) {
+  .main-Container {
+    width: 88%;
+    max-width: 1600px;
+    margin: 80px auto;
+    gap: 55px;
+  }
+
+  .steps-column {
+    gap: 115px;
+  }
+
+  .step-card {
+    gap: 24px;
+  }
+
+  .icon-container {
+    width: 86px;
+    height: 86px;
+  }
+
+  .step-number-img {
+    height: 112px;
+    top: -42px;
+    left: -10px;
+  }
+
+  .step-icon-svg {
+    width: 72px;
+    height: 72px;
+    margin: 24px 0 24px 24px;
+    border-radius: 18px;
+  }
+
+  .img-car {
+    max-width: 460px;
+  }
+
+  .step-text h3 {
+    font-size: 22px;
+    margin-bottom: 12px;
+  }
+
+  .step-text p {
+    font-size: 17px;
+    line-height: 1.7;
+  }
+}
+
+
+/* ==========================================
+   UNIFIED RESPONSIVE MEDIA QUERIES
+   HOW TO RENT SECTION
+========================================== */
+
+
+/* -------- TABLET (Max 992px) -------- */
+
+@media (max-width: 992px) {
+
+  .main-Container {
+    width: 94%;
+    margin: 45px auto;
+    gap: 25px;
+  }
+
+  .steps-column {
+    gap: 55px;
+  }
+
+  .step-card {
+    gap: 14px;
+  }
+
+  .icon-container {
+    width: 65px;
+    height: 65px;
+  }
+
+  .step-number-img {
+    height: 85px;
+    top: -30px;
+    left: -6px;
+  }
+
+  .step-icon-svg {
+    width: 55px;
+    height: 55px;
+    margin: 18px 0 15px 15px;
+  }
+
+  .car-column {
+    width: 100%;
+  }
+
+  .img-car {
+    max-width: 280px;
+  }
+
+  .step-text h3 {
+    font-size: 17px;
+  }
+
+  .step-text p {
+    font-size: 13px;
+  }
+}
+
+
+/* -------- MOBILE (Max 767px) -------- */
+
+@media (max-width: 767px) {
+
+  .main-Container {
+    width: 92%;
+    margin: 35px auto;
+    flex-direction: column;
+    align-items: center;
+    gap: 35px;
+  }
+
+  .steps-column {
+    width: 100%;
+    gap: 35px;
+  }
+
+  .step-card {
+    width: 100%;
+    align-items: flex-start;
+    gap: 15px;
+  }
+
+  .icon-container {
+    width: 60px;
+    height: 60px;
+  }
+
+  .step-number-img {
+    height: 78px;
+    top: -28px;
+    left: -5px;
+  }
+
+  .step-icon-svg {
+    width: 50px;
+    height: 50px;
+    margin: 15px 0 12px 12px;
+    border-radius: 12px;
+  }
+
+  .step-text {
+    flex: 1;
+  }
+
+  .step-text h3 {
+    font-size: 17px;
+    margin-bottom: 6px;
+  }
+
+  .step-text p {
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  .car-column {
+    width: 100%;
+  }
+
+  .img-car {
+    width: 90%;
+    max-width: 300px;
+  }
+}
+
+
+/* -------- SMALL MOBILE (Max 575px) -------- */
+
+@media (max-width: 575px) {
+
+  .main-Container {
+    width: 94%;
+    margin: 28px auto;
+    gap: 25px;
+  }
+
+  .steps-column {
+    gap: 28px;
+  }
+
+  .step-card {
+    gap: 12px;
+  }
+
+  .icon-container {
+    width: 52px;
+    height: 52px;
+  }
+
+  .step-number-img {
+    height: 68px;
+    top: -25px;
+    left: -5px;
+  }
+
+  .step-icon-svg {
+    width: 44px;
+    height: 44px;
+    margin: 12px 0 10px 10px;
+    border-radius: 10px;
+  }
+
+  .step-text h3 {
+    font-size: 15px;
+    margin-bottom: 5px;
+  }
+
+  .step-text p {
+    font-size: 12px;
+    line-height: 1.6;
+  }
+
+  .car-column {
+    width: 100%;
+  }
+
+  .img-car {
+    width: 100%;
+    max-width: 250px;
+  }
+
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

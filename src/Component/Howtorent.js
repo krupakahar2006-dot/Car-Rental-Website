@@ -7,6 +7,8 @@ import tow from '../assets/Two.png';
 import calendar_icon from '../assets/calendar_icon.svg';
 import four from '../assets/Four.png';
 import receive_icon from '../assets/receive_icon.svg';
+import '../styles/Howtorent.css';
+
 
 export function Howtorent() {
     return (

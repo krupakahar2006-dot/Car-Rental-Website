@@ -3,6 +3,8 @@ import Email from '../assets/Email_icon.svg'
 import Address from '../assets/Adress_icon.svg'
 import logo from '../assets/Logo_footer.png'
 import cc from '../assets/cc_logo.svg'
+import { Link } from 'react-router-dom';
+import '../styles/Footer.css'
 
 function Footer() {
     return (
@@ -50,9 +52,9 @@ function Footer() {
                     <div className="footer-links">
                         <h4>Quick Access</h4>
                         <div className='footer-style'>
-                            <a href="#faq">Frequently Asked Questions</a>
-                            <a href="#contact">Contact Us</a>
-                            <a href="#about">About Us</a>
+                            <Link to="#faq">Frequently Asked Questions</Link>
+                            <Link to="#contact">Contact Us</Link>
+                            <Link to="#about">About Us</Link>
                         </div>
                     </div>
 
