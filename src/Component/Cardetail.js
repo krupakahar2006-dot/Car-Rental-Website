@@ -436,7 +436,7 @@ export function Cardetail() {
 
                                     <div className="review-user">
                                         <div className="review-avatar">
-                                            <img src={Avtar}></img>
+                                            <img src={Avtar} alt="User avatar"></img>
                                         </div>
 
                                         <span className="review-date">
