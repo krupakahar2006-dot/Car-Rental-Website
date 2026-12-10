@@ -23,7 +23,7 @@ function Navbar() {
                     <span></span>
                     <span></span>
                 </label>
-                <img src={search} alt="Search" className="search-btn" />
+                
                 {/* Navigation */}
                 <div className="nav-menu">
                     <div className="nav-links">
@@ -34,6 +34,7 @@ function Navbar() {
                         <Link to="/car-details" className="navlink">Car Rental</Link>
                     </div>
                 </div>
+                <img src={search} alt="Search" className="search-btn" />
                 <Button className="nav-btn">
                     Login / Sign Up
                 </Button>

@@ -18,7 +18,7 @@ export function Carmagazine() {
                         </h2>
                     </div>
 
-                    <a href="#all-cars" className="blue-link">
+                    <a href="#Car-Magazin" className="blue-link">
                         <span>View All</span>
                         <img src={arrowright} alt="Arrow" className="arrow-icon" />
                     </a>
