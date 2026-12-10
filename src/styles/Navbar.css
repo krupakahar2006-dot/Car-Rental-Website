@@ -77,7 +77,15 @@
     gap: 20px;
 }
 
-/* -------- LARGE DESKTOP (1921px to 2560px) -------- */
+
+
+
+/* =================================
+  RESPONSIVE MEDIA QUERIES
+  TABLET & MOBILE
+================================= */
+
+/* ========== LARGE DESKTOP (1921px - 2560px) ======== */
 
 @media (min-width: 1921px) and (max-width: 2560px) {
 
@@ -110,16 +118,15 @@
   }
 }
 
+/* ====== TABLET (Max 992px) ====== */
 
-/* =================================
-   UNIFIED RESPONSIVE MEDIA QUERIES
-   TABLET & MOBILE
-================================= */
-
-
-/* -------- TABLET (Max 992px) -------- */
 
 @media (max-width: 992px) {
+
+     .navbar-container {
+        position: relative;
+        z-index: 1000;
+    }
 
     .navbar {
         position: relative;
@@ -129,6 +136,8 @@
         justify-content: space-between;
         gap: 10px;
         width: 95%;
+        z-index: 1000;
+        overflow: visible;
     }
 
     /* Logo */
@@ -186,17 +195,24 @@
     /* Only links inside dropdown */
 
     .nav-menu {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
         display: none;
         order: 5;
+        z-index: 1001;
         flex-basis: 100%;
         width: 100%;
+        max-height: calc(100vh - 140px);
+        overflow-y: auto;
         flex-direction: column;
         align-items: center;
-        padding: 18px 10px;
-        margin-top: 10px;
+        padding: 20px 15px;
+        margin-top: 8px;
         background: #ffffff;
         border-radius: 12px;
-        box-shadow: 0 5px 15px rgba(0,0,0,0.12);
+        box-shadow: 0 5px 20px rgba(0,0,0,0.15);
     }
 
     /* Open menu */
@@ -212,7 +228,7 @@
         flex-direction: column;
         align-items: center;
         width: 100%;
-        gap: 18px;
+        gap: 20px;
     }
 
     .nav-links a {
@@ -238,7 +254,7 @@
 }
 
 
-/* -------- SMALL MOBILE (Max 575px) -------- */
+/* ====== SMALL MOBILE (Max 575px) ====== */
 
 @media (max-width: 575px) {
 

@@ -12,8 +12,8 @@ export function Carmagazine() {
             <div className="magazine-container">
                 <div className="magazine-header">
                     <div className="magazine-heading-group">
-                        <p className="magazine-subtitle">OUR ARTICLES</p>
-                        <h2 className="magazine-title">
+                        <p className="viewcar-subtitle">OUR ARTICLES</p>
+                        <h2 className="viewcar-title">
                             <span>CAR</span> MAGAZINE
                         </h2>
                     </div>

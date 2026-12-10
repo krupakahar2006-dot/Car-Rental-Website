@@ -14,9 +14,9 @@ export function Howtorent() {
     return (
         <section className="mt-5">
             <div style={{ textAlign: "center", padding: "0 16px" }}>
-                <p className="reviews-subtitle">HOW TO BOOK ON THE WEBSITE</p>
-                <h2 style={{ color: "black", fontWeight: "700" }}>
-                    How to reserve a car on the <span style={{ color: "#FFC349" }}>AutoRent website?</span>
+                <p className="viewcar-subtitle">HOW TO BOOK ON THE WEBSITE</p>
+                <h2 className="viewcar-title">
+                    How to reserve a car on the <span>AutoRent website?</span>
                 </h2>
             </div>
 

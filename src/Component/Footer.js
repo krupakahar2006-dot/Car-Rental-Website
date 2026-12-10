@@ -43,7 +43,9 @@ function Footer() {
 
                 <div className="footer-middle">
                     <div className="footer-brand">
-                        <img src={logo} alt="AutoRent Logo" className="footer-logo" />
+                        <Link to="/">
+                            <img src={logo} alt="AutoRent Logo" className="footer-logo" />
+                        </Link>
                         <p className="footer-description">
                             AutoRent, with a customer-trust approach, by having the largest automotive fleet consisting of various zero-kilometer, economy to commercial cars across Iran, is ready to serve customers.
                         </p>

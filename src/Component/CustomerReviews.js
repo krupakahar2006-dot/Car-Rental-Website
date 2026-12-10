@@ -12,11 +12,11 @@ export function CustomerReviews() {
       <section className="reviews-section">
         <div className="reviews-container">
 
-          <p className="reviews-subtitle">
+          <p className="viewcar-subtitle">
             WHAT OUR CUSTOMERS HAVE SAID ABOUT US.
           </p>
 
-          <h2 className="reviews-title">
+          <h2 className="viewcar-title">
             Customer <span>Reviews</span>
           </h2>
 
@@ -38,7 +38,7 @@ export function CustomerReviews() {
                   Oldouz Bahavar
                 </h3>
 
-                <div className="star-rating" aria-label="4 out of 5 stars">
+                <div className="star-rating">
                   <span className="star-icon filled">★</span>
                   <span className="star-icon filled">★</span>
                   <span className="star-icon filled">★</span>
@@ -62,10 +62,9 @@ export function CustomerReviews() {
             {/* Reviewer tabs */}
             <div
               className="reviewer-tabs"
-              aria-label="Choose a customer review"
             >
 
-              <label className="reviewer-tab-card">
+              <button type="button" className="reviewer-tab-card">
                 <img
                   src={img1}
                   alt=""
@@ -79,9 +78,9 @@ export function CustomerReviews() {
                     January 16, 2021
                   </span>
                 </span>
-              </label>
+              </button>
 
-              <label className="reviewer-tab-card" htmlFor="review-2">
+              <button type="button" className="reviewer-tab-card">
                 <img
                   src={img2}
                   alt=""
@@ -95,9 +94,9 @@ export function CustomerReviews() {
                     January 17, 2002
                   </span>
                 </span>
-              </label>
+              </button>
 
-              <label className="reviewer-tab-card" htmlFor="review-3">
+              <button type="button" className="reviewer-tab-card">
                 <img
                   src={img3}
                   alt=""
@@ -111,9 +110,9 @@ export function CustomerReviews() {
                     January 17, 2002
                   </span>
                 </span>
-              </label>
+              </button>
 
-              <label className="reviewer-tab-card" htmlFor="review-4">
+              <button type="button" className="reviewer-tab-card">
                 <img
                   src={img4}
                   alt=""
@@ -127,7 +126,7 @@ export function CustomerReviews() {
                     January 17, 2002
                   </span>
                 </span>
-              </label>
+              </button>
 
             </div>
           </div>

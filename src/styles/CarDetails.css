@@ -50,16 +50,17 @@
     margin-bottom: 12px;
 }
 
-.booking-tabs button {
+.Car-Booking-Butoon{
     flex: 1;
     padding: 7px 4px;
     border: 1px solid #ddd;
     background: white;
     font-size: 12px;
     border-radius: 10px;
+    transition: all 0.2s ease-in-out;
 }
 
-.booking-tabs button.active {
+.Car-Booking-Butoon:hover{
     background: #2454e8;
     color: white;
 }
@@ -245,7 +246,8 @@
     top: -1px;
 }
 
-/* ---------------- Information Row ---------------- */
+/* ================= Information Row ============= */
+
 .car-header {
     width: 100%;
     background: #ffffff;
@@ -320,7 +322,7 @@
 }
 
 
-/* ---------------- Specifications Section ---------------- */
+/* ================= Specifications Section ================= */
 
 /* Specification Items */
 
@@ -361,7 +363,8 @@
 }
 
 
-/* Features */
+/* ===================== Features ============== */
+
 .features-list {
     row-gap: 12px;
     margin-top: 12px;
@@ -399,7 +402,7 @@
     font-weight: 400;
 }
 
-/* About This Car */
+/* ============ About This Car ===============*/
 
 .ABOUT-title {
     font-size: 17px;
@@ -415,7 +418,7 @@
     text-align: justify;
 }
 
-/* Reviews */
+/* ============ Reviews ===============*/
 .review-box {
     width: 100%;
     border: 1px solid #e5e5e5;
@@ -478,16 +481,9 @@
     font-weight: 400;
 }
 
-/* Review Hover */
-
 .review-box:hover {
     box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
 }
-
-/* =====================================
-   SMOOTH ANIMATIONS & TRANSITIONS
-===================================== */
-
 
 /* Card hover */
 .detail-card:hover {
@@ -584,15 +580,14 @@
 }
 
 
-/* =====================================================
-   UNIFIED RESPONSIVE MEDIA QUERIES
-   TABLET & MOBILE
-===================================================== */
+/* =================================
+  RESPONSIVE MEDIA QUERIES
+  TABLET & MOBILE
+================================= */
 
-/* =========================================
-   LARGE DESKTOP / 2K & 4K SCREENS
-   2560px and above
-========================================= */
+
+/* ========== LARGE DESKTOP (1921px - 2560px) ======== */
+
 @media screen and (min-width: 2560px) {
 
     .car-details-page {
@@ -856,9 +851,7 @@
 }
 
 
-/* ================================
-   TABLET (768px - 991px)
-================================ */
+/* ====== TABLET (Max 992px) ====== */
 
 @media (min-width: 768px) and (max-width: 991.98px) {
 
@@ -1025,9 +1018,7 @@
 }
 
 
-/* ================================
-   MOBILE (576px - 767px)
-================================ */
+/* ====== MOBILE (Max 767px) ====== */
 
 @media (min-width: 576px) and (max-width: 767.98px) {
 
@@ -1210,9 +1201,7 @@
 }
 
 
-/* ================================
-   SMALL MOBILE (Max 575px)
-================================ */
+/* ====== SMALL MOBILE (Max 575px) ====== */
 
 @media (max-width: 575.98px) {
 

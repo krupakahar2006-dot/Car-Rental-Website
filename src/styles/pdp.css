@@ -87,10 +87,13 @@ body {
     color: #ffc349;
 }
 
-/* =========================================
-   LARGE LAPTOPS / DESKTOP
-   992px - 1199px
-========================================= */
+/* =================================
+  RESPONSIVE MEDIA QUERIES
+  TABLET & MOBILE
+================================= */
+
+
+/* ========== LARGE DESKTOP (1921px - 2560px) ======== */
 
 @media (max-width: 1199.98px) {
     .hero-section {
@@ -102,35 +105,20 @@ body {
     }
 }
 
-/* =========================================
-   LARGE LAPTOPS / DESKTOP
-   992px - 1199px
-========================================= */
+/* ====== TABLET (Max 992px) ====== */
 
-@media (max-width: 1199.98px) {
-    .hero-section {
-        height: 460px;
-    }
-
-    .hero-content {
-        padding: 0 24px;
-    }
-}
-
-/* =========================================
-   TABLETS
-   768px - 991px
-========================================= */
 
 @media (max-width: 991.98px) {
     .hero-section {
         height: 390px;
         background-position: center center;
+        overflow: visible;
     }
 
     .hero-content {
         top: 55%;
         padding: 0 20px;
+        z-index: 1;
     }
 
     .hero-content h2 {
@@ -143,10 +131,7 @@ body {
     }
 }
 
-/* =========================================
-   MOBILE
-   576px - 767px
-========================================= */
+/* ====== MOBILE (Max 767px) ====== */
 
 @media (max-width: 767.98px) {
     .hero-section {
@@ -193,10 +178,7 @@ body {
     }
 }
 
-/* =========================================
-   SMALL MOBILE
-   360px - 575px
-========================================= */
+/* ====== SMALL MOBILE (Max 575px) ====== */
 
 @media (max-width: 575.98px) {
     .hero-section {

@@ -20,41 +20,6 @@
   text-align: center;
 }
 
-.magazine-subtitle {
-  color: #6c757d;
-  font-size: 16px;
-  letter-spacing: 0.5px;
-  margin-bottom: 6px;
-}
-
-.magazine-title {
-  font-size: 32px;
-  font-weight: 700;
-  color: #1f2937;
-  margin: 0;
-}
-
-.magazine-title span {
-  color: #f5b316;
-}
-
-.magazine-view-all {
-  position: absolute;
-  right: 0;
-  bottom: 4px;
-  text-decoration: none;
-  color: #1e40af;
-  font-size: 15px;
-  font-weight: 700;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.magazine-view-all:hover {
-  color: #f5b316;
-}
-
 .magazine-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -136,14 +101,14 @@
 }
 
 
-/* ========================================
-   UNIFIED RESPONSIVE MEDIA QUERIES
-   Tablet & Mobile
-======================================== */
+/* =================================
+  RESPONSIVE MEDIA QUERIES
+  TABLET & MOBILE
+================================= */
 
-/* ========================================
-   LARGE DESKTOP: 2560px and above
-======================================== */
+
+/* ========== LARGE DESKTOP (1921px - 2560px) ======== */
+
 @media screen and (min-width: 2560px) {
   .magazine-section {
     padding: 80px 0;
@@ -217,7 +182,9 @@
 }
 
 
-/* Tablet */
+/* ====== TABLET (Max 992px) ====== */
+
+
 @media (max-width: 991px) {
 
   .magazine-section {
@@ -251,7 +218,7 @@
 
 }
 
-/* Mobile */
+/* ====== MOBILE (Max 767px) ====== */
 @media (max-width: 767px) {
 
   .magazine-section {
@@ -308,7 +275,9 @@
 
 }
 
-/* Small Mobile */
+/* ====== SMALL MOBILE (Max 575px) ====== */
+
+
 @media (max-width: 480px) {
 
   .magazine-container {

@@ -8,8 +8,10 @@ function Navbar() {
     return (
         <div className="navbar-container">
             <nav className="navbar">
-                <img src={logo} alt="AutoRent Logo" className="logo" />
-
+                <Link to="/">
+                    <img src={logo} alt="AutoRent Logo" className="logo" />
+                </Link>
+                
                 <input
                     type="checkbox"
                     id="menu-toggle"

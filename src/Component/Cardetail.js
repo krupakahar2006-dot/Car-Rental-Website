@@ -31,8 +31,8 @@ export function Cardetail() {
                             <h5>Reservation Details</h5>
 
                             <div className="booking-tabs">
-                                <button className="active">Daily Rental</button>
-                                <button>Monthly Rental</button>
+                                <button className="Car-Booking-Butoon">Daily Rental</button>
+                                <button className="Car-Booking-Butoon">Monthly Rental</button>
                             </div>
 
                             <label>Pickup Location</label>
@@ -459,8 +459,6 @@ export function Cardetail() {
                             </div>
 
                         </div>
-
-
                     </div>
                 </div>
             </div>

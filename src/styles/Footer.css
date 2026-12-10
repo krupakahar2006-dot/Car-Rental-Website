@@ -181,15 +181,14 @@
 
 
 
-/* ========================================
-   UNIFIED RESPONSIVE MEDIA QUERIES
-   Tablet & Mobile
-======================================== */
+/* =================================
+  RESPONSIVE MEDIA QUERIES
+  TABLET & MOBILE
+================================= */
 
 
-/* ========================================
-   LARGE DESKTOP: 1921px to 2560px+
-======================================== */
+/* ========== LARGE DESKTOP (1921px - 2560px) ======== */
+
 @media screen and (min-width: 1921px) {
   .footer-main {
     padding: 60px 0;
@@ -302,7 +301,9 @@
   }
 }
 
-/* Tablet */
+/* ====== TABLET (Max 992px) ====== */
+
+
 @media (max-width: 991px) {
 
   .footer-main {
@@ -346,7 +347,7 @@
 
 }
 
-/* Mobile */
+/* ====== MOBILE (Max 767px) ====== */
 @media (max-width: 767px) {
 
   .footer-main {
@@ -445,7 +446,9 @@
 
 }
 
-/* Small Mobile */
+/* ====== SMALL MOBILE (Max 575px) ====== */
+
+
 @media (max-width: 480px) {
 
   .footer-card {

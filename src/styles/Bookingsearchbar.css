@@ -29,11 +29,29 @@
   gap: 10px;
 }
 
+.booking-button {
+  background-color: #ffffff;
+  color: #1f2937;
+  border: 1px solid #d1d5db;
+  border-radius: 99px;
+  padding: 10px 24px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+  white-space: nowrap;
+}
+
+.booking-tabs button:hover {
+  background-color: #194bf0;
+  color: #fafbfe;
+}
+
 .booking-tab {
   background-color: #ffffff;
   color: #333333;
   border: 1px solid #e0e0e0;
-  border-radius: 8px; 
+  border-radius: 8px;
   padding: 16px 24px;
   font-size: 15px;
   font-weight: 500;
@@ -138,6 +156,15 @@
   flex-shrink: 0;
 }
 
+
+
+.search-btn-text {
+  display: none;
+  font-size: 15px;
+  font-weight: 600;
+  color: #1a1a1a;
+}
+
 .arrow_icon {
   cursor: pointer;
 }
@@ -156,7 +183,7 @@
 
 
 
-/* ---------------- Brand Logos Section --------------------- */
+/* ================= Brand Logos Section ================== */
 
 .brands-section {
   width: 90%;
@@ -190,8 +217,13 @@
   transform: scale(1.06);
 }
 
+/* =================================
+  RESPONSIVE MEDIA QUERIES
+  TABLET & MOBILE
+================================= */
 
-/* -------- LARGE DESKTOP (1921px - 2560px) -------- */
+
+/* ========== LARGE DESKTOP (1921px - 2560px) ======== */
 
 @media (min-width: 1921px) and (max-width: 2560px) {
 
@@ -281,14 +313,7 @@
   }
 }
 
-
-/* ==========================================
-   UNIFIED RESPONSIVE MEDIA QUERIES
-   BOOKING SEARCH BAR & BRAND LOGOS
-========================================== */
-
-
-/* -------- TABLET (Max 992px) -------- */
+/* ====== TABLET (Max 992px) ====== */
 
 @media (max-width: 992px) {
 
@@ -346,7 +371,7 @@
 }
 
 
-/* -------- MOBILE (Max 767px) -------- */
+/* ====== MOBILE (Max 767px) ====== */
 
 @media (max-width: 767px) {
 
@@ -418,6 +443,14 @@
     height: 46px;
   }
 
+  .search-btn-icon {
+    display: none;
+  }
+
+  .search-btn-text {
+    display: inline; 
+  }
+
   .brands-section {
     width: 94%;
     margin: 20px auto;
@@ -435,7 +468,7 @@
 }
 
 
-/* -------- SMALL MOBILE (Max 575px) -------- */
+/* ====== SMALL MOBILE (Max 575px) ====== */
 
 @media (max-width: 575px) {
 
@@ -520,13 +553,13 @@
 }
 
 @keyframes fadeUp {
-    from {
-        opacity: 0;
-        transform: translateY(25px);
-    }
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
 
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }

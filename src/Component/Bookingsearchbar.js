@@ -17,19 +17,19 @@ export function Bookingsearchbar() {
                         <div className="booking-tabs">
                             <button
                                 type="button"
-                                className=""
+                                className="booking-button"
                             >
                                 Car Rental with Driver
                             </button>
                             <button
                                 type="button"
-                                className=""
+                                className="booking-button"
                             >
                                 Self-Drive Car Rental
                             </button>
                             <button
                                 type="button"
-                                className=""
+                                className="booking-button"
                             >
                                 Wedding Car Rental
                             </button>
@@ -96,7 +96,8 @@ export function Bookingsearchbar() {
                         </div>
 
                         <button type="submit" className="booking-search-btn">
-                            <img src={search} alt='search_icon' />
+                            <img src={search} alt='search_icon' className='search-btn-icon'/>
+                            <span className="search-btn-text">Search</span>
                         </button>
                     </form>
                 </div>
