@@ -172,10 +172,22 @@
         width: 92%;
         gap: 24px;
         margin: 40px auto;
+        align-items: flex-start;
     }
 
     .question_img {
-        width: 280px;
+        width: 343px;
+        height: auto;
+        max-width: 100%;
+        object-fit: cover;
+        align-self: flex-start;
+        flex-shrink: 0;
+    }
+
+     .main-question-container {
+        flex: 1;
+        min-width: 0;
+        align-self: flex-start;
     }
 
     .question-container.card {

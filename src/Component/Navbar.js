@@ -1,3 +1,4 @@
+
 import { Link } from 'react-router-dom';
 import Button from 'react-bootstrap/Button';
 import logo from "../assets/Logo.png";
@@ -9,22 +10,19 @@ function Navbar() {
         <div className="navbar-container">
             <nav className="navbar">
                 <Link to="/">
-                    <img src={logo} alt="AutoRent Logo" className="logo" />
+                    <img className="logo" src={logo} />
                 </Link>
-                
-                <input
-                    type="checkbox"
-                    id="menu-toggle"
-                    className="menu-checkbox"
-                />
+
+                <input type="checkbox" id="menu-toggle"
+                    className="menu-checkbox" />
 
                 <label htmlFor="menu-toggle" className="hamburger">
                     <span></span>
                     <span></span>
                     <span></span>
                 </label>
-                
-                {/* Navigation */}
+
+                {/* Only links inside dropdown */}
                 <div className="nav-menu">
                     <div className="nav-links">
                         <Link to="/Contactus" className="navlink">Contact us</Link>
@@ -34,10 +32,17 @@ function Navbar() {
                         <Link to="/car-details" className="navlink">Car Rental</Link>
                     </div>
                 </div>
-                <img src={search} alt="Search" className="search-btn" />
-                <Button className="nav-btn">
-                    Login / Sign Up
-                </Button>
+
+                {/* Outside dropdown */}
+                <form className="search-form">
+                    <input className="search-input" placeholder="Search..." />
+                    <button className="search-btn">
+                        <img src={search} />
+                    </button>
+                </form>
+
+                <Button className="nav-btn">Login</Button>
+
             </nav>
         </div>
     );
