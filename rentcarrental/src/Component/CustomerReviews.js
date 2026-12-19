@@ -1,111 +1,174 @@
-import { useState } from 'react';
-import profile from '../assets/img.png';
-import img1 from '../assets/img1.png';
-import img2 from '../assets/img2.png';
-import img3 from '../assets/img3.png';
-import img4 from '../assets/img4.png';
+import { useEffect, useState } from "react";
+import "../styles/Customer_reviews.css";
+import img from '../assets/img.png'
+import img1 from '../assets/img1.png'
+import img2 from '../assets/img2.png'
+import img3 from '../assets/img3.png'
+import img4 from '../assets/img4.png'
+import { getReviews } from '../services/api';
 
-const reviewsData = [
+const avatarMap = {
+  'img.png': img,
+  'img1.png': img1,
+  'img2.png': img2,
+  'img3.png': img3,
+  'img4.png': img4,
+};
+
+const fallbackReviews = [
   {
     id: 1,
     name: 'Mohammad Javad Amini',
-    date: 'January 16, 2021',
-    avatar: img1,
+    date: 'January 16, 2025',
     rating: 5,
-    text: 'Great experience renting a car from AutoRent! The vehicle was spotless, delivered right on time, and the customer support team guided me through every step smoothly.',
+    avatar: 'img1.png',
+    tabAvatar: 'img1.png',
+    text: 'Booking with AutoRent was smooth from start to finish. The car arrived spotless and right on schedule, and the support team answered every question promptly.',
   },
   {
     id: 2,
     name: 'Farzaneh Heydari',
-    date: 'January 17, 2002',
-    avatar: img2,
+    date: 'February 02, 2025',
     rating: 5,
-    text: 'Very fair pricing and transparent rental conditions with no hidden fees. I rented an SUV for a family trip and everything went effortlessly from booking to return.',
+    avatar: 'img2.png',
+    tabAvatar: 'img2.png',
+    text: 'Great fleet selection and very transparent pricing with no hidden fees. I rented an SUV for our family trip and it performed flawlessly the entire week.',
   },
   {
     id: 3,
     name: 'Fatemeh Ebrahimifar',
-    date: 'January 17, 2002',
-    avatar: img3,
+    date: 'March 11, 2025',
     rating: 4,
-    text: 'Fast online reservation and polite staff. Having 24/7 support gave us complete peace of mind during our journey. Highly recommended for business and leisure trips.',
+    avatar: 'img3.png',
+    tabAvatar: 'img3.png',
+    text: 'Convenient airport delivery and an easy return process. I appreciated how quickly the team handled my reservation change and kept everything hassle-free.',
   },
   {
     id: 4,
     name: 'Oldouz Bahavar',
-    date: 'January 17, 2002',
-    avatar: profile,
-    tabAvatar: img4,
+    date: 'March 20, 2025',
     rating: 4,
+    avatar: 'img.png',
+    tabAvatar: 'img4.png',
+    isDefault: true,
     text: 'It was the first time I was renting a car for a trip and I was looking for an experienced and reliable company! Without a doubt, I can say AutoRent is the best at what it does! Excellent support, very reasonable cost, easy rental and reservation process; no matter how much I praise them, it is not enough! I will definitely come to them again next time to rent a car.',
   },
 ];
 
 export function CustomerReviews() {
-  const [activeId, setActiveId] = useState(4);
+  const [reviews, setReviews] = useState(fallbackReviews);
+  const [activeReviewId, setActiveReviewId] = useState(4);
+
+  useEffect(() => {
+    let isMounted = true;
+    getReviews()
+      .then((data) => {
+        if (!isMounted || !Array.isArray(data) || data.length === 0) return;
+        setReviews(data);
+        const defaultItem = data.find((r) => r.isDefault) || data[0];
+        if (defaultItem) {
+          setActiveReviewId(defaultItem.id);
+        }
+      })
+      .catch(() => {
+        // Keep fallback reviews if backend is unreachable
+      });
+
+    return () => {
+      isMounted = false;
+    };
+  }, []);
 
   const activeReview =
-    reviewsData.find((review) => review.id === activeId) || reviewsData[3];
+    reviews.find((review) => review.id === activeReviewId) || reviews[0];
+
+  const handleImageError = (e) => {
+    if (e.currentTarget.src !== img) {
+      e.currentTarget.src = img;
+    }
+  };
 
   return (
-    <section className="reviews-section">
-      <div className="reviews-container">
-        <p className="reviews-subtitle">What our customers have said about us.</p>
-        <h2 className="reviews-title">
-          Customer <span>Reviews</span>
-        </h2>
+    <>
+      <section className="reviews-section">
+        <div className="reviews-container">
 
-        {/* Active Review Card */}
-        <div className="review-card">
-          <div className="avatar-wrapper">
-            <img
-              src={activeReview.avatar}
-              alt={activeReview.name}
-              className="customer-avatar"
-            />
-          </div>
+          <p className="viewcar-subtitle">
+            WHAT OUR CUSTOMERS HAVE SAID ABOUT US.
+          </p>
 
-          <h3 className="customer-name">{activeReview.name}</h3>
+          <h2 className="viewcar-title">
+            Customer <span>Reviews</span>
+          </h2>
 
-          <div className="star-rating">
-            {[1, 2, 3, 4, 5].map((star) => (
-              <span
-                key={star}
-                className={`star-icon ${
-                  star <= activeReview.rating ? 'filled' : 'empty'
-                }`}
-              >
-                ★
-              </span>
-            ))}
-          </div>
+          <div className="reviews-content">
 
-          <p className="review-text">{activeReview.text}</p>
-        </div>
+            {/* Review cards */}
+            <div className="review-panels">
 
-        {/* Reviewer Selector Tabs */}
-        <div className="reviewer-tabs">
-          {reviewsData.map((review) => (
-            <div
-              key={review.id}
-              className={`reviewer-tab-card ${
-                activeId === review.id ? 'active' : ''
-              }`}
-              onClick={() => setActiveId(review.id)}
-            >
-              <img
-                src={review.tabAvatar || review.avatar}
-                alt={review.name}
-                className="tab-avatar"
-              />
-              <div className="tab-info">
-                <h4 className="tab-name">{review.name}</h4>
-                <span className="tab-date">{review.date}</span>
-              </div>
+              <article className="review-card" data-review={activeReview.id}>
+                <div className="avatar-wrapper">
+                  <img
+                    src={avatarMap[activeReview.avatar] || img}
+                    alt={`${activeReview.name} avatar`}
+                    className="customer-avatar"
+                    onError={handleImageError}
+                  />
+                </div>
+
+                <h3 className="customer-name">
+                  {activeReview.name}
+                </h3>
+
+                <div className="star-rating">
+                  {[1, 2, 3, 4, 5].map((star) => (
+                    <span
+                      key={star}
+                      className={`star-icon ${star <= activeReview.rating ? 'filled' : 'empty'}`}
+                    >
+                      ★
+                    </span>
+                  ))}
+                </div>
+
+                <p className="review-text-r">
+                  {activeReview.text}
+                </p>
+              </article>
+
             </div>
-          ))}
+
+            {/* Reviewer tabs */}
+            <div className="reviewer-tabs">
+
+              {reviews.map((review) => (
+                <button
+                  type="button"
+                  className={`reviewer-tab-card ${review.id === activeReview.id ? 'active' : ''}`}
+                  key={review.id}
+                  onClick={() => setActiveReviewId(review.id)}
+                >
+                  <img
+                    src={avatarMap[review.tabAvatar || review.avatar] || img1}
+                    alt={review.name}
+                    className="tab-avatar"
+                    onError={handleImageError}
+                  />
+                  <span className="tab-info">
+                    <span className="tab-name">
+                      {review.name}
+                    </span>
+                    <span className="tab-date">
+                      {review.date}
+                    </span>
+                  </span>
+                </button>
+              ))}
+
+            </div>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </>
   );
 }

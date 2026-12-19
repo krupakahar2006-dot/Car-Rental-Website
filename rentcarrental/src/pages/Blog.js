@@ -1,0 +1,332 @@
+import { useEffect, useState } from 'react';
+import Navbar from '../Component/Navbar';
+import Footer from '../Component/Footer';
+import { Link, useNavigate, useParams } from 'react-router-dom';
+import { Button } from 'react-bootstrap';
+import familyCar from '../assets/Family-Car.webp';
+import article1 from '../assets/article1.png';
+import article2 from '../assets/article2.png';
+import article3 from '../assets/article3.png';
+import clock from '../assets/clock.svg';
+import eyes from '../assets/eyes_icon.svg';
+import { getBlogById, getBlogs } from '../services/api';
+import '../styles/Blog.css';
+
+const blogImages = {
+    'Family-Car.webp': familyCar,
+    'article1.png': article1,
+    'article2.png': article2,
+    'article3.png': article3,
+};
+
+const fallbackBlogs = [
+    {
+        id: 1,
+        title: '10 Tips for a Stress-Free Car Rental Experience',
+        category: 'Tips',
+        date: 'March 15, 2026',
+        readTime: '5 Min',
+        views: '3,420',
+        image: 'Family-Car.webp',
+        featured: true,
+        excerpt: 'From booking early to checking the fuel policy, these simple habits make every rental smoother, safer and cheaper.',
+        content: [
+            'Planning ahead is the easiest way to lock in the best rate and guarantee the exact vehicle class you need.',
+            'Before driving away, take two minutes to walk around the car and snap quick photos of the exterior, fuel gauge, and odometer.',
+        ],
+    },
+    {
+        id: 2,
+        title: 'Various Ways to Rent a Car',
+        category: 'Guides',
+        date: 'March 10, 2026',
+        readTime: '3 Min',
+        views: '1,213',
+        image: 'article1.png',
+        featured: false,
+        excerpt: "Today, with changes in people's lifestyles and economic conditions, societal needs and access have undergone transformations...",
+        content: [
+            'Car rental services have evolved far beyond traditional airport counters.',
+        ],
+    },
+    {
+        id: 3,
+        title: 'Different Methods for Car Rental',
+        category: 'Guides',
+        date: 'March 04, 2026',
+        readTime: '4 Min',
+        views: '1,485',
+        image: 'article2.png',
+        featured: false,
+        excerpt: 'Explore online booking, doorstep delivery, and airport pickup workflows to pick the rental method that fits your schedule.',
+        content: [
+            'Online reservation is the fastest method to compare models and lock in your dates.',
+        ],
+    },
+    {
+        id: 4,
+        title: 'Choosing the Right Car for Family Road Trips',
+        category: 'Travel',
+        date: 'February 24, 2026',
+        readTime: '6 Min',
+        views: '2,104',
+        image: 'article3.png',
+        featured: false,
+        excerpt: 'Learn how to balance passenger seating, trunk volume, fuel efficiency, and safety features before your next highway getaway.',
+        content: [
+            'When traveling with family, cabin comfort and luggage space quickly become the most important specs.',
+        ],
+    },
+];
+
+const categories = ['All', 'Tips', 'Guides', 'Travel'];
+
+export function Blog() {
+    const { id } = useParams();
+    const navigate = useNavigate();
+    const [allBlogs, setAllBlogs] = useState(fallbackBlogs);
+    const [blogs, setBlogs] = useState(fallbackBlogs);
+    const [activeCategory, setActiveCategory] = useState('All');
+    const [searchTerm, setSearchTerm] = useState('');
+    const [selectedBlog, setSelectedBlog] = useState(null);
+
+    useEffect(() => {
+        let isMounted = true;
+        getBlogs()
+            .then((data) => {
+                if (!isMounted || !Array.isArray(data) || data.length === 0) return;
+                setAllBlogs(data);
+                setBlogs(data);
+            })
+            .catch(() => {
+                // Keep fallback blogs silently if backend is unreachable
+            });
+
+        return () => {
+            isMounted = false;
+        };
+    }, []);
+
+    useEffect(() => {
+        if (!id) {
+            setSelectedBlog(null);
+            return;
+        }
+        let isMounted = true;
+        getBlogById(id)
+            .then((data) => {
+                if (isMounted && data && data.title) {
+                    setSelectedBlog(data);
+                }
+            })
+            .catch(() => {
+                const localMatch = allBlogs.find((item) => String(item.id) === String(id));
+                if (isMounted && localMatch) {
+                    setSelectedBlog(localMatch);
+                }
+            });
+
+        return () => {
+            isMounted = false;
+        };
+    }, [id, allBlogs]);
+
+    const applyFilters = async (category, search) => {
+        try {
+            const data = await getBlogs({ category, search });
+            if (Array.isArray(data)) {
+                setBlogs(data);
+                return;
+            }
+        } catch {
+            let filtered = allBlogs;
+            if (category && category !== 'All') {
+                filtered = filtered.filter((b) => b.category === category);
+            }
+            if (search && search.trim()) {
+                const term = search.trim().toLowerCase();
+                filtered = filtered.filter(
+                    (b) =>
+                        b.title.toLowerCase().includes(term) ||
+                        b.excerpt.toLowerCase().includes(term)
+                );
+            }
+            setBlogs(filtered);
+        }
+    };
+
+    const handleCategoryClick = (category) => {
+        setActiveCategory(category);
+        applyFilters(category, searchTerm);
+    };
+
+    const handleSearchChange = (e) => {
+        const nextTerm = e.target.value;
+        setSearchTerm(nextTerm);
+        applyFilters(activeCategory, nextTerm);
+    };
+
+    const handleOpenArticle = (blog) => {
+        setSelectedBlog(blog);
+        navigate(`/blog/${blog.id}`);
+        window.scrollTo({ top: 360, behavior: 'smooth' });
+    };
+
+    const handleCloseArticle = () => {
+        setSelectedBlog(null);
+        navigate('/Blog');
+    };
+
+    const featuredArticle = allBlogs.find((b) => b.featured) || allBlogs[0];
+    const gridBlogs = blogs.filter((b) => (featuredArticle ? b.id !== featuredArticle.id || activeCategory !== 'All' || searchTerm.trim() : true));
+
+    return (
+        <>
+            <section className="Blog-hero-section">
+                <div className="Blog-hero-bg">
+                    <div className="Blog-hero-overlay"></div>
+                </div>
+
+                <Navbar />
+
+                <div className="Blog-hero-container">
+                    <div className="Blog-hero-content">
+                        <p>
+                            <Link to="/" className="home-link">Home</Link><span> / Blog</span>
+                        </p>
+                        <h1>AutoRent<span> Blog</span></h1>
+                        <h6>Travel tips, car guides and rental advice to help you choose, book and drive with confidence.</h6>
+                    </div>
+                </div>
+            </section>
+
+            {selectedBlog && (
+                <section className='Experience-main-Comtainer blog-reader-section'>
+                    <div className='img_Comtainer'>
+                        <img
+                            src={blogImages[selectedBlog.image] || familyCar}
+                            alt={selectedBlog.title}
+                            className="img_Comtainer_img"
+                        />
+                    </div>
+                    <div className='Experience-text'>
+                        <p className="blog-reader-meta">
+                            {selectedBlog.category} · {selectedBlog.date} · {selectedBlog.readTime} · {selectedBlog.views} views
+                        </p>
+                        <h4>{selectedBlog.title}</h4>
+                        {(Array.isArray(selectedBlog.content) ? selectedBlog.content : [selectedBlog.excerpt]).map((paragraph, idx) => (
+                            <p key={idx}>{paragraph}</p>
+                        ))}
+                        <Button className='Experience-text-button' onClick={handleCloseArticle}>
+                            Back to articles
+                        </Button>
+                    </div>
+                </section>
+            )}
+
+            {!selectedBlog && featuredArticle && (
+                <section className='Experience-main-Comtainer'>
+                    <div className='img_Comtainer'>
+                        <img
+                            src={blogImages[featuredArticle.image] || familyCar}
+                            alt={featuredArticle.title}
+                            className="img_Comtainer_img"
+                        />
+                    </div>
+                    <div className='Experience-text'>
+                        <h4>{featuredArticle.title}</h4>
+                        <p>{featuredArticle.excerpt}</p>
+                        <Button
+                            className='Experience-text-button'
+                            onClick={() => handleOpenArticle(featuredArticle)}
+                        >
+                            Read article
+                        </Button>
+                    </div>
+                </section>
+            )}
+
+            <section className="Blog-main-section">
+                <div className='Filter-Container-row'>
+                    {categories.map((cat) => (
+                        <div
+                            key={cat}
+                            className={`Filter-div ${activeCategory === cat ? 'active' : ''}`}
+                            onClick={() => handleCategoryClick(cat)}
+                        >
+                            <p>{cat}</p>
+                        </div>
+                    ))}
+                </div>
+
+                <div className='Blog-section'>
+                    <div className='Blogs'>
+                        {gridBlogs.length === 0 ? (
+                            <p className="magazine-card-desc">No articles matched your filter.</p>
+                        ) : (
+                            gridBlogs.map((blog) => (
+                                <div
+                                    className="magazine-card blog-clickable-card"
+                                    key={blog.id}
+                                    onClick={() => handleOpenArticle(blog)}
+                                >
+                                    <div className="magazine-img-wrapper">
+                                        <img
+                                            src={blogImages[blog.image] || article1}
+                                            alt={blog.title}
+                                            className="magazine-img"
+                                        />
+                                    </div>
+                                    <div className="magazine-content">
+                                        <h3 className="magazine-card-title">{blog.title}</h3>
+                                        <p className="magazine-card-desc">{blog.excerpt}</p>
+
+                                        <div className="magazine-meta">
+                                            <span className="meta-item">
+                                                <span><img src={clock} alt="clock_icon" /></span> {blog.readTime}
+                                            </span>
+                                            <span className="meta-item">
+                                                <span><img src={eyes} alt="eyes_icon" className="meta-icon" /></span> {blog.views}
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            ))
+                        )}
+                    </div>
+
+                    <div className='Section-div'>
+                        <div className='Search-articles'>
+                            <h4>Search articles</h4>
+                            <input
+                                type='text'
+                                placeholder='Search...'
+                                value={searchTerm}
+                                onChange={handleSearchChange}
+                            />
+                        </div>
+
+                        <div className='Categories-section'>
+                            <h4>Categories</h4>
+                            {categories.slice(1).map((cat) => (
+                                <Link
+                                    key={cat}
+                                    to='#'
+                                    className='Categories'
+                                    onClick={(e) => {
+                                        e.preventDefault();
+                                        handleCategoryClick(cat);
+                                    }}
+                                >
+                                    {cat}  →
+                                </Link>
+                            ))}
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <Footer />
+        </>
+    );
+}

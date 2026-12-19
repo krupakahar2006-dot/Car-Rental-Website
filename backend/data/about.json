@@ -1,0 +1,11 @@
+{
+  "companyName": "AutoRent",
+  "stats": [
+    { "id": 1, "value": "154+", "label": "Cars available" },
+    { "id": 2, "value": "200+", "label": "Happy customers" },
+    { "id": 3, "value": "12+", "label": "Cities covered" },
+    { "id": 4, "value": "24/7", "label": "Customer support" }
+  ],
+  "mission": "To give everyone fast, reliable and affordable access to a car, with a simple online booking experience and honest service.",
+  "vision": "To become the most trusted car rental platform in Iran, known for quality vehicles and customer care."
+}

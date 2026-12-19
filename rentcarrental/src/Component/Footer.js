@@ -3,6 +3,8 @@ import Email from '../assets/Email_icon.svg'
 import Address from '../assets/Adress_icon.svg'
 import logo from '../assets/Logo_footer.png'
 import cc from '../assets/cc_logo.svg'
+import { Link } from 'react-router-dom';
+import '../styles/Footer.css'
 
 function Footer() {
     return (
@@ -13,7 +15,7 @@ function Footer() {
                         <img src={contact} alt="Phone" />
                         <div className="contact-details">
                             <span className="contact-label">Contact Us</span>
-                            <p className="contact-value">0912-21326545</p>
+                            <a href="#contact" className="contact-value">0912-21326545</a>
                         </div>
                     </div>
 
@@ -23,7 +25,7 @@ function Footer() {
                         <img src={Email} alt="Email" />
                         <div className="contact-details">
                             <span className="contact-label">Email</span>
-                            <p className="contact-value">autorent@info.com</p>
+                            <a href="#email" className="contact-value">autorent@info.com</a>
                         </div>
                     </div>
 
@@ -41,7 +43,9 @@ function Footer() {
 
                 <div className="footer-middle">
                     <div className="footer-brand">
-                        <img src={logo} alt="AutoRent Logo" className="footer-logo" />
+                        <Link to="/">
+                            <img src={logo} alt="AutoRent Logo" className="footer-logo" />
+                        </Link>
                         <p className="footer-description">
                             AutoRent, with a customer-trust approach, by having the largest automotive fleet consisting of various zero-kilometer, economy to commercial cars across Iran, is ready to serve customers.
                         </p>
@@ -50,9 +54,9 @@ function Footer() {
                     <div className="footer-links">
                         <h4>Quick Access</h4>
                         <div className='footer-style'>
-                            <a href="#faq">Frequently Asked Questions</a>
-                            <a href="#contact">Contact Us</a>
-                            <a href="#about">About Us</a>
+                            <Link to="#faq">Frequently Asked Questions</Link>
+                            <Link to="#contact">Contact Us</Link>
+                            <Link to="#about">About Us</Link>
                         </div>
                     </div>
 

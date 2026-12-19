@@ -1,13 +1,15 @@
+import { Link } from "react-router-dom";
 import { Viewcar } from "../Component/Viewcar";
 import Navbar from "../Component/Navbar";
 import { Howtorent } from "../Component/Howtorent";
-import carpng from '../assets/carpng.png';
 import Footer from "../Component/Footer";
 import Whychooseus from "../Component/Whychooseus";
 import { Frequentlyquestions } from "../Component/Frequentlyquestions";
 import { CustomerReviews } from "../Component/CustomerReviews";
 import { Carmagazine } from "../Component/Carmagazine";
 import { Bookingsearchbar } from "../Component/Bookingsearchbar";
+import heroBackground from '../assets/background_img.png';
+import '../styles/Hero.css';
 
 import carBtnIcon from '../assets/Button_car.svg';
 import arrowBtnIcon from '../assets/Button_aroow.svg';
@@ -39,36 +41,49 @@ const brandLogos = [
 export function Home() {
   return (
     <div className="main">
-      <div className="hero">
+
+      <div
+        className="hero"
+        style={{
+          backgroundImage: `
+            linear-gradient(
+              rgba(0, 0, 0, 0.45),
+              rgba(0, 0, 0, 0.45)
+            ),
+            url(${heroBackground})
+          `,
+        }}
+      >
         <Navbar />
 
         <div className="hero-container">
-          <img src={carpng} alt="AutoRent Car" className="hero-image" />
 
           <div className="hero-text">
             <h1>
               AutoRent; Fast, <br />
               Easy & Affordable
             </h1>
+
             <p>Car rental service in the shortest possible time!</p>
+
             <div className="hero-buttons">
-              <button type="button" className="btn-primary-yellow">
-                <img src={carBtnIcon} alt="" className="btn-icon" />
-                <span>Easy Car Reservation</span>
-              </button>
-              <button type="button" className="btn-outline-white">
+                <Link to="/car-details" className="btn-primary-yellow">
+                  <img src={carBtnIcon} alt="" className="btn-icon" />
+                  <span>Easy Car Reservation</span>
+              </Link>
+              <Link to="/contact" className="btn-outline-white">
                 <img src={arrowBtnIcon} alt="" className="btn-icon" />
                 <span>Contact Us</span>
-              </button>
-            </div>
+            </Link>
           </div>
         </div>
       </div>
+    </div>
+      
+      {/* Overlaps bottom edge of .hero */ }
+  <Bookingsearchbar />
 
-      {/* Overlaps bottom edge of .hero */}
-      <Bookingsearchbar />
-
-      {/* Brand Logos Bar */}
+  {/* Brand Logos Bar */ }
       <section className="brands-section">
         <div className="brands-container">
           {brandLogos.map((brand) => (
@@ -81,7 +96,6 @@ export function Home() {
           ))}
         </div>
       </section>
-
       <Whychooseus />
       <Viewcar />
       <Howtorent />
@@ -89,6 +103,7 @@ export function Home() {
       <CustomerReviews />
       <Carmagazine />
       <Footer />
-    </div>
+
+    </div >
   );
 }

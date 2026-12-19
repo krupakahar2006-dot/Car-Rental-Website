@@ -1,0 +1,759 @@
+[
+  {
+    "id": 1,
+    "slug": "genesis-coupe",
+    "brand": "Hyundai",
+    "name": "Genesis Coupe for rent",
+    "shortName": "Genesis Coupe",
+    "model": "2016",
+    "price": "8,500,000",
+    "pricePerDay": 8500000,
+    "dailyLabel": "1 to 30 days:",
+    "monthlyPrice": "8,500,000",
+    "monthlyLabel": "1 to 30 days:",
+    "deposit": "80 Million Tomans",
+    "image": "car1.png",
+    "gallery": [
+      "car1.png",
+      "mercedes_rear_1.webp",
+      "mercedes_rear_2.webp",
+      "mercedes_rear_3.webp",
+      "mercedes_rear_4.webp"
+    ],
+    "category": "Popular",
+    "categories": ["Popular", "Economy"],
+    "featured": true,
+    "rating": 4,
+    "minDriverAge": "25 Years",
+    "capacity": "4 Passengers",
+    "luggage": "2 large Bags",
+    "coverage": {
+      "price": { "basic": "0", "full": "12,500,000" },
+      "securityDeposit": { "basic": "80,000,000", "full": "80,000,000" },
+      "minorDamage": { "basic": "80,000,000", "full": "20,000,000" },
+      "majorDamage": { "basic": "500,000,000", "full": "150,000,000" },
+      "depreciation": { "basic": "In Full", "full": "Not Charged" },
+      "downtime": {
+        "basic": "All days of downtime\nat rental price",
+        "full": "Half of rental price\nMax 30 days"
+      }
+    },
+    "specs": {
+      "mileage": "14 km",
+      "transmission": "Automatic",
+      "fuelType": "Petrol",
+      "capacity": "4 Seats",
+      "steering": "Hydraulic",
+      "model": "2016"
+    },
+    "features": [
+      "Air Conditioning",
+      "Power Steering",
+      "Bluetooth",
+      "GPS Navigation",
+      "Sunroof",
+      "Airbags"
+    ],
+    "aboutTitle": "Genesis Coupe Car Rental",
+    "description": "Renting a Genesis Coupe delivers sporty performance with everyday comfort. Available in the AutoRent collection, it features responsive handling, a stylish exterior, and modern interior amenities ideal for both city cruising and weekend getaways.",
+    "review": {
+      "date": "Feb 18, 2025",
+      "rating": "4.6",
+      "text": "Smooth ride, spotless interior, and a fun coupe for our weekend coastal drive."
+    }
+  },
+  {
+    "id": 2,
+    "slug": "toyota-land-cruiser",
+    "brand": "Toyota",
+    "name": "Toyota Land Cruiser rental in Tehran 2013",
+    "shortName": "Toyota Land Cruiser",
+    "model": "2016",
+    "price": "14,200,000",
+    "pricePerDay": 14200000,
+    "dailyLabel": "1 to 30 days:",
+    "monthlyPrice": "12,900,000",
+    "monthlyLabel": "1 to 30 days:",
+    "deposit": "120 Million Tomans",
+    "image": "car2.png",
+    "gallery": [
+      "car2.png",
+      "mercedes_rear_2.webp",
+      "mercedes_rear_3.webp",
+      "mercedes_rear_4.webp",
+      "mercedes_rear_5.webp"
+    ],
+    "category": "Luxury",
+    "categories": ["Popular", "Luxury"],
+    "featured": true,
+    "rating": 5,
+    "minDriverAge": "25 Years",
+    "capacity": "7 Passengers",
+    "luggage": "4 large Bags",
+    "coverage": {
+      "price": { "basic": "0", "full": "21,000,000" },
+      "securityDeposit": { "basic": "120,000,000", "full": "120,000,000" },
+      "minorDamage": { "basic": "120,000,000", "full": "35,000,000" },
+      "majorDamage": { "basic": "900,000,000", "full": "300,000,000" },
+      "depreciation": { "basic": "In Full", "full": "Not Charged" },
+      "downtime": {
+        "basic": "All days of downtime\nat rental price",
+        "full": "Half of rental price\nMax 30 days"
+      }
+    },
+    "specs": {
+      "mileage": "10 km",
+      "transmission": "Automatic",
+      "fuelType": "Petrol",
+      "capacity": "7 Seats",
+      "steering": "Hydraulic",
+      "model": "2016"
+    },
+    "features": [
+      "Air Conditioning",
+      "Power Steering",
+      "Bluetooth",
+      "GPS Navigation",
+      "Sunroof",
+      "Airbags"
+    ],
+    "aboutTitle": "Toyota Land Cruiser Car Rental",
+    "description": "The Toyota Land Cruiser combines rugged capability with spacious luxury seating. Well-suited for family journeys, long highway trips, and challenging terrain, it provides unmatched reliability and comfort.",
+    "review": {
+      "date": "Jan 10, 2025",
+      "rating": "4.9",
+      "text": "Plenty of room for our family and luggage. Handled the mountain road effortlessly."
+    }
+  },
+  {
+    "id": 3,
+    "slug": "benz-e350-sedan",
+    "brand": "Mercedes-Benz",
+    "name": "Rent Benz E350 Sedan",
+    "shortName": "Benz E350",
+    "model": "2016",
+    "price": "16,800,000",
+    "pricePerDay": 16800000,
+    "dailyLabel": "1 to 30 days:",
+    "monthlyPrice": "15,000,000",
+    "monthlyLabel": "1 to 30 days:",
+    "deposit": "150 Million Tomans",
+    "image": "car3.png",
+    "gallery": [
+      "car3.png",
+      "mercedes_rear_1.webp",
+      "mercedes_rear_3.webp",
+      "mercedes_rear_4.webp",
+      "mercedes_rear_5.webp"
+    ],
+    "category": "Luxury",
+    "categories": ["Popular", "Luxury"],
+    "featured": true,
+    "rating": 4,
+    "minDriverAge": "25 Years",
+    "capacity": "4 Passengers",
+    "luggage": "2 large Bags",
+    "coverage": {
+      "price": { "basic": "0", "full": "24,500,000" },
+      "securityDeposit": { "basic": "150,000,000", "full": "150,000,000" },
+      "minorDamage": { "basic": "150,000,000", "full": "40,000,000" },
+      "majorDamage": { "basic": "1,100,000,000", "full": "350,000,000" },
+      "depreciation": { "basic": "In Full", "full": "Not Charged" },
+      "downtime": {
+        "basic": "All days of downtime\nat rental price",
+        "full": "Half of rental price\nMax 30 days"
+      }
+    },
+    "specs": {
+      "mileage": "12 km",
+      "transmission": "Automatic",
+      "fuelType": "Petrol",
+      "capacity": "4 Seats",
+      "steering": "Hydraulic",
+      "model": "2016"
+    },
+    "features": [
+      "Air Conditioning",
+      "Power Steering",
+      "Bluetooth",
+      "GPS Navigation",
+      "Sunroof",
+      "Airbags"
+    ],
+    "aboutTitle": "Benz E350 Sedan Car Rental",
+    "description": "The Mercedes-Benz E350 Sedan blends timeless executive styling with refined driving dynamics. Its quiet cabin, smooth suspension, and premium safety features make it an ideal choice for business and ceremonial trips.",
+    "review": {
+      "date": "Nov 22, 2024",
+      "rating": "4.8",
+      "text": "Ideal executive sedan for corporate meetings. Delivered right on time."
+    }
+  },
+  {
+    "id": 4,
+    "slug": "mercedes-sl-croc",
+    "brand": "Mercedes-Benz",
+    "name": "Mercedes SL Croc for rent",
+    "shortName": "Mercedes SL",
+    "model": "2016",
+    "price": "19,500,000",
+    "pricePerDay": 19500000,
+    "dailyLabel": "1 to 30 days:",
+    "monthlyPrice": "17,800,000",
+    "monthlyLabel": "1 to 30 days:",
+    "deposit": "180 Million Tomans",
+    "image": "car4.png",
+    "gallery": [
+      "car4.png",
+      "mercedes_rear_1.webp",
+      "mercedes_rear_2.webp",
+      "mercedes_rear_4.webp",
+      "mercedes_rear_5.webp"
+    ],
+    "category": "Luxury",
+    "categories": ["Popular", "Luxury"],
+    "featured": true,
+    "rating": 5,
+    "minDriverAge": "25 Years",
+    "capacity": "2 Passengers",
+    "luggage": "1 large Bag",
+    "coverage": {
+      "price": { "basic": "0", "full": "27,000,000" },
+      "securityDeposit": { "basic": "180,000,000", "full": "180,000,000" },
+      "minorDamage": { "basic": "180,000,000", "full": "45,000,000" },
+      "majorDamage": { "basic": "1,250,000,000", "full": "420,000,000" },
+      "depreciation": { "basic": "In Full", "full": "Not Charged" },
+      "downtime": {
+        "basic": "All days of downtime\nat rental price",
+        "full": "Half of rental price\nMax 30 days"
+      }
+    },
+    "specs": {
+      "mileage": "11 km",
+      "transmission": "Automatic",
+      "fuelType": "Petrol",
+      "capacity": "2 Seats",
+      "steering": "Hydraulic",
+      "model": "2016"
+    },
+    "features": [
+      "Air Conditioning",
+      "Power Steering",
+      "Bluetooth",
+      "GPS Navigation",
+      "Sunroof",
+      "Airbags"
+    ],
+    "aboutTitle": "Mercedes SL Car Rental",
+    "description": "Stand out on special occasions with the Mercedes SL convertible. Offering thrilling performance and open-top luxury, it is a top pick for weddings, celebrations, and memorable drives.",
+    "review": {
+      "date": "Oct 05, 2024",
+      "rating": "5.0",
+      "text": "Booked this convertible for our wedding day and it looked incredible in every photo."
+    }
+  },
+  {
+    "id": 5,
+    "slug": "hyundai-tucson-2014",
+    "brand": "Hyundai",
+    "name": "2014 Hyundai Tucson for rent",
+    "shortName": "Hyundai Tucson",
+    "model": "2014",
+    "price": "6,900,000",
+    "pricePerDay": 6900000,
+    "dailyLabel": "1 to 30 days:",
+    "monthlyPrice": "6,200,000",
+    "monthlyLabel": "1 to 30 days:",
+    "deposit": "60 Million Tomans",
+    "image": "car5.png",
+    "gallery": [
+      "car5.png",
+      "mercedes_rear_1.webp",
+      "mercedes_rear_2.webp",
+      "mercedes_rear_3.webp",
+      "mercedes_rear_5.webp"
+    ],
+    "category": "Economy",
+    "categories": ["Popular", "Economy"],
+    "featured": true,
+    "rating": 4,
+    "minDriverAge": "23 Years",
+    "capacity": "5 Passengers",
+    "luggage": "3 large Bags",
+    "coverage": {
+      "price": { "basic": "0", "full": "10,500,000" },
+      "securityDeposit": { "basic": "60,000,000", "full": "60,000,000" },
+      "minorDamage": { "basic": "60,000,000", "full": "15,000,000" },
+      "majorDamage": { "basic": "400,000,000", "full": "120,000,000" },
+      "depreciation": { "basic": "In Full", "full": "Not Charged" },
+      "downtime": {
+        "basic": "All days of downtime\nat rental price",
+        "full": "Half of rental price\nMax 30 days"
+      }
+    },
+    "specs": {
+      "mileage": "15 km",
+      "transmission": "Automatic",
+      "fuelType": "Petrol",
+      "capacity": "5 Seats",
+      "steering": "Hydraulic",
+      "model": "2014"
+    },
+    "features": [
+      "Air Conditioning",
+      "Power Steering",
+      "Bluetooth",
+      "GPS Navigation",
+      "Sunroof",
+      "Airbags"
+    ],
+    "aboutTitle": "Hyundai Tucson Car Rental",
+    "description": "Practical, fuel-efficient, and comfortable, the Hyundai Tucson crossover fits urban commutes and family road trips effortlessly with generous cargo space and smooth handling.",
+    "review": {
+      "date": "Mar 02, 2025",
+      "rating": "4.5",
+      "text": "Super economical on fuel and easy to park in downtown traffic."
+    }
+  },
+  {
+    "id": 6,
+    "slug": "bmw-528",
+    "brand": "BMW",
+    "name": "BMW 528 for rent",
+    "shortName": "BMW 528",
+    "model": "2016",
+    "price": "13,500,000",
+    "pricePerDay": 13500000,
+    "dailyLabel": "1 to 30 days:",
+    "monthlyPrice": "12,100,000",
+    "monthlyLabel": "1 to 30 days:",
+    "deposit": "110 Million Tomans",
+    "image": "car6.png",
+    "gallery": [
+      "car6.png",
+      "mercedes_rear_1.webp",
+      "mercedes_rear_2.webp",
+      "mercedes_rear_3.webp",
+      "mercedes_rear_4.webp"
+    ],
+    "category": "Popular",
+    "categories": ["Popular", "Luxury"],
+    "featured": true,
+    "rating": 4,
+    "minDriverAge": "25 Years",
+    "capacity": "5 Passengers",
+    "luggage": "2 large Bags",
+    "coverage": {
+      "price": { "basic": "0", "full": "19,500,000" },
+      "securityDeposit": { "basic": "110,000,000", "full": "110,000,000" },
+      "minorDamage": { "basic": "110,000,000", "full": "30,000,000" },
+      "majorDamage": { "basic": "850,000,000", "full": "280,000,000" },
+      "depreciation": { "basic": "In Full", "full": "Not Charged" },
+      "downtime": {
+        "basic": "All days of downtime\nat rental price",
+        "full": "Half of rental price\nMax 30 days"
+      }
+    },
+    "specs": {
+      "mileage": "13 km",
+      "transmission": "Automatic",
+      "fuelType": "Petrol",
+      "capacity": "5 Seats",
+      "steering": "Hydraulic",
+      "model": "2016"
+    },
+    "features": [
+      "Air Conditioning",
+      "Power Steering",
+      "Bluetooth",
+      "GPS Navigation",
+      "Sunroof",
+      "Airbags"
+    ],
+    "aboutTitle": "BMW 528 Car Rental",
+    "description": "The BMW 528 delivers signature German engineering with balanced agility and upscale comfort. Enjoy a confident, refined ride suited for both executive travel and weekend excursions.",
+    "review": {
+      "date": "Jan 28, 2025",
+      "rating": "4.7",
+      "text": "Crisp handling and luxurious interior. Will definitely book the 528 again."
+    }
+  },
+  {
+    "id": 7,
+    "slug": "benz-s500",
+    "brand": "Mercedes-Benz",
+    "name": "Benz S500",
+    "shortName": "Benz S500",
+    "model": "2014",
+    "price": "32,045,275",
+    "pricePerDay": 32045275,
+    "dailyLabel": "1 to 30 days:",
+    "monthlyPrice": "28,500,000",
+    "monthlyLabel": "1 to 30 days:",
+    "deposit": "250,000,000",
+    "image": "mercedes_sedan.webp",
+    "gallery": [
+      "mercedes_sedan.webp",
+      "mercedes_rear_1.webp",
+      "mercedes_rear_2.webp",
+      "mercedes_rear_3.webp",
+      "mercedes_rear_4.webp",
+      "mercedes_rear_5.webp"
+    ],
+    "category": "Luxury",
+    "categories": ["Luxury", "Popular"],
+    "featured": false,
+    "rating": 4,
+    "minDriverAge": "25 Years",
+    "capacity": "4 Passengers",
+    "luggage": "2 large Bags",
+    "coverage": {
+      "price": { "basic": "0", "full": "32,045,275" },
+      "securityDeposit": { "basic": "250,000,000", "full": "250,000,000" },
+      "minorDamage": { "basic": "250,000,000", "full": "50,000,000" },
+      "majorDamage": { "basic": "1,500,000,000", "full": "500,000,000" },
+      "depreciation": { "basic": "In Full", "full": "Not Charged" },
+      "downtime": {
+        "basic": "All days of downtime\nat rental price",
+        "full": "Half of rental price\nMax 30 days"
+      }
+    },
+    "specs": {
+      "mileage": "12 km",
+      "transmission": "Automatic",
+      "fuelType": "Petrol",
+      "capacity": "4 Seats",
+      "steering": "Hydraulic",
+      "model": "2014"
+    },
+    "features": [
+      "Air Conditioning",
+      "Power Steering",
+      "Bluetooth",
+      "GPS Navigation",
+      "Sunroof",
+      "Airbags"
+    ],
+    "aboutTitle": "Benz S500 Car Rental",
+    "description": "Renting a Benz S500 offers a full-size luxury flagship sedan from Mercedes-Benz. The first generation of the S-Class was introduced in 1972. Although in prior years, the German manufacturer Mercedes-Benz included other luxury cars in its product lineup under different names, this generation of the S-Class made its public debut at the 2006 Detroit Auto Show. Currently, models of this car are available in the Otorent collection. The full electronic suspension system, which makes road bumps virtually unnoticeable, is one of the unique features of this vehicle. For this reason, it is an excellent choice for out-of-town trips and, due to its elegance,is also considered among luxury ceremonial vehicles.",
+    "review": {
+      "date": "Mar 12, 2024",
+      "rating": "4.2",
+      "text": "It was excellent! I highly recommend renting a car from you at least once."
+    }
+  },
+  {
+    "id": 8,
+    "slug": "toyota-corolla-2021",
+    "brand": "Toyota",
+    "name": "Toyota Corolla 2021 Economy",
+    "shortName": "Toyota Corolla",
+    "model": "2021",
+    "price": "5,200,000",
+    "pricePerDay": 5200000,
+    "dailyLabel": "1 to 30 days:",
+    "monthlyPrice": "4,600,000",
+    "monthlyLabel": "1 to 30 days:",
+    "deposit": "45 Million Tomans",
+    "image": "car1.png",
+    "gallery": [
+      "car1.png",
+      "mercedes_rear_1.webp",
+      "mercedes_rear_2.webp",
+      "mercedes_rear_3.webp",
+      "mercedes_rear_5.webp"
+    ],
+    "category": "Economy",
+    "categories": ["Economy", "Popular"],
+    "featured": true,
+    "rating": 5,
+    "minDriverAge": "21 Years",
+    "capacity": "5 Passengers",
+    "luggage": "3 large Bags",
+    "coverage": {
+      "price": { "basic": "0", "full": "8,000,000" },
+      "securityDeposit": { "basic": "45,000,000", "full": "45,000,000" },
+      "minorDamage": { "basic": "45,000,000", "full": "12,000,000" },
+      "majorDamage": { "basic": "320,000,000", "full": "95,000,000" },
+      "depreciation": { "basic": "In Full", "full": "Not Charged" },
+      "downtime": {
+        "basic": "All days of downtime\nat rental price",
+        "full": "Half of rental price\nMax 30 days"
+      }
+    },
+    "specs": {
+      "mileage": "18 km",
+      "transmission": "Automatic",
+      "fuelType": "Hybrid",
+      "capacity": "5 Seats",
+      "steering": "Electric",
+      "model": "2021"
+    },
+    "features": [
+      "Air Conditioning",
+      "Power Steering",
+      "Bluetooth",
+      "GPS Navigation",
+      "Rear Camera",
+      "Airbags"
+    ],
+    "aboutTitle": "Toyota Corolla 2021 Car Rental",
+    "description": "Dependable, comfortable, and remarkably fuel-efficient, the Toyota Corolla 2021 is our top economy sedan for daily commuting, airport transfers, and budget-friendly road trips.",
+    "review": {
+      "date": "Feb 04, 2025",
+      "rating": "4.8",
+      "text": "Unbeatable fuel mileage and super comfortable for long highway stretches."
+    }
+  },
+  {
+    "id": 9,
+    "slug": "kia-cerato-2020",
+    "brand": "Kia",
+    "name": "Kia Cerato 2020 Sedan",
+    "shortName": "Kia Cerato",
+    "model": "2020",
+    "price": "5,800,000",
+    "pricePerDay": 5800000,
+    "dailyLabel": "1 to 30 days:",
+    "monthlyPrice": "5,100,000",
+    "monthlyLabel": "1 to 30 days:",
+    "deposit": "50 Million Tomans",
+    "image": "car5.png",
+    "gallery": [
+      "car5.png",
+      "mercedes_rear_2.webp",
+      "mercedes_rear_3.webp",
+      "mercedes_rear_4.webp",
+      "mercedes_rear_5.webp"
+    ],
+    "category": "Economy",
+    "categories": ["Economy"],
+    "featured": true,
+    "rating": 4,
+    "minDriverAge": "22 Years",
+    "capacity": "5 Passengers",
+    "luggage": "2 large Bags",
+    "coverage": {
+      "price": { "basic": "0", "full": "8,900,000" },
+      "securityDeposit": { "basic": "50,000,000", "full": "50,000,000" },
+      "minorDamage": { "basic": "50,000,000", "full": "14,000,000" },
+      "majorDamage": { "basic": "360,000,000", "full": "105,000,000" },
+      "depreciation": { "basic": "In Full", "full": "Not Charged" },
+      "downtime": {
+        "basic": "All days of downtime\nat rental price",
+        "full": "Half of rental price\nMax 30 days"
+      }
+    },
+    "specs": {
+      "mileage": "16 km",
+      "transmission": "Automatic",
+      "fuelType": "Petrol",
+      "capacity": "5 Seats",
+      "steering": "Electric",
+      "model": "2020"
+    },
+    "features": [
+      "Air Conditioning",
+      "Power Steering",
+      "Bluetooth",
+      "Apple CarPlay",
+      "Cruise Control",
+      "Airbags"
+    ],
+    "aboutTitle": "Kia Cerato 2020 Car Rental",
+    "description": "Sleek, reliable, and packed with smart features, the Kia Cerato offers generous legroom and smooth city maneuverability at an affordable daily rate.",
+    "review": {
+      "date": "Dec 15, 2024",
+      "rating": "4.4",
+      "text": "Clean car, great air conditioning, and hassle-free pickup."
+    }
+  },
+  {
+    "id": 10,
+    "slug": "honda-civic-2022",
+    "brand": "Honda",
+    "name": "Honda Civic 2022 Comfort",
+    "shortName": "Honda Civic",
+    "model": "2022",
+    "price": "6,400,000",
+    "pricePerDay": 6400000,
+    "dailyLabel": "1 to 30 days:",
+    "monthlyPrice": "5,750,000",
+    "monthlyLabel": "1 to 30 days:",
+    "deposit": "55 Million Tomans",
+    "image": "car6.png",
+    "gallery": [
+      "car6.png",
+      "mercedes_rear_1.webp",
+      "mercedes_rear_3.webp",
+      "mercedes_rear_4.webp",
+      "mercedes_rear_5.webp"
+    ],
+    "category": "Economy",
+    "categories": ["Economy", "Popular"],
+    "featured": true,
+    "rating": 5,
+    "minDriverAge": "22 Years",
+    "capacity": "5 Passengers",
+    "luggage": "3 large Bags",
+    "coverage": {
+      "price": { "basic": "0", "full": "9,500,000" },
+      "securityDeposit": { "basic": "55,000,000", "full": "55,000,000" },
+      "minorDamage": { "basic": "55,000,000", "full": "16,000,000" },
+      "majorDamage": { "basic": "390,000,000", "full": "115,000,000" },
+      "depreciation": { "basic": "In Full", "full": "Not Charged" },
+      "downtime": {
+        "basic": "All days of downtime\nat rental price",
+        "full": "Half of rental price\nMax 30 days"
+      }
+    },
+    "specs": {
+      "mileage": "17 km",
+      "transmission": "CVT Automatic",
+      "fuelType": "Petrol",
+      "capacity": "5 Seats",
+      "steering": "Electric",
+      "model": "2022"
+    },
+    "features": [
+      "Air Conditioning",
+      "Lane Assist",
+      "Bluetooth",
+      "GPS Navigation",
+      "Rear Camera",
+      "Airbags"
+    ],
+    "aboutTitle": "Honda Civic 2022 Car Rental",
+    "description": "The Honda Civic 2022 pairs modern driver-assistance technology with low fuel consumption and a quiet, refined cabin suited for business or leisure trips.",
+    "review": {
+      "date": "Jan 19, 2025",
+      "rating": "4.9",
+      "text": "Felt brand new and very responsive on both city streets and the expressway."
+    }
+  },
+  {
+    "id": 11,
+    "slug": "lexus-rx350-luxury",
+    "brand": "Lexus",
+    "name": "Lexus RX350 Luxury SUV",
+    "shortName": "Lexus RX350",
+    "model": "2020",
+    "price": "22,000,000",
+    "pricePerDay": 22000000,
+    "dailyLabel": "1 to 30 days:",
+    "monthlyPrice": "19,800,000",
+    "monthlyLabel": "1 to 30 days:",
+    "deposit": "200 Million Tomans",
+    "image": "car2.png",
+    "gallery": [
+      "car2.png",
+      "mercedes_rear_1.webp",
+      "mercedes_rear_2.webp",
+      "mercedes_rear_4.webp",
+      "mercedes_rear_5.webp"
+    ],
+    "category": "Luxury",
+    "categories": ["Luxury", "Popular"],
+    "featured": true,
+    "rating": 5,
+    "minDriverAge": "25 Years",
+    "capacity": "5 Passengers",
+    "luggage": "4 large Bags",
+    "coverage": {
+      "price": { "basic": "0", "full": "28,500,000" },
+      "securityDeposit": { "basic": "200,000,000", "full": "200,000,000" },
+      "minorDamage": { "basic": "200,000,000", "full": "45,000,000" },
+      "majorDamage": { "basic": "1,350,000,000", "full": "450,000,000" },
+      "depreciation": { "basic": "In Full", "full": "Not Charged" },
+      "downtime": {
+        "basic": "All days of downtime\nat rental price",
+        "full": "Half of rental price\nMax 30 days"
+      }
+    },
+    "specs": {
+      "mileage": "11 km",
+      "transmission": "Automatic",
+      "fuelType": "Petrol",
+      "capacity": "5 Seats",
+      "steering": "Electric",
+      "model": "2020"
+    },
+    "features": [
+      "Air Conditioning",
+      "Leather Seats",
+      "Bluetooth",
+      "GPS Navigation",
+      "Panoramic Roof",
+      "Airbags"
+    ],
+    "aboutTitle": "Lexus RX350 Luxury SUV Rental",
+    "description": "Experience whisper-quiet luxury and commanding visibility with the Lexus RX350. Perfect for VIP airport pickups, family holidays, and executive travel.",
+    "review": {
+      "date": "Feb 26, 2025",
+      "rating": "4.9",
+      "text": "The quietest SUV I have ever driven. Exceptional service from AutoRent."
+    }
+  },
+  {
+    "id": 12,
+    "slug": "jeep-grand-cherokee",
+    "brand": "Jeep",
+    "name": "Jeep Grand Cherokee Overland",
+    "shortName": "Jeep Grand Cherokee",
+    "model": "2019",
+    "price": "17,900,000",
+    "pricePerDay": 17900000,
+    "dailyLabel": "1 to 30 days:",
+    "monthlyPrice": "16,200,000",
+    "monthlyLabel": "1 to 30 days:",
+    "deposit": "160 Million Tomans",
+    "image": "car4.png",
+    "gallery": [
+      "car4.png",
+      "mercedes_rear_1.webp",
+      "mercedes_rear_2.webp",
+      "mercedes_rear_3.webp",
+      "mercedes_rear_5.webp"
+    ],
+    "category": "Luxury",
+    "categories": ["Luxury"],
+    "featured": true,
+    "rating": 5,
+    "minDriverAge": "25 Years",
+    "capacity": "5 Passengers",
+    "luggage": "4 large Bags",
+    "coverage": {
+      "price": { "basic": "0", "full": "24,000,000" },
+      "securityDeposit": { "basic": "160,000,000", "full": "160,000,000" },
+      "minorDamage": { "basic": "160,000,000", "full": "40,000,000" },
+      "majorDamage": { "basic": "1,150,000,000", "full": "380,000,000" },
+      "depreciation": { "basic": "In Full", "full": "Not Charged" },
+      "downtime": {
+        "basic": "All days of downtime\nat rental price",
+        "full": "Half of rental price\nMax 30 days"
+      }
+    },
+    "specs": {
+      "mileage": "9 km",
+      "transmission": "Automatic",
+      "fuelType": "Petrol",
+      "capacity": "5 Seats",
+      "steering": "Hydraulic",
+      "model": "2019"
+    },
+    "features": [
+      "4WD Capability",
+      "Heated Seats",
+      "Bluetooth",
+      "GPS Navigation",
+      "Sunroof",
+      "Airbags"
+    ],
+    "aboutTitle": "Jeep Grand Cherokee Car Rental",
+    "description": "Combining upscale cabin finishes with proven all-terrain performance, the Jeep Grand Cherokee Overland is built for adventurous getaways without sacrificing comfort.",
+    "review": {
+      "date": "Nov 08, 2024",
+      "rating": "4.7",
+      "text": "Solid, spacious, and confident on rough roads. Delivery was seamless."
+    }
+  }
+]

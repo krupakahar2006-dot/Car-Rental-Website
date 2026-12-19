@@ -1,0 +1,75 @@
+[
+  {
+    "id": 1,
+    "name": "Mohammad Javad Amini",
+    "date": "January 16, 2025",
+    "rating": 5,
+    "avatar": "img1.png",
+    "tabAvatar": "img1.png",
+    "text": "Booking with AutoRent was smooth from start to finish. The car arrived spotless and right on schedule, and the support team answered every question promptly."
+  },
+  {
+    "id": 2,
+    "name": "Farzaneh Heydari",
+    "date": "February 02, 2025",
+    "rating": 5,
+    "avatar": "img2.png",
+    "tabAvatar": "img2.png",
+    "text": "Great fleet selection and very transparent pricing with no hidden fees. I rented an SUV for our family trip and it performed flawlessly the entire week."
+  },
+  {
+    "id": 3,
+    "name": "Fatemeh Ebrahimifar",
+    "date": "March 11, 2025",
+    "rating": 4,
+    "avatar": "img3.png",
+    "tabAvatar": "img3.png",
+    "text": "Convenient airport delivery and an easy return process. I appreciated how quickly the team handled my reservation change and kept everything hassle-free."
+  },
+  {
+    "id": 4,
+    "name": "Oldouz Bahavar",
+    "date": "March 20, 2025",
+    "rating": 4,
+    "avatar": "img.png",
+    "tabAvatar": "img4.png",
+    "isDefault": true,
+    "text": "It was the first time I was renting a car for a trip and I was looking for an experienced and reliable company! Without a doubt, I can say AutoRent is the best at what it does! Excellent support, very reasonable cost, easy rental and reservation process; no matter how much I praise them, it is not enough! I will definitely come to them again next time to rent a car."
+  },
+  {
+    "id": 5,
+    "name": "Reza Karimi",
+    "date": "April 05, 2025",
+    "rating": 5,
+    "avatar": "img1.png",
+    "tabAvatar": "img1.png",
+    "text": "Rented a BMW 528 for a business conference. Impeccable cleanliness, quick paperwork, and courteous staff throughout."
+  },
+  {
+    "id": 6,
+    "name": "Sara Hosseini",
+    "date": "April 18, 2025",
+    "rating": 5,
+    "avatar": "img2.png",
+    "tabAvatar": "img2.png",
+    "text": "The online search and booking experience saved us so much time. We switched from economy to an SUV effortlessly before our trip."
+  },
+  {
+    "id": 7,
+    "name": "Nima Moradi",
+    "date": "May 01, 2025",
+    "rating": 4,
+    "avatar": "img3.png",
+    "tabAvatar": "img3.png",
+    "text": "Fair pricing and a reliable Toyota Corolla hybrid that barely used any fuel during our five-day stay. Highly recommended."
+  },
+  {
+    "id": 8,
+    "name": "Maryam Kazemi",
+    "date": "May 14, 2025",
+    "rating": 5,
+    "avatar": "img.png",
+    "tabAvatar": "img4.png",
+    "text": "Customer support checked in to make sure everything was smooth after airport pickup. Truly dependable service."
+  }
+]
