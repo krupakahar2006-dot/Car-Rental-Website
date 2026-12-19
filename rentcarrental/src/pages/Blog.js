@@ -311,7 +311,7 @@ export function Blog() {
                             {categories.slice(1).map((cat) => (
                                 <Link
                                     key={cat}
-                                    to='#'
+                                    to='/blog'
                                     className='Categories'
                                     onClick={(e) => {
                                         e.preventDefault();

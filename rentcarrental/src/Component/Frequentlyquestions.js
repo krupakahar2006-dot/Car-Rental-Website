@@ -32,7 +32,7 @@ export function Frequentlyquestions() {
         getFaqs()
             .then((data) => {
                 if (isMounted && Array.isArray(data) && data.length > 0) {
-                    setQuestions(data);
+                    setQuestions(data.slice(0, 4));
                 }
             })
             .catch(() => {
@@ -71,7 +71,7 @@ export function Frequentlyquestions() {
 
                 <div className="main-question-container">
 
-                    {questions.map((item, index) => (
+                    {questions.slice(0, 4).map((item, index) => (
                         <div
                             className={`question-container card ${
                                 activeIndex === index ? 'active' : ''

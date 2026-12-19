@@ -18,35 +18,5 @@
     "id": 4,
     "question": "What is the mileage limit for renting a car?",
     "answer": "Standard rentals come with a daily mileage allowance, with extra kilometers billed at a fixed rate. Unlimited mileage packages are also available."
-  },
-  {
-    "id": 5,
-    "question": "What documents are required to rent a car?",
-    "answer": "You need a valid driver's license, national ID or passport, and a refundable security deposit matching your selected vehicle class."
-  },
-  {
-    "id": 6,
-    "question": "Can I have the rental car delivered to the airport or my hotel?",
-    "answer": "Yes, AutoRent offers 24/7 doorstep, hotel, and airport delivery and return services scheduled around your exact arrival time."
-  },
-  {
-    "id": 7,
-    "question": "How is the security deposit refunded after returning the car?",
-    "answer": "After a quick return inspection confirms the vehicle's condition, your deposit is released promptly according to your payment method."
-  },
-  {
-    "id": 8,
-    "question": "Can I extend my rental duration after pickup?",
-    "answer": "Absolutely. Just contact our 24/7 support team before your scheduled return time and we will update your reservation subject to availability."
-  },
-  {
-    "id": 9,
-    "question": "Do you offer monthly rental discounts?",
-    "answer": "Yes, rentals of 30 days or longer receive discounted monthly rates, scheduled maintenance, and priority roadside support."
-  },
-  {
-    "id": 10,
-    "question": "What is the minimum driver age?",
-    "answer": "Minimum driver age ranges between 21 and 25 years depending on the vehicle category (economy vs. luxury)."
   }
 ]
