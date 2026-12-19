@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import Navbar from '../Component/Navbar';
 import Footer from '../Component/Footer';
 import Row from 'react-bootstrap/Row';
@@ -9,11 +10,44 @@ import Delivery from '../assets/Delivery.svg'
 import Fair_Pricing from '../assets/Fair_Pricing.svg'
 import Contact_banner from '../assets/Contact_banner.webp'
 import img_Compny from '../assets/img_Compny.webp'
+import { getAboutInfo } from '../services/api';
 
 import '../styles/Aboutus.css'
 
+const defaultAbout = {
+    stats: [
+        { id: 1, value: '154+', label: 'Cars available' },
+        { id: 2, value: '200+', label: 'Happy customers' },
+        { id: 3, value: '12+', label: 'Cities covered' },
+        { id: 4, value: '24/7', label: 'Customer support' },
+    ],
+    mission: 'To give everyone fast, reliable and affordable access to a car, with a simple online booking experience and honest service.',
+    vision: 'To become the most trusted car rental platform in Iran, known for quality vehicles and customer care.',
+};
 
 export function Aboutus() {
+    const [about, setAbout] = useState(defaultAbout);
+
+    useEffect(() => {
+        let isMounted = true;
+        getAboutInfo()
+            .then((data) => {
+                if (!isMounted || !data) return;
+                setAbout({
+                    stats: Array.isArray(data.stats) && data.stats.length > 0 ? data.stats : defaultAbout.stats,
+                    mission: data.mission || defaultAbout.mission,
+                    vision: data.vision || defaultAbout.vision,
+                });
+            })
+            .catch(() => {
+                // Keep fallback about info silently if backend is unreachable
+            });
+
+        return () => {
+            isMounted = false;
+        };
+    }, []);
+
     return (
         <>
             <section className="About-hero-section">
@@ -47,22 +81,12 @@ export function Aboutus() {
             </div>
 
             <div className='score-container'>
-                <div className='Score-Table'>
-                    <h1>[154]+</h1>
-                    <p>Cars available</p>
-                </div>
-                <div className='Score-Table'>
-                    <h1>[200]+</h1>
-                    <p>Happy customers</p>
-                </div>
-                <div className='Score-Table'>
-                    <h1>[12]+</h1>
-                    <p>Cities covered</p>
-                </div>
-                <div className='Score-Table'>
-                    <h1>24/7</h1>
-                    <p>Customer support</p>
-                </div>
+                {about.stats.map((stat) => (
+                    <div className='Score-Table' key={stat.id}>
+                        <h1>{stat.value}</h1>
+                        <p>{stat.label}</p>
+                    </div>
+                ))}
             </div>
 
             <div className="viewcar-header">
@@ -123,11 +147,11 @@ export function Aboutus() {
             <div className='mivi-container'>
                 <div className='mission-section'>
                     <h4>Our mission</h4>
-                    <p>To give everyone fast, reliable and affordable access to a car, with a simple online booking experience and honest service.</p>
+                    <p>{about.mission}</p>
                 </div>
                 <div className='vision-section'>
                     <h4>Our vision</h4>
-                    <p>To become the most trusted car rental platform in Iran, known for quality vehicles and customer care.</p>
+                    <p>{about.vision}</p>
                 </div>
             </div>
 
@@ -175,7 +199,7 @@ export function Aboutus() {
                     </Col>
 
                     <Col xs="auto" className="button-container">
-                        <Link to="/cars" className="rent-button">Rent a car</Link>
+                        <Link to="/car-details" className="rent-button">Rent a car</Link>
                         <Link to="/contact" className="Contat-button">Contact us</Link>
                     </Col>
                 </Row>

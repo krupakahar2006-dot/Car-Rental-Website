@@ -42,9 +42,11 @@
   white-space: nowrap;
 }
 
+.booking-tabs button.active,
 .booking-tabs button:hover {
   background-color: #194bf0;
   color: #fafbfe;
+  border-color: #194bf0;
 }
 
 .booking-tab {

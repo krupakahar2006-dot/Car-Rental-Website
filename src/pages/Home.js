@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { Viewcar } from "../Component/Viewcar";
 import Navbar from "../Component/Navbar";
 import { Howtorent } from "../Component/Howtorent";
@@ -66,23 +67,23 @@ export function Home() {
             <p>Car rental service in the shortest possible time!</p>
 
             <div className="hero-buttons">
-              <button type="button" className="btn-primary-yellow">
-                <img src={carBtnIcon} alt="" className="btn-icon" />
-                <span>Easy Car Reservation</span>
-              </button>
-              <button type="button" className="btn-outline-white">
+                <Link to="/car-details" className="btn-primary-yellow">
+                  <img src={carBtnIcon} alt="" className="btn-icon" />
+                  <span>Easy Car Reservation</span>
+              </Link>
+              <Link to="/contact" className="btn-outline-white">
                 <img src={arrowBtnIcon} alt="" className="btn-icon" />
                 <span>Contact Us</span>
-              </button>
-            </div>
+            </Link>
           </div>
         </div>
       </div>
+    </div>
       
-      {/* Overlaps bottom edge of .hero */}
-      <Bookingsearchbar />
+      {/* Overlaps bottom edge of .hero */ }
+  <Bookingsearchbar />
 
-      {/* Brand Logos Bar */}
+  {/* Brand Logos Bar */ }
       <section className="brands-section">
         <div className="brands-container">
           {brandLogos.map((brand) => (
@@ -103,6 +104,6 @@ export function Home() {
       <Carmagazine />
       <Footer />
 
-    </div>
+    </div >
   );
 }

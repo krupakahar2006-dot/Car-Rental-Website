@@ -1,37 +1,55 @@
-
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import question_img from '../assets/ASKEDQUESTIONS.png';
 import add from '../assets/add-square.svg';
+import { getFaqs } from '../services/api';
 import '../styles/Frequentlyquestion.css';
+
+const fallbackQuestions = [
+    {
+        question: "What happens if the car experiences a technical defect?",
+        answer: "If a technical defect occurs that is not caused by driver misuse, our roadside assistance team will repair the vehicle or provide a replacement car."
+    },
+    {
+        question: "Who is responsible for the cost of fuel and car wash in rental cars?",
+        answer: "When renting a car without a driver, cars are delivered washed and with a full tank of fuel to our valued customers. Upon returning the car, if the car needs a car wash or has a fuel shortage, the cost is the responsibility of the customer."
+    },
+    {
+        question: "Do AutoRent cars have insurance?",
+        answer: "Yes, all AutoRent vehicles include standard insurance coverage. Additional full-coverage options are available at the time of booking."
+    },
+    {
+        question: "What is the mileage limit for renting a car?",
+        answer: "Standard rentals come with a daily mileage allowance, with extra kilometers billed at a fixed rate. Unlimited mileage packages are also available."
+    }
+];
 
 export function Frequentlyquestions() {
     const [activeIndex, setActiveIndex] = useState(null);
+    const [questions, setQuestions] = useState(fallbackQuestions);
 
-    const questions = [
-        {
-            question: "What happens if the car experiences a technical defect?",
-            answer: "If a technical defect occurs that is not caused by driver misuse, our roadside assistance team will repair the vehicle or provide a replacement car."
-        },
-        {
-            question: "Who is responsible for the cost of fuel and car wash in rental cars?",
-            answer: "When renting a car without a driver, cars are delivered washed and with a full tank of fuel to our valued customers. Upon returning the car, if the car needs a car wash or has a fuel shortage, the cost is the responsibility of the customer."
-        },
-        {
-            question: "Do AutoRent cars have insurance?",
-            answer: "Yes, all AutoRent vehicles include standard insurance coverage. Additional full-coverage options are available at the time of booking."
-        },
-        {
-            question: "What is the mileage limit for renting a car?",
-            answer: "Standard rentals come with a daily mileage allowance, with extra kilometers billed at a fixed rate. Unlimited mileage packages are also available."
-        }
-    ];
+    useEffect(() => {
+        let isMounted = true;
+        getFaqs()
+            .then((data) => {
+                if (isMounted && Array.isArray(data) && data.length > 0) {
+                    setQuestions(data);
+                }
+            })
+            .catch(() => {
+                // Keep fallback FAQs if backend is unreachable
+            });
+
+        return () => {
+            isMounted = false;
+        };
+    }, []);
 
     const toggleFAQ = (index) => {
         setActiveIndex(activeIndex === index ? null : index);
     };
 
     return (
-        <section className="mt-5">
+        <section className="mt-5" id="faq">
 
             <div style={{ textAlign: "center", padding: "0 16px" }}>
                 <p className="viewcar-subtitle">
@@ -58,7 +76,7 @@ export function Frequentlyquestions() {
                             className={`question-container card ${
                                 activeIndex === index ? 'active' : ''
                             }`}
-                            key={index}
+                            key={item.id || index}
                         >
 
                             <div

@@ -191,9 +191,20 @@
     font-weight: 500;
 }
 
+.Filter-div.active,
 .Filter-div:hover {
     background: #1D4ED8;
     color: #f5f5f7;
+}
+
+.blog-clickable-card {
+    cursor: pointer;
+}
+
+.blog-reader-meta {
+    color: #1D4ED8;
+    font-size: 13px;
+    font-weight: 600;
 }
 
 

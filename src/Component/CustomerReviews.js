@@ -1,12 +1,93 @@
-
+import { useEffect, useState } from "react";
 import "../styles/Customer_reviews.css";
 import img from '../assets/img.png'
 import img1 from '../assets/img1.png'
 import img2 from '../assets/img2.png'
 import img3 from '../assets/img3.png'
 import img4 from '../assets/img4.png'
+import { getReviews } from '../services/api';
+
+const avatarMap = {
+  'img.png': img,
+  'img1.png': img1,
+  'img2.png': img2,
+  'img3.png': img3,
+  'img4.png': img4,
+};
+
+const fallbackReviews = [
+  {
+    id: 1,
+    name: 'Mohammad Javad Amini',
+    date: 'January 16, 2025',
+    rating: 5,
+    avatar: 'img1.png',
+    tabAvatar: 'img1.png',
+    text: 'Booking with AutoRent was smooth from start to finish. The car arrived spotless and right on schedule, and the support team answered every question promptly.',
+  },
+  {
+    id: 2,
+    name: 'Farzaneh Heydari',
+    date: 'February 02, 2025',
+    rating: 5,
+    avatar: 'img2.png',
+    tabAvatar: 'img2.png',
+    text: 'Great fleet selection and very transparent pricing with no hidden fees. I rented an SUV for our family trip and it performed flawlessly the entire week.',
+  },
+  {
+    id: 3,
+    name: 'Fatemeh Ebrahimifar',
+    date: 'March 11, 2025',
+    rating: 4,
+    avatar: 'img3.png',
+    tabAvatar: 'img3.png',
+    text: 'Convenient airport delivery and an easy return process. I appreciated how quickly the team handled my reservation change and kept everything hassle-free.',
+  },
+  {
+    id: 4,
+    name: 'Oldouz Bahavar',
+    date: 'March 20, 2025',
+    rating: 4,
+    avatar: 'img.png',
+    tabAvatar: 'img4.png',
+    isDefault: true,
+    text: 'It was the first time I was renting a car for a trip and I was looking for an experienced and reliable company! Without a doubt, I can say AutoRent is the best at what it does! Excellent support, very reasonable cost, easy rental and reservation process; no matter how much I praise them, it is not enough! I will definitely come to them again next time to rent a car.',
+  },
+];
 
 export function CustomerReviews() {
+  const [reviews, setReviews] = useState(fallbackReviews);
+  const [activeReviewId, setActiveReviewId] = useState(4);
+
+  useEffect(() => {
+    let isMounted = true;
+    getReviews()
+      .then((data) => {
+        if (!isMounted || !Array.isArray(data) || data.length === 0) return;
+        setReviews(data);
+        const defaultItem = data.find((r) => r.isDefault) || data[0];
+        if (defaultItem) {
+          setActiveReviewId(defaultItem.id);
+        }
+      })
+      .catch(() => {
+        // Keep fallback reviews if backend is unreachable
+      });
+
+    return () => {
+      isMounted = false;
+    };
+  }, []);
+
+  const activeReview =
+    reviews.find((review) => review.id === activeReviewId) || reviews[0];
+
+  const handleImageError = (e) => {
+    if (e.currentTarget.src !== img) {
+      e.currentTarget.src = img;
+    }
+  };
+
   return (
     <>
       <section className="reviews-section">
@@ -25,108 +106,64 @@ export function CustomerReviews() {
             {/* Review cards */}
             <div className="review-panels">
 
-              <article className="review-card" data-review="4">
+              <article className="review-card" data-review={activeReview.id}>
                 <div className="avatar-wrapper">
                   <img
-                    src={img}
-                    alt="Oldouz Bahavar"
+                    src={avatarMap[activeReview.avatar] || img}
+                    alt={`${activeReview.name} avatar`}
                     className="customer-avatar"
+                    onError={handleImageError}
                   />
                 </div>
 
                 <h3 className="customer-name">
-                  Oldouz Bahavar
+                  {activeReview.name}
                 </h3>
 
                 <div className="star-rating">
-                  <span className="star-icon filled">★</span>
-                  <span className="star-icon filled">★</span>
-                  <span className="star-icon filled">★</span>
-                  <span className="star-icon filled">★</span>
-                  <span className="star-icon empty">★</span>
+                  {[1, 2, 3, 4, 5].map((star) => (
+                    <span
+                      key={star}
+                      className={`star-icon ${star <= activeReview.rating ? 'filled' : 'empty'}`}
+                    >
+                      ★
+                    </span>
+                  ))}
                 </div>
 
                 <p className="review-text-r">
-                  It was the first time I was renting a car for a trip and
-                  I was looking for an experienced and reliable company!
-                  Without a doubt, I can say AutoRent is the best at what
-                  it does! Excellent support, very reasonable cost, easy
-                  rental and reservation process; no matter how much I
-                  praise them, it is not enough! I will definitely come
-                  to them again next time to rent a car.
+                  {activeReview.text}
                 </p>
               </article>
 
             </div>
 
             {/* Reviewer tabs */}
-            <div
-              className="reviewer-tabs"
-            >
+            <div className="reviewer-tabs">
 
-              <button type="button" className="reviewer-tab-card">
-                <img
-                  src={img1}
-                  alt=""
-                  className="tab-avatar"
-                />
-                <span className="tab-info">
-                  <span className="tab-name">
-                    Mohammad Javad Amini
+              {reviews.map((review) => (
+                <button
+                  type="button"
+                  className={`reviewer-tab-card ${review.id === activeReview.id ? 'active' : ''}`}
+                  key={review.id}
+                  onClick={() => setActiveReviewId(review.id)}
+                >
+                  <img
+                    src={avatarMap[review.tabAvatar || review.avatar] || img1}
+                    alt={review.name}
+                    className="tab-avatar"
+                    onError={handleImageError}
+                  />
+                  <span className="tab-info">
+                    <span className="tab-name">
+                      {review.name}
+                    </span>
+                    <span className="tab-date">
+                      {review.date}
+                    </span>
                   </span>
-                  <span className="tab-date">
-                    January 16, 2021
-                  </span>
-                </span>
-              </button>
-
-              <button type="button" className="reviewer-tab-card">
-                <img
-                  src={img2}
-                  alt=""
-                  className="tab-avatar"
-                />
-                <span className="tab-info">
-                  <span className="tab-name">
-                    Farzaneh Heydari
-                  </span>
-                  <span className="tab-date">
-                    January 17, 2002
-                  </span>
-                </span>
-              </button>
-
-              <button type="button" className="reviewer-tab-card">
-                <img
-                  src={img3}
-                  alt=""
-                  className="tab-avatar"
-                />
-                <span className="tab-info">
-                  <span className="tab-name">
-                    Fatemeh Ebrahimifar
-                  </span>
-                  <span className="tab-date">
-                    January 17, 2002
-                  </span>
-                </span>
-              </button>
-
-              <button type="button" className="reviewer-tab-card">
-                <img
-                  src={img4}
-                  alt=""
-                  className="tab-avatar"
-                />
-                <span className="tab-info">
-                  <span className="tab-name">
-                    Oldouz Bahavar
-                  </span>
-                  <span className="tab-date">
-                    January 17, 2002
-                  </span>
-                </span>
-              </button>
+                </button>
+              ))}
 
             </div>
           </div>

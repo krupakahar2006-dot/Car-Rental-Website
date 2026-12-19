@@ -1,13 +1,68 @@
+import { useEffect, useState } from 'react';
 import article1 from '../assets/article1.png';
 import article2 from '../assets/article2.png';
 import article3 from '../assets/article3.png';
+import familyCar from '../assets/Family-Car.webp';
 import clock from '../assets/clock.svg';
 import eyes from '../assets/eyes_icon.svg';
 import arrowright from '../assets/arrow-right.svg';
 import '../styles/Carmagazine.css';
 import { Link } from 'react-router-dom';
+import { getBlogs } from '../services/api';
+
+const blogImages = {
+    'Family-Car.webp': familyCar,
+    'article1.png': article1,
+    'article2.png': article2,
+    'article3.png': article3,
+};
+
+const fallbackArticles = [
+    {
+        id: 2,
+        title: 'Various Ways to Rent a Car',
+        excerpt: "Today, with changes in people's lifestyles and economic conditions, societal needs and access have undergone transformations...",
+        readTime: '3 Min',
+        views: '1,213',
+        image: 'article1.png',
+    },
+    {
+        id: 3,
+        title: 'Different Methods for Car Rental',
+        excerpt: "Today, with changes in people's lifestyles and economic conditions, societal needs and access have undergone transformations...",
+        readTime: '3 Min',
+        views: '1,213',
+        image: 'article2.png',
+    },
+    {
+        id: 4,
+        title: 'Choosing the Right Car for Family Road Trips',
+        excerpt: 'Learn how to balance passenger seating, trunk volume, fuel efficiency, and safety features before your next highway getaway.',
+        readTime: '6 Min',
+        views: '2,104',
+        image: 'article3.png',
+    },
+];
 
 export function Carmagazine() {
+    const [articles, setArticles] = useState(fallbackArticles);
+
+    useEffect(() => {
+        let isMounted = true;
+        getBlogs()
+            .then((data) => {
+                if (!isMounted || !Array.isArray(data) || data.length === 0) return;
+                setArticles(data.filter((b) => !b.featured).slice(0, 3));
+            })
+            .catch(() => {
+                // Keep fallback articles silently if backend is unreachable
+            });
+
+        return () => {
+            isMounted = false;
+        };
+    }, []);
+
     return (
         <section className="magazine-section">
             <div className="magazine-container">
@@ -26,86 +81,31 @@ export function Carmagazine() {
                 </div>
 
                 <div className="magazine-grid">
-                    {/* Card 1 */}
-                    <Link to="/Blog" className="magazine-card">
-                        <div className="magazine-img-wrapper">
-                            <img
-                                src={article1}
-                                alt="Various Ways to Rent a Car"
-                                className="magazine-img"
-                            />
-                        </div>
-
-                        <div className="magazine-content">
-                            <h3 className="magazine-card-title">Various Ways to Rent a Car</h3>
-                            <p className="magazine-card-desc">
-                                Today, with changes in people's lifestyles and economic conditions, societal needs and access have undergone transformations...
-                            </p>
-
-                            <div className="magazine-meta">
-                                <span className="meta-item">
-                                    <span><img src={clock} alt="clock_icon" /></span> 3 Min
-                                </span>
-                                <span className="meta-item">
-                                    <span><img src={eyes} alt="eyes_icon" className="meta-icon" /></span> 1,213
-                                </span>
+                    {articles.map((article) => (
+                        <Link to={`/blog/${article.id}`} className="magazine-card" key={article.id}>
+                            <div className="magazine-img-wrapper">
+                                <img
+                                    src={blogImages[article.image] || article1}
+                                    alt={article.title}
+                                    className="magazine-img"
+                                />
                             </div>
-                        </div>
-                    </Link>
 
-                    {/* Card 2 */}
-                    <Link to="/Blog" className="magazine-card">
-                        <div className="magazine-img-wrapper">
-                            <img
-                                src={article2}
-                                alt="Different Methods for Car Rental"
-                                className="magazine-img"
-                            />
-                        </div>
+                            <div className="magazine-content">
+                                <h3 className="magazine-card-title">{article.title}</h3>
+                                <p className="magazine-card-desc">{article.excerpt}</p>
 
-                        <div className="magazine-content">
-                            <h3 className="magazine-card-title">Different Methods for Car Rental</h3>
-                            <p className="magazine-card-desc">
-                                Today, with changes in people's lifestyles and economic conditions, societal needs and access have undergone transformations...
-                            </p>
-
-                            <div className="magazine-meta">
-                                <span className="meta-item">
-                                    <span><img src={clock} alt="clock_icon" /></span> 3 Min
-                                </span>
-                                <span className="meta-item">
-                                    <span><img src={eyes} alt="eyes_icon" className="meta-icon" /></span> 1,213
-                                </span>
+                                <div className="magazine-meta">
+                                    <span className="meta-item">
+                                        <span><img src={clock} alt="clock_icon" /></span> {article.readTime}
+                                    </span>
+                                    <span className="meta-item">
+                                        <span><img src={eyes} alt="eyes_icon" className="meta-icon" /></span> {article.views}
+                                    </span>
+                                </div>
                             </div>
-                        </div>
-                    </Link>
-
-                    {/* Card 3 */}
-                    <Link to="/Blog" className="magazine-card">
-                        <div className="magazine-img-wrapper">
-                            <img
-                                src={article3}
-                                alt="Different Methods for Car Rental"
-                                className="magazine-img"
-                            />
-                        </div>
-
-                        <div className="magazine-content">
-                            <h3 className="magazine-card-title">Different Methods for Car Rental</h3>
-                            <p className="magazine-card-desc">
-                                Today, with changes in people's lifestyles and economic conditions, societal needs and access have undergone transformations...
-                            </p>
-
-                            <div className="magazine-meta">
-                                <span className="meta-item">
-                                    <span><img src={clock} alt="clock_icon" /></span> 3 Min
-                                </span>
-                                <span className="meta-item">
-                                    <span><img src={eyes} alt="eyes_icon" className="meta-icon" /></span> 1,213
-                                </span>
-                            </div>
-                        </div>
-                    </Link>
+                        </Link>
+                    ))}
                 </div>
             </div>
         </section>

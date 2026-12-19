@@ -1,3 +1,5 @@
+import { useEffect, useState } from 'react';
+import { useLocation, useParams } from 'react-router-dom';
 import mercedes_sedan from '../assets/mercedes_sedan.webp'
 import 'bootstrap-icons/font/bootstrap-icons.css';
 import mercedes_sedan_1 from '../assets/mercedes_rear_1.webp'
@@ -5,6 +7,12 @@ import mercedes_sedan_2 from '../assets/mercedes_rear_2.webp'
 import mercedes_sedan_3 from '../assets/mercedes_rear_3.webp'
 import mercedes_sedan_4 from '../assets/mercedes_rear_4.webp'
 import mercedes_sedan_5 from '../assets/mercedes_rear_5.webp'
+import car1 from '../assets/car1.png';
+import car2 from '../assets/car2.png';
+import car3 from '../assets/car3.png';
+import car4 from '../assets/car4.png';
+import car5 from '../assets/car5.png';
+import car6 from '../assets/car6.png';
 import '../styles/CarDetails.css'
 
 
@@ -16,9 +24,266 @@ import Capacity from '../assets/Capacity.svg'
 import Steering from '../assets/Steering.svg'
 import Model from '../assets/Model.svg'
 import Avtar from '../assets/Avtar_img.png'
+import { createBooking, getCarById } from '../services/api';
 
+const carImageMap = {
+    'mercedes_sedan.webp': mercedes_sedan,
+    'mercedes_rear_1.webp': mercedes_sedan_1,
+    'mercedes_rear_2.webp': mercedes_sedan_2,
+    'mercedes_rear_3.webp': mercedes_sedan_3,
+    'mercedes_rear_4.webp': mercedes_sedan_4,
+    'mercedes_rear_5.webp': mercedes_sedan_5,
+    'car1.png': car1,
+    'car2.png': car2,
+    'car3.png': car3,
+    'car4.png': car4,
+    'car5.png': car5,
+    'car6.png': car6,
+};
+
+const defaultCar = {
+    id: 7,
+    name: 'Benz S500',
+    rating: 4,
+    price: '32,045,275',
+    pricePerDay: 32045275,
+    monthlyPrice: '28,500,000',
+    minDriverAge: '25 Years',
+    capacity: '4 Passengers',
+    luggage: '2 large Bags',
+    image: 'mercedes_sedan.webp',
+    gallery: [
+        'mercedes_sedan.webp',
+        'mercedes_rear_1.webp',
+        'mercedes_rear_2.webp',
+        'mercedes_rear_3.webp',
+        'mercedes_rear_4.webp',
+        'mercedes_rear_5.webp',
+    ],
+    coverage: {
+        price: { basic: '0', full: '32,045,275' },
+        securityDeposit: { basic: '250,000,000', full: '250,000,000' },
+        minorDamage: { basic: '250,000,000', full: '50,000,000' },
+        majorDamage: { basic: '1,500,000,000', full: '500,000,000' },
+        depreciation: { basic: 'In Full', full: 'Not Charged' },
+        downtime: {
+            basic: 'All days of downtime\nat rental price',
+            full: 'Half of rental price\nMax 30 days',
+        },
+    },
+    specs: {
+        mileage: '12 km',
+        transmission: 'Automatic',
+        fuelType: 'Petrol',
+        capacity: '4 Seats',
+        steering: 'Hydraulic',
+        model: '2014',
+    },
+    features: [
+        'Air Conditioning',
+        'Power Steering',
+        'Bluetooth',
+        'GPS Navigation',
+        'Sunroof',
+        'Airbags',
+    ],
+    aboutTitle: 'Benz S500 Car Rental',
+    description:
+        'Renting a Benz S500 offers a full-size luxury flagship sedan from Mercedes-Benz. The first generation of the S-Class was introduced in 1972. Although in prior years, the German manufacturer Mercedes-Benz included other luxury cars in its product lineup under different names, this generation of the S-Class made its public debut at the 2006 Detroit Auto Show. Currently, models of this car are available in the Otorent collection. The full electronic suspension system, which makes road bumps virtually unnoticeable, is one of the unique features of this vehicle. For this reason, it is an excellent choice for out-of-town trips and, due to its elegance,is also considered among luxury ceremonial vehicles.',
+    review: {
+        date: 'Mar 12, 2024',
+        rating: '4.2',
+        text: 'It was excellent! I highly recommend renting a car from you at least once.',
+    },
+};
+
+const locationOptions = [
+    'Tehran - Imam Khomeini Airport',
+    'Tehran - Mehrabad Airport',
+    'Tehran - Shadman St.',
+    'Ahmedabad',
+    'Surat',
+];
+
+const parseAmount = (value) => {
+    if (typeof value === 'number' && !Number.isNaN(value)) return value;
+    const cleaned = String(value || '0').replace(/[^\d.]/g, '');
+    const parsed = Number(cleaned);
+    return Number.isNaN(parsed) ? 0 : parsed;
+};
+
+const calculateRentalDays = (start, end) => {
+    if (!start || !end) return 1;
+    const startDate = new Date(start);
+    const endDate = new Date(end);
+    if (Number.isNaN(startDate.getTime()) || Number.isNaN(endDate.getTime())) return 1;
+    const diffMs = endDate.getTime() - startDate.getTime();
+    const diffDays = Math.ceil(diffMs / (1000 * 60 * 60 * 24));
+    return diffDays > 0 ? diffDays : 1;
+};
 
 export function Cardetail() {
+    const location = useLocation();
+    const params = useParams();
+    const searchParams = new URLSearchParams(location.search);
+    const requestedCarId = params.id || location.state?.carId || searchParams.get('id') || 7;
+    const prefill = location.state?.bookingPrefill || {};
+
+    const [car, setCar] = useState(defaultCar);
+    const [activeSlideIndex, setActiveSlideIndex] = useState(0);
+    const [rentalType, setRentalType] = useState('Daily Rental');
+    const [serviceType, setServiceType] = useState(prefill.serviceType || 'Self-Drive Car Rental');
+    const [pickupLocation, setPickupLocation] = useState(prefill.pickupLocation || '');
+    const [returnLocation, setReturnLocation] = useState(prefill.returnLocation || prefill.pickupLocation || '');
+    const [pickupDate, setPickupDate] = useState(prefill.pickupDate || '');
+    const [pickupTime, setPickupTime] = useState(prefill.pickupTime || '');
+    const [returnDate, setReturnDate] = useState(prefill.returnDate || '');
+    const [returnTime, setReturnTime] = useState(prefill.returnTime || '');
+    const [deliveryOption, setDeliveryOption] = useState('Self Pickup');
+    const [insuranceType, setInsuranceType] = useState('Basic Insurance');
+    const [bookingStatus, setBookingStatus] = useState({ type: '', message: '' });
+    const [submitting, setSubmitting] = useState(false);
+
+    useEffect(() => {
+        if (location.state?.bookingPrefill) {
+            const nextPrefill = location.state.bookingPrefill;
+            if (nextPrefill.serviceType) setServiceType(nextPrefill.serviceType);
+            if (nextPrefill.pickupLocation) setPickupLocation(nextPrefill.pickupLocation);
+            if (nextPrefill.returnLocation || nextPrefill.pickupLocation) {
+                setReturnLocation(nextPrefill.returnLocation || nextPrefill.pickupLocation);
+            }
+            if (nextPrefill.pickupDate) setPickupDate(nextPrefill.pickupDate);
+            if (nextPrefill.pickupTime) setPickupTime(nextPrefill.pickupTime);
+            if (nextPrefill.returnDate) setReturnDate(nextPrefill.returnDate);
+            if (nextPrefill.returnTime) setReturnTime(nextPrefill.returnTime);
+        }
+    }, [location.state]);
+
+    useEffect(() => {
+        let isMounted = true;
+        getCarById(requestedCarId)
+            .then((data) => {
+                if (!isMounted || !data || !data.name) return;
+                const nextGallery =
+                    Array.isArray(data.gallery) && data.gallery.length > 0
+                        ? data.gallery
+                        : [data.image || defaultCar.image];
+                setCar({
+                    ...defaultCar,
+                    ...data,
+                    coverage: data.coverage || defaultCar.coverage,
+                    specs: { ...defaultCar.specs, ...(data.specs || {}) },
+                    features: data.features || defaultCar.features,
+                    gallery: nextGallery,
+                    review: data.review || defaultCar.review,
+                });
+                setActiveSlideIndex(0);
+            })
+            .catch(() => {
+                // Keep default Benz S500 details if backend is unreachable
+            });
+
+        return () => {
+            isMounted = false;
+        };
+    }, [requestedCarId]);
+
+    const coverage = car.coverage || defaultCar.coverage;
+    const downtimeBasicLines = (coverage.downtime?.basic || '').split('\n');
+    const downtimeFullLines = (coverage.downtime?.full || '').split('\n');
+    const galleryImages =
+        Array.isArray(car.gallery) && car.gallery.length > 0
+            ? car.gallery
+            : defaultCar.gallery;
+    const safeSlideIndex = activeSlideIndex % galleryImages.length;
+    const activeImage = carImageMap[galleryImages[safeSlideIndex]] || carImageMap[car.image] || mercedes_sedan;
+    const features = car.features || defaultCar.features;
+
+    const rentalDays = calculateRentalDays(pickupDate, returnDate);
+    const ratePerDay =
+        rentalType === 'Monthly Rental'
+            ? parseAmount(car.monthlyPrice || car.price)
+            : parseAmount(car.pricePerDay || car.price);
+    const insuranceCost =
+        insuranceType === 'Full Insurance'
+            ? parseAmount(coverage.price?.full)
+            : parseAmount(coverage.price?.basic);
+    const estimatedTotal = ratePerDay * rentalDays + insuranceCost;
+
+    const handlePrevSlide = () => {
+        setActiveSlideIndex((prev) =>
+            prev === 0 ? galleryImages.length - 1 : prev - 1
+        );
+    };
+
+    const handleNextSlide = () => {
+        setActiveSlideIndex((prev) =>
+            prev === galleryImages.length - 1 ? 0 : prev + 1
+        );
+    };
+
+    const handleBookingSubmit = async () => {
+        if (!pickupLocation || !pickupDate || !returnDate) {
+            setBookingStatus({
+                type: 'error',
+                message: 'Please select pickup location, pickup date, and return date.',
+            });
+            return;
+        }
+
+        if (returnDate < pickupDate) {
+            setBookingStatus({
+                type: 'error',
+                message: 'Return date must be on or after the pickup date.',
+            });
+            return;
+        }
+
+        try {
+            setSubmitting(true);
+            setBookingStatus({ type: '', message: '' });
+            const result = await createBooking({
+                carId: car.id,
+                carName: car.name,
+                rentalType,
+                serviceType,
+                pickupLocation,
+                returnLocation: returnLocation || pickupLocation,
+                pickupDate,
+                pickupTime,
+                returnDate,
+                returnTime,
+                deliveryOption,
+                insuranceType,
+                rentalDays,
+                estimatedTotal,
+            });
+            setBookingStatus({
+                type: 'success',
+                message: `Confirmed: ${result.confirmationId}`,
+            });
+        } catch (err) {
+            setBookingStatus({
+                type: 'error',
+                message: err.message || 'Could not submit booking. Please try again.',
+            });
+        } finally {
+            setSubmitting(false);
+        }
+    };
+
+    const renderStars = (rating = 4) => {
+        const filled = Math.round(rating);
+        return [1, 2, 3, 4, 5].map((num) => (
+            <span
+                key={num}
+                className={`star ${num <= filled ? 'filled' : 'empty'}`}
+            >
+                {num <= filled ? '★' : '☆'}
+            </span>
+        ));
+    };
+
     return (
         <>
             <div className="container car-details-page">
@@ -31,51 +296,141 @@ export function Cardetail() {
                             <h5>Reservation Details</h5>
 
                             <div className="booking-tabs">
-                                <button className="Car-Booking-Butoon">Daily Rental</button>
-                                <button className="Car-Booking-Butoon">Monthly Rental</button>
+                                <button
+                                    type="button"
+                                    className={`Car-Booking-Butoon ${rentalType === 'Daily Rental' ? 'active' : ''}`}
+                                    onClick={() => setRentalType('Daily Rental')}
+                                >
+                                    Daily Rental
+                                </button>
+                                <button
+                                    type="button"
+                                    className={`Car-Booking-Butoon ${rentalType === 'Monthly Rental' ? 'active' : ''}`}
+                                    onClick={() => setRentalType('Monthly Rental')}
+                                >
+                                    Monthly Rental
+                                </button>
                             </div>
 
                             <label>Pickup Location</label>
-                            <select className="form-select">
-                                <option>Select Pickup Location</option>
-                                <option>Ahmedabad</option>
-                                <option>Surat</option>
+                            <select
+                                className="form-select"
+                                value={pickupLocation}
+                                onChange={(e) => setPickupLocation(e.target.value)}
+                            >
+                                <option value="">Select Pickup Location</option>
+                                {locationOptions.map((loc) => (
+                                    <option key={loc} value={loc}>{loc}</option>
+                                ))}
                             </select>
 
                             <label>Return Location</label>
-                            <select className="form-select">
-                                <option>Select Return Location</option>
-                                <option>Ahmedabad</option>
-                                <option>Surat</option>
+                            <select
+                                className="form-select"
+                                value={returnLocation}
+                                onChange={(e) => setReturnLocation(e.target.value)}
+                            >
+                                <option value="">Select Return Location</option>
+                                {locationOptions.map((loc) => (
+                                    <option key={loc} value={loc}>{loc}</option>
+                                ))}
                             </select>
 
                             <label>Pickup Date</label>
-                            <input type="date" className="form-control" />
+                            <input
+                                type="date"
+                                className="form-control"
+                                value={pickupDate}
+                                onChange={(e) => setPickupDate(e.target.value)}
+                            />
 
                             <label>Pickup Time</label>
-                            <input type="time" className="form-control" />
+                            <input
+                                type="time"
+                                className="form-control"
+                                value={pickupTime}
+                                onChange={(e) => setPickupTime(e.target.value)}
+                            />
 
                             <label>Return Date</label>
-                            <input type="date" className="form-control" />
+                            <input
+                                type="date"
+                                className="form-control"
+                                value={returnDate}
+                                onChange={(e) => setReturnDate(e.target.value)}
+                            />
 
                             <label>Return Time</label>
-                            <input type="time" className="form-control" />
+                            <input
+                                type="time"
+                                className="form-control"
+                                value={returnTime}
+                                onChange={(e) => setReturnTime(e.target.value)}
+                            />
 
                             <div className="booking-option">
                                 <label>
-                                    <input type="radio" name="delivery" defaultChecked />
+                                    <input
+                                        type="radio"
+                                        name="delivery"
+                                        checked={deliveryOption === 'Self Pickup'}
+                                        onChange={() => setDeliveryOption('Self Pickup')}
+                                    />
                                     Self Pickup
                                 </label>
 
                                 <label>
-                                    <input type="radio" name="delivery" />
+                                    <input
+                                        type="radio"
+                                        name="delivery"
+                                        checked={deliveryOption === 'Home Delivery'}
+                                        onChange={() => setDeliveryOption('Home Delivery')}
+                                    />
                                     Home Delivery
                                 </label>
                             </div>
 
-                            <button className="booking-btn">
-                                Book This Car
+                            <div className="reservation-summary">
+                                <div className="summary-row">
+                                    <span>Vehicle</span>
+                                    <strong>{car.shortName || car.name}</strong>
+                                </div>
+                                <div className="summary-row">
+                                    <span>Service</span>
+                                    <strong>{serviceType}</strong>
+                                </div>
+                                <div className="summary-row">
+                                    <span>Duration</span>
+                                    <strong>{rentalDays} {rentalDays === 1 ? 'Day' : 'Days'}</strong>
+                                </div>
+                                <div className="summary-row">
+                                    <span>Insurance</span>
+                                    <strong>{insuranceType}</strong>
+                                </div>
+                                <div className="summary-row summary-total">
+                                    <span>Estimated Total</span>
+                                    <strong>{estimatedTotal.toLocaleString()}</strong>
+                                </div>
+                            </div>
+
+                            <button
+                                type="button"
+                                className="booking-btn"
+                                onClick={handleBookingSubmit}
+                                disabled={submitting}
+                            >
+                                {submitting
+                                    ? 'Submitting...'
+                                    : bookingStatus.type === 'success'
+                                        ? bookingStatus.message
+                                        : 'Book This Car'}
                             </button>
+
+                            {bookingStatus.type === 'error' && (
+                                <small className="d-block mt-2 text-danger" role="alert">
+                                    {bookingStatus.message}
+                                </small>
+                            )}
 
                         </div>
                     </div>
@@ -87,14 +442,10 @@ export function Cardetail() {
                         {/* CAR HEADER */}
                         <div className="detail-card">
                             <div className="car-main-div">
-                                <h5 className="coverage-title">Benz S500</h5>
+                                <h5 className="coverage-title">{car.name}</h5>
 
                                 <div className="car-rating ">
-                                    <span className="star filled">★</span>
-                                    <span className="star filled">★</span>
-                                    <span className="star filled">★</span>
-                                    <span className="star filled">★</span>
-                                    <span className="star empty">☆</span>
+                                    {renderStars(car.rating)}
                                 </div>
                             </div>
 
@@ -112,7 +463,7 @@ export function Cardetail() {
                                     </div>
 
                                     <span>
-                                        Min. Driver Age: 25 Years
+                                        Min. Driver Age: {car.minDriverAge}
                                     </span>
                                 </div>
 
@@ -123,7 +474,7 @@ export function Cardetail() {
                                     </div>
 
                                     <span>
-                                        Capacity: 4 Passengers
+                                        Capacity: {car.capacity}
                                     </span>
                                 </div>
 
@@ -134,7 +485,7 @@ export function Cardetail() {
                                     </div>
 
                                     <span>
-                                        Luggage: 2 large Bags
+                                        Luggage: {car.luggage}
                                     </span>
                                 </div>
 
@@ -142,21 +493,48 @@ export function Cardetail() {
                         </div>
 
 
-                        {/* CAR IMAGE GALLERY */}
+                        {/* CAR IMAGE GALLERY CAROUSEL */}
                         <div className="detail-card car-gallery">
+                            <div className="car-carousel-stage">
+                                <button
+                                    type="button"
+                                    className="carousel-nav-btn carousel-prev"
+                                    onClick={handlePrevSlide}
+                                    aria-label="Previous car image"
+                                >
+                                    <i className="bi bi-chevron-left"></i>
+                                </button>
 
-                            <img
-                                src={mercedes_sedan}
-                                className="main-car-img"
-                                alt="Mercedes car"
-                            />
+                                <img
+                                    src={activeImage}
+                                    className="main-car-img"
+                                    alt={`${car.name} view ${safeSlideIndex + 1}`}
+                                />
+
+                                <button
+                                    type="button"
+                                    className="carousel-nav-btn carousel-next"
+                                    onClick={handleNextSlide}
+                                    aria-label="Next car image"
+                                >
+                                    <i className="bi bi-chevron-right"></i>
+                                </button>
+
+                                <span className="carousel-counter">
+                                    {safeSlideIndex + 1} / {galleryImages.length}
+                                </span>
+                            </div>
 
                             <div className="car-thumbnails">
-                                <img src={mercedes_sedan_1} alt="Car front" />
-                                <img src={mercedes_sedan_2} alt="Car side" />
-                                <img src={mercedes_sedan_3} alt="Car interior" />
-                                <img src={mercedes_sedan_4} alt="Car seats" />
-                                <img src={mercedes_sedan_5} alt="Car back" />
+                                {galleryImages.map((imgName, idx) => (
+                                    <img
+                                        key={`${imgName}-${idx}`}
+                                        src={carImageMap[imgName] || mercedes_sedan_1}
+                                        alt={`${car.name} thumbnail ${idx + 1}`}
+                                        className={idx === safeSlideIndex ? 'active-thumb' : ''}
+                                        onClick={() => setActiveSlideIndex(idx)}
+                                    />
+                                ))}
                             </div>
 
                         </div>
@@ -178,14 +556,24 @@ export function Cardetail() {
 
                                     <div>
                                         <label className="insurance-option">
-                                            <input type="radio" name="insurance" defaultChecked />
+                                            <input
+                                                type="radio"
+                                                name="insurance"
+                                                checked={insuranceType === 'Basic Insurance'}
+                                                onChange={() => setInsuranceType('Basic Insurance')}
+                                            />
                                             Basic Insurance
                                         </label>
                                     </div>
 
                                     <div>
                                         <label className="insurance-option">
-                                            <input type="radio" name="insurance" />
+                                            <input
+                                                type="radio"
+                                                name="insurance"
+                                                checked={insuranceType === 'Full Insurance'}
+                                                onChange={() => setInsuranceType('Full Insurance')}
+                                            />
                                             Full Insurance
                                         </label>
                                     </div>
@@ -194,43 +582,43 @@ export function Cardetail() {
                                 {/* Price */}
                                 <div className="coverage-row">
                                     <div>Price</div>
-                                    <div>0</div>
-                                    <div>32,045,275</div>
+                                    <div>{coverage.price.basic}</div>
+                                    <div>{coverage.price.full}</div>
                                 </div>
 
                                 {/* Security Deposit */}
                                 <div className="coverage-row">
                                     <div>Security Deposit</div>
-                                    <div>250,000,000</div>
-                                    <div>250,000,000</div>
+                                    <div>{coverage.securityDeposit.basic}</div>
+                                    <div>{coverage.securityDeposit.full}</div>
                                 </div>
 
                                 {/* Minor Damage */}
                                 <div className="coverage-row">
                                     <div>Max Minor Damage Liability</div>
-                                    <div>250,000,000</div>
-                                    <div>50,000,000</div>
+                                    <div>{coverage.minorDamage.basic}</div>
+                                    <div>{coverage.minorDamage.full}</div>
                                 </div>
 
                                 {/* Major Damage */}
                                 <div className="coverage-row">
                                     <div>Max Major Damage Liability</div>
-                                    <div>1,500,000,000</div>
-                                    <div>500,000,000</div>
+                                    <div>{coverage.majorDamage.basic}</div>
+                                    <div>{coverage.majorDamage.full}</div>
                                 </div>
 
                                 {/* Depreciation */}
                                 <div className="coverage-row">
                                     <div>Car Depreciation in Accident</div>
-                                    <div>In Full</div>
-                                    <div>Not Charged</div>
+                                    <div>{coverage.depreciation.basic}</div>
+                                    <div>{coverage.depreciation.full}</div>
                                 </div>
 
                                 {/* Downtime */}
                                 <div className="coverage-row last-row">
                                     <div>Car Downtime / Off-road Fee</div>
-                                    <div>All days of downtime<br />at rental price</div>
-                                    <div>Half of rental price<br />Max 30 days</div>
+                                    <div>{downtimeBasicLines[0]}<br />{downtimeBasicLines[1]}</div>
+                                    <div>{downtimeFullLines[0]}<br />{downtimeFullLines[1]}</div>
                                 </div>
 
                             </div>
@@ -256,7 +644,7 @@ export function Cardetail() {
                                         </div>
                                         <div className="specification-info">
                                             <h5>Mileage</h5>
-                                            <p>12 km</p>
+                                            <p>{car.specs.mileage}</p>
                                         </div>
                                     </div>
                                 </div>
@@ -269,7 +657,7 @@ export function Cardetail() {
                                         </div>
                                         <div className="specification-info">
                                             <h5>Transmission</h5>
-                                            <p>Automatic</p>
+                                            <p>{car.specs.transmission}</p>
                                         </div>
                                     </div>
                                 </div>
@@ -282,7 +670,7 @@ export function Cardetail() {
                                         </div>
                                         <div className="specification-info">
                                             <h5>Fuel Type</h5>
-                                            <p>Petrol</p>
+                                            <p>{car.specs.fuelType}</p>
                                         </div>
                                     </div>
                                 </div>
@@ -295,7 +683,7 @@ export function Cardetail() {
                                         </div>
                                         <div className="specification-info">
                                             <h5>Capacity</h5>
-                                            <p>4 Seats</p>
+                                            <p>{car.specs.capacity}</p>
                                         </div>
                                     </div>
                                 </div>
@@ -308,7 +696,7 @@ export function Cardetail() {
                                         </div>
                                         <div className="specification-info">
                                             <h5>Steering</h5>
-                                            <p>Hydraulic</p>
+                                            <p>{car.specs.steering}</p>
                                         </div>
                                     </div>
                                 </div>
@@ -321,7 +709,7 @@ export function Cardetail() {
                                         </div>
                                         <div className="specification-info">
                                             <h5>Model</h5>
-                                            <p>2014</p>
+                                            <p>{car.specs.model}</p>
                                         </div>
                                     </div>
                                 </div>
@@ -340,59 +728,16 @@ export function Cardetail() {
 
                             <div className="row features-list">
 
-                                <div className="col-md-4 col-12">
-                                    <div className="feature-item">
-                                        <div className="feature-icon">
-                                            <img src={arrow_swap} alt="Feature icon" />
+                                {features.map((feature, idx) => (
+                                    <div className="col-md-4 col-12" key={idx}>
+                                        <div className="feature-item">
+                                            <div className="feature-icon">
+                                                <img src={arrow_swap} alt="Feature icon" />
+                                            </div>
+                                            <p>{feature}</p>
                                         </div>
-                                        <p>Air Conditioning</p>
                                     </div>
-                                </div>
-
-                                <div className="col-md-4 col-12">
-                                    <div className="feature-item">
-                                        <div className="feature-icon">
-                                            <img src={arrow_swap} alt="Feature icon" />
-                                        </div>
-                                        <p>Power Steering</p>
-                                    </div>
-                                </div>
-
-                                <div className="col-md-4 col-12">
-                                    <div className="feature-item">
-                                        <div className="feature-icon">
-                                            <img src={arrow_swap} alt="Feature icon" />
-                                        </div>
-                                        <p>Bluetooth</p>
-                                    </div>
-                                </div>
-
-                                <div className="col-md-4 col-12">
-                                    <div className="feature-item">
-                                        <div className="feature-icon">
-                                            <img src={arrow_swap} alt="Feature icon" />
-                                        </div>
-                                        <p>GPS Navigation</p>
-                                    </div>
-                                </div>
-
-                                <div className="col-md-4 col-12">
-                                    <div className="feature-item">
-                                        <div className="feature-icon">
-                                            <img src={arrow_swap} alt="Feature icon" />
-                                        </div>
-                                        <p>Sunroof</p>
-                                    </div>
-                                </div>
-
-                                <div className="col-md-4 col-12">
-                                    <div className="feature-item">
-                                        <div className="feature-icon">
-                                            <img src={arrow_swap} alt="Feature icon" />
-                                        </div>
-                                        <p>Airbags</p>
-                                    </div>
-                                </div>
+                                ))}
 
                             </div>
                         </div>
@@ -406,16 +751,9 @@ export function Cardetail() {
                                 <span></span>
                             </div>
 
-                            <h4 className="ABOUT-title">Benz S500 Car Rental</h4>
+                            <h4 className="ABOUT-title">{car.aboutTitle || `${car.name} Car Rental`}</h4>
                             <p className="description">
-                                Renting a Benz S500 offers a full-size luxury flagship sedan from Mercedes-Benz.
-                                The first generation of the S-Class was introduced in 1972. Although in prior years,
-                                the German manufacturer Mercedes-Benz included other luxury cars in its product lineup
-                                under different names, this generation of the S-Class made its public debut at the 2006
-                                Detroit Auto Show. Currently, models of this car are available in the Otorent collection.
-                                The full electronic suspension system, which makes road bumps virtually unnoticeable, is one of
-                                the unique features of this vehicle. For this reason, it is an excellent choice for out-of-town
-                                trips and, due to its elegance,is also considered among luxury ceremonial vehicles.
+                                {car.description}
                             </p>
                         </div>
 
@@ -440,20 +778,19 @@ export function Cardetail() {
                                         </div>
 
                                         <span className="review-date">
-                                            Mar 12, 2024
+                                            {car.review?.date || 'Mar 12, 2024'}
                                         </span>
                                     </div>
 
                                     <div className="review-rating">
-                                        <span>4.2</span>
+                                        <span>{car.review?.rating || '4.2'}</span>
                                         <i className="bi bi-star-fill"></i>
                                     </div>
 
                                 </div>
 
                                 <p className="review-text">
-                                    It was excellent! I highly recommend renting a car
-                                    from you at least once.
+                                    {car.review?.text || 'It was excellent! I highly recommend renting a car from you at least once.'}
                                 </p>
 
                             </div>

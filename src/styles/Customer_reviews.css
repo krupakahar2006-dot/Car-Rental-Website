@@ -49,9 +49,11 @@
 }
 
 .customer-avatar {
-  width: 150%;
-  height: 150%;
+  width: 100%;
+  height: 100%;
   object-fit: cover;
+  object-position: center top;
+  display: block;
 }
 
 .customer-name {
@@ -146,6 +148,10 @@
   text-align: left;
   white-space: nowrap;
   font-size: 15px;
+}
+
+.reviewer-tab-card.active {
+  background-color: #f5b316;
 }
 
 .reviewer-tab-card.active .tab-name,
