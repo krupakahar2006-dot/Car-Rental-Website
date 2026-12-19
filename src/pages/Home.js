@@ -1,4 +1,5 @@
-import { Link } from "react-router-dom";
+import { useEffect } from "react";
+import { Link, useLocation } from "react-router-dom";
 import { Viewcar } from "../Component/Viewcar";
 import Navbar from "../Component/Navbar";
 import { Howtorent } from "../Component/Howtorent";
@@ -39,6 +40,17 @@ const brandLogos = [
 ];
 
 export function Home() {
+  const location = useLocation();
+
+  useEffect(() => {
+    if (!location.hash) return;
+    const targetId = location.hash.replace('#', '');
+    const element = document.getElementById(targetId);
+    if (element) {
+      element.scrollIntoView({ behavior: 'smooth' });
+    }
+  }, [location.hash]);
+
   return (
     <div className="main">
 

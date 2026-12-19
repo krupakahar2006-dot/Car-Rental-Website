@@ -64,8 +64,9 @@ export function CustomerReviews() {
     getReviews()
       .then((data) => {
         if (!isMounted || !Array.isArray(data) || data.length === 0) return;
-        setReviews(data);
-        const defaultItem = data.find((r) => r.isDefault) || data[0];
+        const limited = data.slice(0, 4);
+        setReviews(limited);
+        const defaultItem = limited.find((r) => r.isDefault) || limited[0];
         if (defaultItem) {
           setActiveReviewId(defaultItem.id);
         }
@@ -141,7 +142,7 @@ export function CustomerReviews() {
             {/* Reviewer tabs */}
             <div className="reviewer-tabs">
 
-              {reviews.map((review) => (
+              {reviews.slice(0, 4).map((review) => (
                 <button
                   type="button"
                   className={`reviewer-tab-card ${review.id === activeReview.id ? 'active' : ''}`}

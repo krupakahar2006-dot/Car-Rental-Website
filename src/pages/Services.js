@@ -1,6 +1,6 @@
 import Navbar from "../Component/Navbar";
 import Footer from '../Component/Footer';
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import Button from 'react-bootstrap/Button';
 import "../styles/Services.css";
 
@@ -20,6 +20,8 @@ import Service_six from '../assets/services_six.svg';
 import services_checkmark from '../assets/services_checkmark.svg';
 
 export function Services() {
+    const navigate = useNavigate();
+
     return (
         <>
             <section className="Services-hero-section">
@@ -51,42 +53,42 @@ export function Services() {
                         <img src={Service_one} alt="Self-drive rental" />
                         <h6>Self-drive rental</h6>
                         <p>Choose a car, pick it up or have it delivered, and drive at your own pace with flexible daily rates.</p>
-                        <Link to="" className="Services-card-Link">Learn more →</Link>
+                        <Link to="/car-details" className="Services-card-Link">Learn more →</Link>
                     </div>
 
                     <div className="Services-card">
                         <img src={Service_two} alt="Self-drive rental" />
                         <h6>Self-drive rental</h6>
                         <p>A professional driver for business trips, city tours or long journeys, so you can relax.</p>
-                        <Link to="" className="Services-card-Link">Learn more →</Link>
+                        <Link to="/car-details" className="Services-card-Link">Learn more →</Link>
                     </div>
 
                     <div className="Services-card">
                         <img src={Service_three} alt="Self-drive rental" />
                         <h6>Self-drive rental</h6>
                         <p>Meet your car at arrivals or return it on departure, with timing matched to your flight.</p>
-                        <Link to="" className="Services-card-Link">Learn more →</Link>
+                        <Link to="/car-details" className="Services-card-Link">Learn more →</Link>
                     </div>
 
                     <div className="Services-card">
                         <img src={Service_four} alt="Self-drive rental" />
                         <h6>Self-drive rental</h6>
                         <p>Longer stays at better rates, with maintenance and support handled for you.</p>
-                        <Link to="" className="Services-card-Link">Learn more →</Link>
+                        <Link to="/car-details" className="Services-card-Link">Learn more →</Link>
                     </div>
 
                     <div className="Services-card">
                         <img src={Service_five} alt="Self-drive rental" />
                         <h6>Self-drive rental</h6>
                         <p>Vehicles for teams and events, with simple invoicing and a dedicated contact.</p>
-                        <Link to="" className="Services-card-Link">Learn more →</Link>
+                        <Link to="/car-details" className="Services-card-Link">Learn more →</Link>
                     </div>
 
                     <div className="Services-card">
                         <img src={Service_six} alt="Self-drive rental" />
                         <h6>Self-drive rental</h6>
                         <p>Decorated, well-kept cars for weddings and celebrations, with or without a driver.</p>
-                        <Link to="" className="Services-card-Link">Learn more →</Link>
+                        <Link to="/car-details" className="Services-card-Link">Learn more →</Link>
                     </div>
                 </div>
             </div>
@@ -149,8 +151,8 @@ export function Services() {
                         <div className="fleet-text">
                             <h4>Economy</h4>
                             <p>Efficient and easy to park, ideal for city trips.</p>
-                            <p>From<span>[price]</span>/ day</p>
-                            <Button className="primary reserve-btn">Request booking</Button>
+                            <p>From<span> 5,200,000 </span>/ day</p>
+                            <Button className="primary reserve-btn" onClick={() => navigate('/car-details/8')}>Request booking</Button>
                         </div>
                     </div>
 
@@ -165,8 +167,8 @@ export function Services() {
                         <div className="fleet-text">
                             <h4>Comfort</h4>
                             <p>More space and a smoother ride for longer drives.</p>
-                            <p>From<span>[price]</span>/ day</p>
-                            <Button className="primary reserve-btn">Request booking</Button>
+                            <p>From<span> 6,400,000 </span>/ day</p>
+                            <Button className="primary reserve-btn" onClick={() => navigate('/car-details/10')}>Request booking</Button>
                         </div>
                     </div>
 
@@ -181,8 +183,8 @@ export function Services() {
                         <div className="fleet-text">
                             <h4>SUV</h4>
                             <p>Room for family and luggage on any road.</p>
-                            <p>From<span>[price]</span>/ day</p>
-                            <Button className="primary reserve-btn">Request booking</Button>
+                            <p>From<span> 6,900,000 </span>/ day</p>
+                            <Button className="primary reserve-btn" onClick={() => navigate('/car-details/5')}>Request booking</Button>
                         </div>
                     </div>
 
@@ -197,8 +199,8 @@ export function Services() {
                         <div className="fleet-text">
                             <h4>Luxury</h4>
                             <p>Premium cars for special days and statement arrivals.</p>
-                            <p>From<span>[price]</span>/ day</p>
-                            <Button className="primary reserve-btn">Request booking</Button>
+                            <p>From<span> 13,500,000 </span>/ day</p>
+                            <Button className="primary reserve-btn" onClick={() => navigate('/car-details/6')}>Request booking</Button>
                         </div>
                     </div>
                 </div>

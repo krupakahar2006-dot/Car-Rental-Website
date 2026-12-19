@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import contact from '../assets/Contact_icon.svg'
 import Email from '../assets/Email_icon.svg'
 import Address from '../assets/Adress_icon.svg'
@@ -7,6 +8,16 @@ import { Link } from 'react-router-dom';
 import '../styles/Footer.css'
 
 function Footer() {
+    const [newsletterEmail, setNewsletterEmail] = useState('');
+    const [subscribed, setSubscribed] = useState(false);
+
+    const handleNewsletterSubmit = (e) => {
+        e.preventDefault();
+        if (!newsletterEmail.trim()) return;
+        setSubscribed(true);
+        setNewsletterEmail('');
+    };
+
     return (
         <div className="footer-main">
             <div className="footer-card">
@@ -15,7 +26,7 @@ function Footer() {
                         <img src={contact} alt="Phone" />
                         <div className="contact-details">
                             <span className="contact-label">Contact Us</span>
-                            <a href="#contact" className="contact-value">0912-21326545</a>
+                            <a href="tel:091221326545" className="contact-value">0912-21326545</a>
                         </div>
                     </div>
 
@@ -25,7 +36,7 @@ function Footer() {
                         <img src={Email} alt="Email" />
                         <div className="contact-details">
                             <span className="contact-label">Email</span>
-                            <a href="#email" className="contact-value">autorent@info.com</a>
+                            <a href="mailto:autorent@info.com" className="contact-value">autorent@info.com</a>
                         </div>
                     </div>
 
@@ -54,16 +65,25 @@ function Footer() {
                     <div className="footer-links">
                         <h4>Quick Access</h4>
                         <div className='footer-style'>
-                            <Link to="#faq">Frequently Asked Questions</Link>
-                            <Link to="#contact">Contact Us</Link>
-                            <Link to="#about">About Us</Link>
+                            <Link to="/#faq">Frequently Asked Questions</Link>
+                            <Link to="/contact">Contact Us</Link>
+                            <Link to="/about">About Us</Link>
                         </div>
                     </div>
 
                     <div className="footer-newsletter">
                         <h4>Newsletter</h4>
-                        <form className="newsletter-form">
-                            <input type="email" placeholder="Enter your email" required />
+                        <form className="newsletter-form" onSubmit={handleNewsletterSubmit}>
+                            <input
+                                type="email"
+                                placeholder={subscribed ? "Subscribed! Thank you." : "Enter your email"}
+                                value={newsletterEmail}
+                                onChange={(e) => {
+                                    setNewsletterEmail(e.target.value);
+                                    if (subscribed) setSubscribed(false);
+                                }}
+                                required
+                            />
                             <button type="submit">Submit</button>
                         </form>
                     </div>
