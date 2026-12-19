@@ -10,7 +10,7 @@ function Navbar() {
         <div className="navbar-container">
             <nav className="navbar">
                 <Link to="/">
-                    <img className="logo" src={logo} />
+                    <img className="logo" src={logo} alt='Logo'/>
                 </Link>
 
                 <input type="checkbox" id="menu-toggle"
@@ -37,7 +37,7 @@ function Navbar() {
                 <form className="search-form">
                     <input className="search-input" placeholder="Search..." />
                     <button className="search-btn">
-                        <img src={search} />
+                        <img src={search} alt="Search-btn"/>
                     </button>
                 </form>
 

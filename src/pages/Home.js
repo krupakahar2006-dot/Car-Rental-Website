@@ -95,7 +95,6 @@ export function Home() {
           ))}
         </div>
       </section>
-
       <Whychooseus />
       <Viewcar />
       <Howtorent />

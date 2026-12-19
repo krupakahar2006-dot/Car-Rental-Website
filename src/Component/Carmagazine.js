@@ -5,6 +5,7 @@ import clock from '../assets/clock.svg';
 import eyes from '../assets/eyes_icon.svg';
 import arrowright from '../assets/arrow-right.svg';
 import '../styles/Carmagazine.css';
+import { Link } from 'react-router-dom';
 
 export function Carmagazine() {
     return (
@@ -18,15 +19,15 @@ export function Carmagazine() {
                         </h2>
                     </div>
 
-                    <a href="#Car-Magazin" className="blue-link">
+                    <Link to="/Blog" className="blue-link">
                         <span>View All</span>
                         <img src={arrowright} alt="Arrow" className="arrow-icon" />
-                    </a>
+                    </Link>
                 </div>
 
                 <div className="magazine-grid">
                     {/* Card 1 */}
-                    <a href="#article1" className="magazine-card">
+                    <Link to="/Blog" className="magazine-card">
                         <div className="magazine-img-wrapper">
                             <img
                                 src={article1}
@@ -50,10 +51,10 @@ export function Carmagazine() {
                                 </span>
                             </div>
                         </div>
-                    </a>
+                    </Link>
 
                     {/* Card 2 */}
-                    <a href="#article2" className="magazine-card">
+                    <Link to="/Blog" className="magazine-card">
                         <div className="magazine-img-wrapper">
                             <img
                                 src={article2}
@@ -77,10 +78,10 @@ export function Carmagazine() {
                                 </span>
                             </div>
                         </div>
-                    </a>
+                    </Link>
 
                     {/* Card 3 */}
-                    <a href="#article3"  className="magazine-card">
+                    <Link to="/Blog" className="magazine-card">
                         <div className="magazine-img-wrapper">
                             <img
                                 src={article3}
@@ -104,7 +105,7 @@ export function Carmagazine() {
                                 </span>
                             </div>
                         </div>
-                    </a>
+                    </Link>
                 </div>
             </div>
         </section>
