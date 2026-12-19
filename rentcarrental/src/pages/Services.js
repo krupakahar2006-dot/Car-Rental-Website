@@ -151,8 +151,8 @@ export function Services() {
                         <div className="fleet-text">
                             <h4>Economy</h4>
                             <p>Efficient and easy to park, ideal for city trips.</p>
-                            <p>From<span> 5,200,000 </span>/ day</p>
-                            <Button className="primary reserve-btn" onClick={() => navigate('/car-details/8')}>Request booking</Button>
+                            <p>From<span> 6,900,000 </span>/ day</p>
+                            <Button className="primary reserve-btn" onClick={() => navigate('/car-details/5')}>Request booking</Button>
                         </div>
                     </div>
 
@@ -167,8 +167,8 @@ export function Services() {
                         <div className="fleet-text">
                             <h4>Comfort</h4>
                             <p>More space and a smoother ride for longer drives.</p>
-                            <p>From<span> 6,400,000 </span>/ day</p>
-                            <Button className="primary reserve-btn" onClick={() => navigate('/car-details/10')}>Request booking</Button>
+                            <p>From<span> 8,500,000 </span>/ day</p>
+                            <Button className="primary reserve-btn" onClick={() => navigate('/car-details/1')}>Request booking</Button>
                         </div>
                     </div>
 
@@ -183,8 +183,8 @@ export function Services() {
                         <div className="fleet-text">
                             <h4>SUV</h4>
                             <p>Room for family and luggage on any road.</p>
-                            <p>From<span> 6,900,000 </span>/ day</p>
-                            <Button className="primary reserve-btn" onClick={() => navigate('/car-details/5')}>Request booking</Button>
+                            <p>From<span> 14,200,000 </span>/ day</p>
+                            <Button className="primary reserve-btn" onClick={() => navigate('/car-details/2')}>Request booking</Button>
                         </div>
                     </div>
 

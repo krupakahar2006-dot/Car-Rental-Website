@@ -59,42 +59,6 @@ const fallbackCars = [
         deposit: '120 Million Tomans',
         image: 'car2.png',
     },
-    {
-        id: 8,
-        name: 'Toyota Corolla 2021 Economy',
-        shortName: 'Toyota Corolla',
-        model: '2021',
-        dailyLabel: '1 to 30 days:',
-        price: '5,200,000',
-        monthlyLabel: '1 to 30 days:',
-        monthlyPrice: '4,600,000',
-        deposit: '45 Million Tomans',
-        image: 'car1.png',
-    },
-    {
-        id: 11,
-        name: 'Lexus RX350 Luxury SUV',
-        shortName: 'Lexus RX350',
-        model: '2020',
-        dailyLabel: '1 to 30 days:',
-        price: '22,000,000',
-        monthlyLabel: '1 to 30 days:',
-        monthlyPrice: '19,800,000',
-        deposit: '200 Million Tomans',
-        image: 'car2.png',
-    },
-    {
-        id: 10,
-        name: 'Honda Civic 2022 Comfort',
-        shortName: 'Honda Civic',
-        model: '2022',
-        dailyLabel: '1 to 30 days:',
-        price: '6,400,000',
-        monthlyLabel: '1 to 30 days:',
-        monthlyPrice: '5,750,000',
-        deposit: '55 Million Tomans',
-        image: 'car6.png',
-    },
 ];
 
 export function Caryoumaylike() {
@@ -106,7 +70,11 @@ export function Caryoumaylike() {
         getCars('all', { includeAll: false })
             .then((data) => {
                 if (!isMounted || !Array.isArray(data) || data.length === 0) return;
-                setCars(data.slice(0, 6));
+                const preferredIds = [1, 5, 2];
+                const picked = preferredIds
+                    .map((id) => data.find((c) => c.id === id))
+                    .filter(Boolean);
+                setCars(picked.length > 0 ? picked : data.slice(0, 3));
             })
             .catch(() => {
                 // Keep fallback cars if backend is unreachable
