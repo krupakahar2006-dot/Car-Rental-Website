@@ -3,6 +3,19 @@ import article1 from '../assets/article1.webp';
 import article2 from '../assets/article2.webp';
 import article3 from '../assets/article3.webp';
 import familyCar from '../assets/Family-Car.webp';
+import economyImg from '../assets/Economy.webp';
+import comfortImg from '../assets/Comfort.webp';
+import suvImg from '../assets/SUV.webp';
+import luxuryImg from '../assets/Luxury.webp';
+import servicesCarImg from '../assets/Services_car.webp';
+import mercedesSedanImg from '../assets/mercedes_sedan.webp';
+import familyRoadTripImg from '../assets/family-road-trip.png';
+import economyFuelSavingsImg from '../assets/economy-car-rental-fuel-savings.png';
+import longDistanceSedanImg from '../assets/long-distance-sedan-comparison.png';
+import suvVsSedanImg from '../assets/suv-vs-sedan-rental-guide.png';
+import luxuryWeddingsImg from '../assets/luxury-car-weddings-events.png';
+import airportVsDoorstepImg from '../assets/airport-pickup-vs-doorstep-delivery.png';
+import scenicWeekendRoutesImg from '../assets/scenic-weekend-routes-flagship-sedan.webp';
 import clock from '../assets/clock.svg';
 import eyes from '../assets/eyes_icon.svg';
 import arrowright from '../assets/arrow-right.svg';
@@ -15,6 +28,19 @@ const blogImages = {
     'article1.webp': article1,
     'article2.webp': article2,
     'article3.webp': article3,
+    'Economy.webp': economyImg,
+    'Comfort.webp': comfortImg,
+    'SUV.webp': suvImg,
+    'Luxury.webp': luxuryImg,
+    'Services_car.webp': servicesCarImg,
+    'mercedes_sedan.webp': mercedesSedanImg,
+    'family-road-trip.png': familyRoadTripImg,
+    'economy-car-rental-fuel-savings.png': economyFuelSavingsImg,
+    'long-distance-sedan-comparison.png': longDistanceSedanImg,
+    'suv-vs-sedan-rental-guide.png': suvVsSedanImg,
+    'luxury-car-weddings-events.png': luxuryWeddingsImg,
+    'airport-pickup-vs-doorstep-delivery.png': airportVsDoorstepImg,
+    'scenic-weekend-routes-flagship-sedan.webp': scenicWeekendRoutesImg,
 };
 
 const fallbackArticles = [
@@ -40,7 +66,7 @@ const fallbackArticles = [
         excerpt: 'Learn how to balance passenger seating, trunk volume, fuel efficiency, and safety features before your next highway getaway.',
         readTime: '6 Min',
         views: '2,104',
-        image: 'article3.webp',
+        image: 'family-road-trip.png',
     },
 ];
 
