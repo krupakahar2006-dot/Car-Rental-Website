@@ -4,9 +4,9 @@ import Footer from '../Component/Footer';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { Button } from 'react-bootstrap';
 import familyCar from '../assets/Family-Car.webp';
-import article1 from '../assets/article1.png';
-import article2 from '../assets/article2.png';
-import article3 from '../assets/article3.png';
+import article1 from '../assets/article1.webp';
+import article2 from '../assets/article2.webp';
+import article3 from '../assets/article3.webp';
 import clock from '../assets/clock.svg';
 import eyes from '../assets/eyes_icon.svg';
 import { getBlogById, getBlogs } from '../services/api';
@@ -14,9 +14,9 @@ import '../styles/Blog.css';
 
 const blogImages = {
     'Family-Car.webp': familyCar,
-    'article1.png': article1,
-    'article2.png': article2,
-    'article3.png': article3,
+    'article1.webp': article1,
+    'article2.webp': article2,
+    'article3.webp': article3,
 };
 
 const fallbackBlogs = [
@@ -42,7 +42,7 @@ const fallbackBlogs = [
         date: 'March 10, 2026',
         readTime: '3 Min',
         views: '1,213',
-        image: 'article1.png',
+        image: 'article1.webp',
         featured: false,
         excerpt: "Today, with changes in people's lifestyles and economic conditions, societal needs and access have undergone transformations...",
         content: [
@@ -56,7 +56,7 @@ const fallbackBlogs = [
         date: 'March 04, 2026',
         readTime: '4 Min',
         views: '1,485',
-        image: 'article2.png',
+        image: 'article2.webp',
         featured: false,
         excerpt: 'Explore online booking, doorstep delivery, and airport pickup workflows to pick the rental method that fits your schedule.',
         content: [
@@ -70,7 +70,7 @@ const fallbackBlogs = [
         date: 'February 24, 2026',
         readTime: '6 Min',
         views: '2,104',
-        image: 'article3.png',
+        image: 'article3.webp',
         featured: false,
         excerpt: 'Learn how to balance passenger seating, trunk volume, fuel efficiency, and safety features before your next highway getaway.',
         content: [

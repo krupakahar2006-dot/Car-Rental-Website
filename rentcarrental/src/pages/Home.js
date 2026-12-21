@@ -9,7 +9,7 @@ import { Frequentlyquestions } from "../Component/Frequentlyquestions";
 import { CustomerReviews } from "../Component/CustomerReviews";
 import { Carmagazine } from "../Component/Carmagazine";
 import { Bookingsearchbar } from "../Component/Bookingsearchbar";
-import heroBackground from '../assets/background_img.png';
+import heroBackground from '../assets/background_img.webp';
 import '../styles/Hero.css';
 
 import carBtnIcon from '../assets/Button_car.svg';

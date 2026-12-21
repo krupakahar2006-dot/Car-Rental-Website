@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import question_img from '../assets/ASKEDQUESTIONS.png';
+import question_img from '../assets/ASKEDQUESTIONS.webp';
 import add from '../assets/add-square.svg';
 import { getFaqs } from '../services/api';
 import '../styles/Frequentlyquestion.css';

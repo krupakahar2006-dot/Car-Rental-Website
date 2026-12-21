@@ -1,25 +1,25 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import Button from 'react-bootstrap/Button';
-import logo from "../assets/Logo.png";
+import logo from "../assets/Logo.webp";
 import searchIcon from '../assets/search.svg';
-import car1 from '../assets/car1.png';
-import car2 from '../assets/car2.png';
-import car3 from '../assets/car3.png';
-import car4 from '../assets/car4.png';
-import car5 from '../assets/car5.png';
-import car6 from '../assets/car6.png';
+import car1 from '../assets/car1.webp';
+import car2 from '../assets/car2.webp';
+import car3 from '../assets/car3.webp';
+import car4 from '../assets/car4.webp';
+import car5 from '../assets/car5.webp';
+import car6 from '../assets/car6.webp';
 import mercedesSedan from '../assets/mercedes_sedan.webp';
 import { searchCars } from '../services/api';
 import "../styles/Navbar.css";
 
 const carThumbMap = {
-    'car1.png': car1,
-    'car2.png': car2,
-    'car3.png': car3,
-    'car4.png': car4,
-    'car5.png': car5,
-    'car6.png': car6,
+    'car1.webp': car1,
+    'car2.webp': car2,
+    'car3.webp': car3,
+    'car4.webp': car4,
+    'car5.webp': car5,
+    'car6.webp': car6,
     'mercedes_sedan.webp': mercedesSedan,
 };
 
