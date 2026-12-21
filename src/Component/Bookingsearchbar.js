@@ -27,10 +27,17 @@ function openPicker(inputRef) {
             input.showPicker();
             return;
         } catch {
-            // Fallback to focus when showPicker is not supported or blocked
+            // Fall through for iOS Safari / browsers where showPicker is restricted
         }
     }
     input.focus();
+    if (typeof input.click === 'function') {
+        try {
+            input.click();
+        } catch {
+            // Ignore synthetic click restrictions
+        }
+    }
 }
 
 export function Bookingsearchbar() {
@@ -119,6 +126,13 @@ export function Bookingsearchbar() {
         setReturnTime(e.target.value);
     }
 
+    function handleIconKeyDown(e, inputRef) {
+        if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openPicker(inputRef);
+        }
+    }
+
     return (
         <>
             <section className="booking-wrapper">
@@ -183,8 +197,12 @@ export function Bookingsearchbar() {
                             </label>
                             <div className="field-input-box">
                                 <span
+                                    role="button"
+                                    tabIndex={0}
+                                    className="picker-icon-trigger"
+                                    aria-label="Open pick-up date picker"
                                     onClick={function () { openPicker(pickupDateRef); }}
-                                    style={{ cursor: 'pointer' }}
+                                    onKeyDown={function (e) { handleIconKeyDown(e, pickupDateRef); }}
                                 >
                                     <img src={calendar} className="field-icon" alt="calendar_icon" />
                                 </span>
@@ -195,7 +213,6 @@ export function Bookingsearchbar() {
                                     type="date"
                                     value={pickupDate}
                                     onChange={handlePickupDateChange}
-                                    onClick={function () { openPicker(pickupDateRef); }}
                                 />
                             </div>
                         </div>
@@ -206,8 +223,12 @@ export function Bookingsearchbar() {
                             </label>
                             <div className="field-input-box">
                                 <span
+                                    role="button"
+                                    tabIndex={0}
+                                    className="picker-icon-trigger"
+                                    aria-label="Open pick-up time picker"
                                     onClick={function () { openPicker(pickupTimeRef); }}
-                                    style={{ cursor: 'pointer' }}
+                                    onKeyDown={function (e) { handleIconKeyDown(e, pickupTimeRef); }}
                                 >
                                     <img src={clock} className="field-icon" alt="clock_icon" />
                                 </span>
@@ -218,7 +239,6 @@ export function Bookingsearchbar() {
                                     type="time"
                                     value={pickupTime}
                                     onChange={handlePickupTimeChange}
-                                    onClick={function () { openPicker(pickupTimeRef); }}
                                 />
                             </div>
                         </div>
@@ -229,8 +249,12 @@ export function Bookingsearchbar() {
                             </label>
                             <div className="field-input-box">
                                 <span
+                                    role="button"
+                                    tabIndex={0}
+                                    className="picker-icon-trigger"
+                                    aria-label="Open return date picker"
                                     onClick={function () { openPicker(returnDateRef); }}
-                                    style={{ cursor: 'pointer' }}
+                                    onKeyDown={function (e) { handleIconKeyDown(e, returnDateRef); }}
                                 >
                                     <img src={calendar} className="field-icon" alt="calendar_icon" />
                                 </span>
@@ -241,7 +265,6 @@ export function Bookingsearchbar() {
                                     type="date"
                                     value={returnDate}
                                     onChange={handleReturnDateChange}
-                                    onClick={function () { openPicker(returnDateRef); }}
                                 />
                             </div>
                         </div>
@@ -252,8 +275,12 @@ export function Bookingsearchbar() {
                             </label>
                             <div className="field-input-box">
                                 <span
+                                    role="button"
+                                    tabIndex={0}
+                                    className="picker-icon-trigger"
+                                    aria-label="Open return time picker"
                                     onClick={function () { openPicker(returnTimeRef); }}
-                                    style={{ cursor: 'pointer' }}
+                                    onKeyDown={function (e) { handleIconKeyDown(e, returnTimeRef); }}
                                 >
                                     <img src={clock} className="field-icon" alt="clock_icon" />
                                 </span>
@@ -264,14 +291,13 @@ export function Bookingsearchbar() {
                                     type="time"
                                     value={returnTime}
                                     onChange={handleReturnTimeChange}
-                                    onClick={function () { openPicker(returnTimeRef); }}
                                 />
                             </div>
                         </div>
 
                         <button type="submit" className="booking-search-btn" disabled={searching}>
                             <img src={search} alt="search_icon" className="search-btn-icon" />
-                            <span className="search-btn-text">{searching ? '...' : 'Search'}</span>
+                            <span className="search-btn-text">{searching ? 'Searching...' : 'Search'}</span>
                         </button>
                     </form>
 

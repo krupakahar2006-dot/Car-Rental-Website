@@ -3,7 +3,7 @@
   max-width: 1140px;
   margin: -75px auto 35px;
   position: relative;
-  z-index: 10;
+  z-index: 20;
 }
 
 .booking-card {
@@ -135,6 +135,15 @@
   cursor: pointer;
 }
 
+.picker-icon-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
 .field-input-box input,
 .field-input-box select {
   width: 100%;
@@ -145,6 +154,14 @@
   font-size: 14px;
   color: #222222;
   font-family: inherit;
+  touch-action: manipulation;
+}
+
+.field-input-box input[type="date"],
+.field-input-box input[type="time"] {
+  display: block;
+  flex: 1;
+  min-height: 24px;
 }
 
 .booking-search-btn {
@@ -318,6 +335,24 @@
   }
 }
 
+/* ====== LAPTOP (Max 1024px) ====== */
+
+@media (max-width: 1024px) {
+  .booking-wrapper,
+  .brands-section {
+    width: 92%;
+  }
+
+  .booking-field {
+    flex: 1 1 160px;
+    min-width: 0;
+  }
+
+  .booking-field.location-field {
+    flex: 1 1 100%;
+  }
+}
+
 /* ====== TABLET (Max 992px) ====== */
 
 @media (max-width: 992px) {
@@ -446,10 +481,17 @@
   .booking-search-btn {
     width: 100%;
     height: 46px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    touch-action: manipulation;
   }
 
   .search-btn-icon {
-    display: none;
+    display: inline-block;
+    width: 18px;
+    height: 18px;
   }
 
   .search-btn-text {
@@ -472,24 +514,6 @@
   }
 }
 
-
-/* ====== LAPTOP (Max 1024px) ====== */
-
-@media (max-width: 1024px) {
-  .booking-wrapper,
-  .brands-section {
-    width: 92%;
-  }
-
-  .booking-field {
-    flex: 1 1 160px;
-    min-width: 0;
-  }
-
-  .booking-field.location-field {
-    flex: 1 1 100%;
-  }
-}
 
 /* ====== SMALL MOBILE (Max 575px) ====== */
 

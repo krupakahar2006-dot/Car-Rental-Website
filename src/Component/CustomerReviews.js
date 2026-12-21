@@ -1,21 +1,16 @@
 import { useEffect, useState } from "react";
 import "../styles/Customer_reviews.css";
-import img from '../assets/img.png'
+import img from '../assets/img.webp'
 import img1 from '../assets/img1.webp'
 import img2 from '../assets/img2.webp'
 import img3 from '../assets/img3.webp'
-import img4 from '../assets/img4.png'
 import { getReviews } from '../services/api';
 
 const avatarMap = {
-  'img.png': img,
-  'img1.png': img1,
+  'img.webp': img,
   'img1.webp': img1,
-  'img2.png': img2,
   'img2.webp': img2,
-  'img3.png': img3,
   'img3.webp': img3,
-  'img4.png': img4,
 };
 
 const fallbackReviews = [
@@ -51,8 +46,8 @@ const fallbackReviews = [
     name: 'Oldouz Bahavar',
     date: 'March 20, 2025',
     rating: 4,
-    avatar: 'img.png',
-    tabAvatar: 'img4.png',
+    avatar: 'img.webp',
+    tabAvatar: 'img.webp',
     isDefault: true,
     text: 'It was the first time I was renting a car for a trip and I was looking for an experienced and reliable company! Without a doubt, I can say AutoRent is the best at what it does! Excellent support, very reasonable cost, easy rental and reservation process; no matter how much I praise them, it is not enough! I will definitely come to them again next time to rent a car.',
   },

@@ -2,7 +2,7 @@ import { useState } from 'react';
 import contact from '../assets/Contact_icon.svg'
 import Email from '../assets/Email_icon.svg'
 import Address from '../assets/Adress_icon.svg'
-import logo from '../assets/Logo_footer.png'
+import logo from '../assets/Logo_footer.webp'
 import cc from '../assets/cc_logo.svg'
 import { Link } from 'react-router-dom';
 import '../styles/Footer.css'

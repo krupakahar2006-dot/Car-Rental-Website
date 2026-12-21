@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
-import article1 from '../assets/article1.png';
-import article2 from '../assets/article2.png';
-import article3 from '../assets/article3.png';
+import article1 from '../assets/article1.webp';
+import article2 from '../assets/article2.webp';
+import article3 from '../assets/article3.webp';
 import familyCar from '../assets/Family-Car.webp';
 import clock from '../assets/clock.svg';
 import eyes from '../assets/eyes_icon.svg';
@@ -12,9 +12,9 @@ import { getBlogs } from '../services/api';
 
 const blogImages = {
     'Family-Car.webp': familyCar,
-    'article1.png': article1,
-    'article2.png': article2,
-    'article3.png': article3,
+    'article1.webp': article1,
+    'article2.webp': article2,
+    'article3.webp': article3,
 };
 
 const fallbackArticles = [
@@ -24,7 +24,7 @@ const fallbackArticles = [
         excerpt: "Today, with changes in people's lifestyles and economic conditions, societal needs and access have undergone transformations...",
         readTime: '3 Min',
         views: '1,213',
-        image: 'article1.png',
+        image: 'article1.webp',
     },
     {
         id: 3,
@@ -32,7 +32,7 @@ const fallbackArticles = [
         excerpt: "Today, with changes in people's lifestyles and economic conditions, societal needs and access have undergone transformations...",
         readTime: '3 Min',
         views: '1,213',
-        image: 'article2.png',
+        image: 'article2.webp',
     },
     {
         id: 4,
@@ -40,7 +40,7 @@ const fallbackArticles = [
         excerpt: 'Learn how to balance passenger seating, trunk volume, fuel efficiency, and safety features before your next highway getaway.',
         readTime: '6 Min',
         views: '2,104',
-        image: 'article3.png',
+        image: 'article3.webp',
     },
 ];
 

@@ -1,11 +1,11 @@
-import car from '../assets/car_image_4k.png';
-import one from '../assets/One.png';
+import car from '../assets/car_image_4k.webp';
+import one from '../assets/One.webp';
 import car_icon from '../assets/car_icon.svg';
-import Three from '../assets/Three.png';
+import Three from '../assets/Three.webp';
 import pay_icon from '../assets/pay_icon.svg';
-import tow from '../assets/Two.png';
+import tow from '../assets/Two.webp';
 import calendar_icon from '../assets/calendar_icon.svg';
-import four from '../assets/Four.png';
+import four from '../assets/Four.webp';
 import receive_icon from '../assets/receive_icon.svg';
 import '../styles/Howtorent.css';
 

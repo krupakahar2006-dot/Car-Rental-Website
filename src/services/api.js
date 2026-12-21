@@ -1,7 +1,41 @@
-const API_BASE_URL = process.env.REACT_APP_API_URL || 'http://localhost:5000/api';
+import { fallbackCars, filterCarsLocal } from '../data/carsFallback';
+
+const ENV_API_URL = process.env.REACT_APP_API_URL || '';
+const LOCAL_API_URL = 'http://localhost:5000/api';
+
+function isLocalhostHost() {
+  if (typeof window === 'undefined') return true;
+  const host = window.location.hostname;
+  return host === 'localhost' || host === '127.0.0.1';
+}
+
+function getApiBaseUrl() {
+  if (ENV_API_URL) {
+    return ENV_API_URL.replace(/\/$/, '');
+  }
+  return isLocalhostHost() ? LOCAL_API_URL : '';
+}
+
+function shouldSkipRemoteCall() {
+  const baseUrl = getApiBaseUrl();
+  if (!baseUrl) return true;
+  if (
+    typeof window !== 'undefined' &&
+    window.location.protocol === 'https:' &&
+    baseUrl.startsWith('http://')
+  ) {
+    return true;
+  }
+  return false;
+}
 
 async function request(endpoint, options = {}) {
-  const response = await fetch(`${API_BASE_URL}${endpoint}`, {
+  if (shouldSkipRemoteCall()) {
+    throw new Error('Remote API is not configured for this environment.');
+  }
+
+  const baseUrl = getApiBaseUrl();
+  const response = await fetch(`${baseUrl}${endpoint}`, {
     headers: {
       'Content-Type': 'application/json',
       ...(options.headers || {}),
@@ -9,7 +43,7 @@ async function request(endpoint, options = {}) {
     ...options,
   });
 
-  const data = await response.json().catch(() => ({}));
+  const data = await response.json().catch(function () { return {}; });
 
   if (!response.ok) {
     throw new Error(data.message || `Request failed with status ${response.status}`);
@@ -22,31 +56,51 @@ export function getHealth() {
   return request('/health');
 }
 
-export function getCars(category, options = {}) {
+export async function getCars(category, options = {}) {
   const params = new URLSearchParams();
+  let searchTerm = '';
+  let includeAll = false;
+
   if (category && category.toLowerCase() !== 'all') {
     params.set('category', category);
   }
   if (typeof options === 'string' && options.trim()) {
-    params.set('search', options.trim());
+    searchTerm = options.trim();
+    params.set('search', searchTerm);
   } else if (options && typeof options === 'object') {
     if (options.search && options.search.trim()) {
-      params.set('search', options.search.trim());
+      searchTerm = options.search.trim();
+      params.set('search', searchTerm);
     }
     if (options.includeAll) {
+      includeAll = true;
       params.set('includeAll', 'true');
     }
   }
+
   const query = params.toString() ? `?${params.toString()}` : '';
-  return request(`/cars${query}`);
+
+  try {
+    return await request(`/cars${query}`);
+  } catch {
+    return filterCarsLocal(category, searchTerm, includeAll);
+  }
 }
 
 export function searchCars(searchTerm) {
   return getCars('all', { search: searchTerm, includeAll: true });
 }
 
-export function getCarById(id) {
-  return request(`/cars/${encodeURIComponent(id)}`);
+export async function getCarById(id) {
+  try {
+    return await request(`/cars/${encodeURIComponent(id)}`);
+  } catch {
+    const match = fallbackCars.find(function (car) {
+      return String(car.id) === String(id) || car.slug === String(id).toLowerCase();
+    });
+    if (match) return match;
+    throw new Error('Car not found');
+  }
 }
 
 export function createBooking(bookingData) {

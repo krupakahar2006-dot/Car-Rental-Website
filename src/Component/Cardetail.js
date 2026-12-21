@@ -7,12 +7,12 @@ import mercedes_sedan_2 from '../assets/mercedes_rear_2.webp'
 import mercedes_sedan_3 from '../assets/mercedes_rear_3.webp'
 import mercedes_sedan_4 from '../assets/mercedes_rear_4.webp'
 import mercedes_sedan_5 from '../assets/mercedes_rear_5.webp'
-import car1 from '../assets/car1.png';
-import car2 from '../assets/car2.png';
-import car3 from '../assets/car3.png';
-import car4 from '../assets/car4.png';
-import car5 from '../assets/car5.png';
-import car6 from '../assets/car6.png';
+import car1 from '../assets/car1.webp';
+import car2 from '../assets/car2.webp';
+import car3 from '../assets/car3.webp';
+import car4 from '../assets/car4.webp';
+import car5 from '../assets/car5.webp';
+import car6 from '../assets/car6.webp';
 import '../styles/CarDetails.css'
 
 
@@ -23,7 +23,7 @@ import Fuel_icon from '../assets/Fuel_icon.svg'
 import Capacity from '../assets/Capacity.svg'
 import Steering from '../assets/Steering.svg'
 import Model from '../assets/Model.svg'
-import Avtar from '../assets/Avtar_img.png'
+import Avtar from '../assets/Avtar_img.webp'
 import { createBooking, getCarById } from '../services/api';
 
 const carImageMap = {
@@ -33,12 +33,12 @@ const carImageMap = {
     'mercedes_rear_3.webp': mercedes_sedan_3,
     'mercedes_rear_4.webp': mercedes_sedan_4,
     'mercedes_rear_5.webp': mercedes_sedan_5,
-    'car1.png': car1,
-    'car2.png': car2,
-    'car3.png': car3,
-    'car4.png': car4,
-    'car5.png': car5,
-    'car6.png': car6,
+    'car1.webp': car1,
+    'car2.webp': car2,
+    'car3.webp': car3,
+    'car4.webp': car4,
+    'car5.webp': car5,
+    'car6.webp': car6,
 };
 
 const defaultCar = {

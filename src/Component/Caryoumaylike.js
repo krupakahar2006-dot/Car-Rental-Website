@@ -5,21 +5,21 @@ import Button from 'react-bootstrap/Button';
 import { Link, useNavigate } from 'react-router-dom';
 
 import arrowright from '../assets/arrow-right.svg';
-import car1 from '../assets/car1.png';
-import car2 from '../assets/car2.png';
-import car3 from '../assets/car3.png';
-import car4 from '../assets/car4.png';
-import car5 from '../assets/car5.png';
-import car6 from '../assets/car6.png';
+import car1 from '../assets/car1.webp';
+import car2 from '../assets/car2.webp';
+import car3 from '../assets/car3.webp';
+import car4 from '../assets/car4.webp';
+import car5 from '../assets/car5.webp';
+import car6 from '../assets/car6.webp';
 import { getCars } from '../services/api';
 
 const carImages = {
-    'car1.png': car1,
-    'car2.png': car2,
-    'car3.png': car3,
-    'car4.png': car4,
-    'car5.png': car5,
-    'car6.png': car6,
+    'car1.webp': car1,
+    'car2.webp': car2,
+    'car3.webp': car3,
+    'car4.webp': car4,
+    'car5.webp': car5,
+    'car6.webp': car6,
 };
 
 const fallbackCars = [
@@ -33,7 +33,7 @@ const fallbackCars = [
         monthlyLabel: '1 to 30 days:',
         monthlyPrice: '8,500,000',
         deposit: '80 Million Tomans',
-        image: 'car1.png',
+        image: 'car1.webp',
     },
     {
         id: 5,
@@ -45,7 +45,7 @@ const fallbackCars = [
         monthlyLabel: '1 to 30 days:',
         monthlyPrice: '6,200,000',
         deposit: '60 Million Tomans',
-        image: 'car5.png',
+        image: 'car5.webp',
     },
     {
         id: 2,
@@ -57,7 +57,7 @@ const fallbackCars = [
         monthlyLabel: '1 to 30 days:',
         monthlyPrice: '12,900,000',
         deposit: '120 Million Tomans',
-        image: 'car2.png',
+        image: 'car2.webp',
     },
 ];
 
