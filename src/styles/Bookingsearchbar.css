@@ -162,6 +162,19 @@
   display: block;
   flex: 1;
   min-height: 24px;
+  cursor: pointer;
+}
+
+.field-input-box input[type="date"]::-webkit-calendar-picker-indicator,
+.field-input-box input[type="time"]::-webkit-calendar-picker-indicator {
+  display: none;
+  -webkit-appearance: none;
+}
+
+.field-input-box input[type="date"]::-webkit-inner-spin-button,
+.field-input-box input[type="time"]::-webkit-inner-spin-button {
+  display: none;
+  -webkit-appearance: none;
 }
 
 .booking-search-btn {

@@ -23,7 +23,7 @@ import Fuel_icon from '../assets/Fuel_icon.svg'
 import Capacity from '../assets/Capacity.svg'
 import Steering from '../assets/Steering.svg'
 import Model from '../assets/Model.svg'
-import Avtar from '../assets/Avtar_img.webp'
+import Avtar from '../assets/img2.webp'
 import { createBooking, getCarById } from '../services/api';
 
 const carImageMap = {
@@ -141,6 +141,10 @@ export function Cardetail() {
     const [returnTime, setReturnTime] = useState(prefill.returnTime || '');
     const [deliveryOption, setDeliveryOption] = useState('Self Pickup');
     const [insuranceType, setInsuranceType] = useState('Basic Insurance');
+    const [customerName, setCustomerName] = useState('');
+    const [customerPhone, setCustomerPhone] = useState('');
+    const [customerEmail, setCustomerEmail] = useState('');
+    const [confirmedBooking, setConfirmedBooking] = useState(null);
     const [bookingStatus, setBookingStatus] = useState({ type: '', message: '' });
     const [submitting, setSubmitting] = useState(false);
 
@@ -231,6 +235,14 @@ export function Cardetail() {
             return;
         }
 
+        if (!customerName.trim() || !customerPhone.trim() || !customerEmail.trim()) {
+            setBookingStatus({
+                type: 'error',
+                message: 'Please enter your full name, phone number, and email address.',
+            });
+            return;
+        }
+
         if (returnDate < pickupDate) {
             setBookingStatus({
                 type: 'error',
@@ -257,12 +269,26 @@ export function Cardetail() {
                 insuranceType,
                 rentalDays,
                 estimatedTotal,
+                customer: {
+                    name: customerName.trim(),
+                    phone: customerPhone.trim(),
+                    email: customerEmail.trim(),
+                },
+            });
+            setConfirmedBooking(result.booking || {
+                confirmationId: result.confirmationId,
+                carName: car.name,
+                pickupDate,
+                returnDate,
+                rentalDays,
+                estimatedTotal,
             });
             setBookingStatus({
                 type: 'success',
                 message: `Confirmed: ${result.confirmationId}`,
             });
         } catch (err) {
+            console.error('Booking submission failed:', err);
             setBookingStatus({
                 type: 'error',
                 message: err.message || 'Could not submit booking. Please try again.',
@@ -404,6 +430,39 @@ export function Cardetail() {
                                 </label>
                             </div>
 
+                            <label htmlFor="pdp-customer-name">Full Name</label>
+                            <input
+                                id="pdp-customer-name"
+                                name="customerName"
+                                type="text"
+                                className="form-control"
+                                placeholder="e.g. Ali Rezaei"
+                                value={customerName}
+                                onChange={(e) => setCustomerName(e.target.value)}
+                            />
+
+                            <label htmlFor="pdp-customer-phone">Phone Number</label>
+                            <input
+                                id="pdp-customer-phone"
+                                name="customerPhone"
+                                type="tel"
+                                className="form-control"
+                                placeholder="09xx xxx xxxx"
+                                value={customerPhone}
+                                onChange={(e) => setCustomerPhone(e.target.value)}
+                            />
+
+                            <label htmlFor="pdp-customer-email">Email</label>
+                            <input
+                                id="pdp-customer-email"
+                                name="customerEmail"
+                                type="email"
+                                className="form-control"
+                                placeholder="name@example.com"
+                                value={customerEmail}
+                                onChange={(e) => setCustomerEmail(e.target.value)}
+                            />
+
                             <div className="reservation-summary">
                                 <div className="summary-row">
                                     <span>Vehicle</span>
@@ -439,6 +498,18 @@ export function Cardetail() {
                                         ? bookingStatus.message
                                         : 'Book This Car'}
                             </button>
+
+                            {confirmedBooking && (
+                                <div className="booking-confirmation-card" role="status">
+                                    <strong>Booking Confirmed</strong>
+                                    <span>ID: {confirmedBooking.confirmationId}</span>
+                                    <span>{confirmedBooking.carName}</span>
+                                    <span>
+                                        {confirmedBooking.pickupDate} → {confirmedBooking.returnDate} ({confirmedBooking.rentalDays} {confirmedBooking.rentalDays === 1 ? 'day' : 'days'})
+                                    </span>
+                                    <span>Total: {Number(confirmedBooking.estimatedTotal || 0).toLocaleString()}</span>
+                                </div>
+                            )}
 
                             {bookingStatus.type === 'error' && (
                                 <small className="d-block mt-2 text-danger" role="alert">

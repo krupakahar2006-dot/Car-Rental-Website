@@ -5,18 +5,32 @@ import Address from '../assets/Adress_icon.svg'
 import logo from '../assets/Logo_footer.webp'
 import cc from '../assets/cc_logo.svg'
 import { Link } from 'react-router-dom';
+import { subscribeNewsletter } from '../services/api';
 import '../styles/Footer.css'
 
 function Footer() {
     const [newsletterEmail, setNewsletterEmail] = useState('');
-    const [subscribed, setSubscribed] = useState(false);
+    const [submitting, setSubmitting] = useState(false);
+    const [statusMsg, setStatusMsg] = useState('');
 
-    const handleNewsletterSubmit = (e) => {
+    async function handleNewsletterSubmit(e) {
         e.preventDefault();
-        if (!newsletterEmail.trim()) return;
-        setSubscribed(true);
-        setNewsletterEmail('');
-    };
+        const trimmed = newsletterEmail.trim();
+        if (!trimmed) return;
+
+        try {
+            setSubmitting(true);
+            setStatusMsg('');
+            const result = await subscribeNewsletter(trimmed);
+            setStatusMsg(result.message || 'Subscribed! Thank you.');
+            setNewsletterEmail('');
+        } catch (err) {
+            console.error('Newsletter subscription failed:', err);
+            setStatusMsg(err.message || 'Could not subscribe right now.');
+        } finally {
+            setSubmitting(false);
+        }
+    }
 
     return (
         <div className="footer-main">
@@ -79,15 +93,17 @@ function Footer() {
                                 name="newsletterEmail"
                                 type="email"
                                 aria-label="Newsletter email address"
-                                placeholder={subscribed ? "Subscribed! Thank you." : "Enter your email"}
+                                placeholder={statusMsg || "Enter your email"}
                                 value={newsletterEmail}
-                                onChange={(e) => {
+                                onChange={function (e) {
                                     setNewsletterEmail(e.target.value);
-                                    if (subscribed) setSubscribed(false);
+                                    if (statusMsg) setStatusMsg('');
                                 }}
                                 required
                             />
-                            <button type="submit">Submit</button>
+                            <button type="submit" disabled={submitting}>
+                                {submitting ? '...' : 'Submit'}
+                            </button>
                         </form>
                     </div>
                 </div>
