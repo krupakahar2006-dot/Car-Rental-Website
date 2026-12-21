@@ -1,0 +1,102 @@
+.notfound-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #f4f6fb;
+}
+
+.notfound-main {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+}
+
+.notfound-card {
+  max-width: 520px;
+  width: 100%;
+  background: #ffffff;
+  border: 1px solid #e4e7ef;
+  border-radius: 16px;
+  padding: 44px 32px;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(20, 30, 60, 0.08);
+}
+
+.notfound-code {
+  font-size: 64px;
+  font-weight: 800;
+  color: #ffc349;
+  line-height: 1;
+  margin-bottom: 12px;
+}
+
+.notfound-title {
+  font-size: 26px;
+  font-weight: 700;
+  color: #1b1f2a;
+  margin-bottom: 10px;
+}
+
+.notfound-text {
+  font-size: 15px;
+  color: #5b6272;
+  margin-bottom: 24px;
+  line-height: 1.6;
+}
+
+.notfound-actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.notfound-btn-primary,
+.notfound-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 46px;
+  padding: 0 24px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+}
+
+.notfound-btn-primary {
+  background: #1d4ed8;
+  color: #ffffff;
+}
+
+.notfound-btn-primary:hover {
+  background: #ffc349;
+  color: #1b1f2a;
+}
+
+.notfound-btn-secondary {
+  background: #eef2ff;
+  color: #1d4ed8;
+}
+
+.notfound-btn-secondary:hover {
+  background: #dce5ff;
+}
+
+@media (max-width: 480px) {
+  .notfound-card {
+    padding: 32px 20px;
+  }
+
+  .notfound-code {
+    font-size: 48px;
+  }
+
+  .notfound-btn-primary,
+  .notfound-btn-secondary {
+    width: 100%;
+  }
+}

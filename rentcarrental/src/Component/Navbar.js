@@ -29,7 +29,26 @@ function Navbar() {
     const [results, setResults] = useState([]);
     const [showResults, setShowResults] = useState(false);
     const [loading, setLoading] = useState(false);
+    const [currentUser, setCurrentUser] = useState(function () {
+        try {
+            const raw = localStorage.getItem('autorent_user');
+            return raw ? JSON.parse(raw) : null;
+        } catch {
+            return null;
+        }
+    });
     const searchWrapRef = useRef(null);
+
+    function handleAuthButtonClick() {
+        if (currentUser) {
+            localStorage.removeItem('autorent_token');
+            localStorage.removeItem('autorent_user');
+            setCurrentUser(null);
+            navigate('/');
+            return;
+        }
+        navigate('/login');
+    }
 
     useEffect(() => {
         const handleClickOutside = (event) => {
@@ -174,7 +193,9 @@ function Navbar() {
                     )}
                 </div>
 
-                <Button className="nav-btn" onClick={() => navigate('/login')}>Login</Button>
+                <Button className="nav-btn" onClick={handleAuthButtonClick}>
+                    {currentUser ? 'Logout' : 'Login'}
+                </Button>
 
             </nav>
         </div>

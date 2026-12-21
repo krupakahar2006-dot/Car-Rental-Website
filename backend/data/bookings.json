@@ -1,1 +1,25 @@
-[]
+[
+  {
+    "confirmationId": "BK-1797837151235",
+    "carId": 7,
+    "carName": "Benz S500",
+    "rentalType": "Daily Rental",
+    "serviceType": "Self-Drive Car Rental",
+    "pickupLocation": "Tehran - Mehrabad Airport",
+    "returnLocation": "Tehran - Shadman St.",
+    "pickupDate": "2026-12-23",
+    "pickupTime": "15:44",
+    "returnDate": "2026-12-24",
+    "returnTime": "17:47",
+    "deliveryOption": "Self Pickup",
+    "insuranceType": "Basic Insurance",
+    "rentalDays": 1,
+    "estimatedTotal": 32045275,
+    "customer": {
+      "name": "Krupa Kahar",
+      "phone": "3654892478",
+      "email": "krupa.kahar2006@gmail.com"
+    },
+    "createdAt": "2026-12-21T07:12:31.235Z"
+  }
+]

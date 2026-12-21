@@ -1,4 +1,33 @@
-const { readJsonFile, writeJsonFile } = require('../data/storage');
+const fs = require('fs');
+const path = require('path');
+
+const BOOKINGS_FILE = path.join(__dirname, '..', 'data', 'bookings.json');
+
+const readBookings = () => {
+  if (!fs.existsSync(BOOKINGS_FILE)) {
+    fs.writeFileSync(BOOKINGS_FILE, '[]\n', 'utf-8');
+    return [];
+  }
+  const raw = fs.readFileSync(BOOKINGS_FILE, 'utf-8').trim();
+  if (!raw) {
+    return [];
+  }
+  const parsed = JSON.parse(raw);
+  return Array.isArray(parsed) ? parsed : [];
+};
+
+const getBookings = (req, res) => {
+  try {
+    const bookings = readBookings();
+    return res.status(200).json(bookings);
+  } catch (error) {
+    console.error('Error reading bookings:', error);
+    return res.status(500).json({
+      success: false,
+      message: 'Failed to load bookings.',
+    });
+  }
+};
 
 const createBooking = (req, res) => {
   try {
@@ -27,7 +56,7 @@ const createBooking = (req, res) => {
       });
     }
 
-    const bookings = readJsonFile('bookings.json');
+    const bookings = readBookings();
     const confirmationId = `BK-${Date.now()}`;
 
     const newBooking = {
@@ -51,7 +80,8 @@ const createBooking = (req, res) => {
     };
 
     bookings.push(newBooking);
-    writeJsonFile('bookings.json', bookings);
+    fs.writeFileSync(BOOKINGS_FILE, `${JSON.stringify(bookings, null, 2)}\n`, 'utf-8');
+    console.log(`Booking saved (${confirmationId}) -> ${BOOKINGS_FILE}`);
 
     return res.status(201).json({
       success: true,
@@ -69,5 +99,6 @@ const createBooking = (req, res) => {
 };
 
 module.exports = {
+  getBookings,
   createBooking,
 };

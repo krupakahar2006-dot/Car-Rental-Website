@@ -96,7 +96,8 @@ export function Bookingsearchbar() {
                     bookingPrefill,
                 },
             });
-        } catch {
+        } catch (err) {
+            console.error('Booking search failed, falling back to car details:', err);
             navigate('/car-details', {
                 state: {
                     carId: 7,
@@ -213,6 +214,7 @@ export function Bookingsearchbar() {
                                     type="date"
                                     value={pickupDate}
                                     onChange={handlePickupDateChange}
+                                    onClick={function () { openPicker(pickupDateRef); }}
                                 />
                             </div>
                         </div>
@@ -239,6 +241,7 @@ export function Bookingsearchbar() {
                                     type="time"
                                     value={pickupTime}
                                     onChange={handlePickupTimeChange}
+                                    onClick={function () { openPicker(pickupTimeRef); }}
                                 />
                             </div>
                         </div>
@@ -265,6 +268,7 @@ export function Bookingsearchbar() {
                                     type="date"
                                     value={returnDate}
                                     onChange={handleReturnDateChange}
+                                    onClick={function () { openPicker(returnDateRef); }}
                                 />
                             </div>
                         </div>
@@ -291,6 +295,7 @@ export function Bookingsearchbar() {
                                     type="time"
                                     value={returnTime}
                                     onChange={handleReturnTimeChange}
+                                    onClick={function () { openPicker(returnTimeRef); }}
                                 />
                             </div>
                         </div>

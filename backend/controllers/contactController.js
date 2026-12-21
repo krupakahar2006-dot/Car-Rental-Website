@@ -1,4 +1,33 @@
-const { readJsonFile, writeJsonFile } = require('../data/storage');
+const fs = require('fs');
+const path = require('path');
+
+const CONTACTS_FILE = path.join(__dirname, '..', 'data', 'contacts.json');
+
+const readContacts = () => {
+  if (!fs.existsSync(CONTACTS_FILE)) {
+    fs.writeFileSync(CONTACTS_FILE, '[]\n', 'utf-8');
+    return [];
+  }
+  const raw = fs.readFileSync(CONTACTS_FILE, 'utf-8').trim();
+  if (!raw) {
+    return [];
+  }
+  const parsed = JSON.parse(raw);
+  return Array.isArray(parsed) ? parsed : [];
+};
+
+const getContacts = (req, res) => {
+  try {
+    const contacts = readContacts();
+    return res.status(200).json(contacts);
+  } catch (error) {
+    console.error('Error reading contacts:', error);
+    return res.status(500).json({
+      success: false,
+      message: 'Failed to load contact submissions.',
+    });
+  }
+};
 
 const submitContact = (req, res) => {
   try {
@@ -11,7 +40,7 @@ const submitContact = (req, res) => {
       });
     }
 
-    const contacts = readJsonFile('contacts.json');
+    const contacts = readContacts();
     const referenceId = `CT-${Date.now()}`;
 
     const newSubmission = {
@@ -26,7 +55,8 @@ const submitContact = (req, res) => {
     };
 
     contacts.push(newSubmission);
-    writeJsonFile('contacts.json', contacts);
+    fs.writeFileSync(CONTACTS_FILE, `${JSON.stringify(contacts, null, 2)}\n`, 'utf-8');
+    console.log(`Contact saved (${referenceId}) -> ${CONTACTS_FILE}`);
 
     return res.status(201).json({
       success: true,
@@ -43,5 +73,6 @@ const submitContact = (req, res) => {
 };
 
 module.exports = {
+  getContacts,
   submitContact,
 };

@@ -57,36 +57,36 @@ export function Services() {
                     </div>
 
                     <div className="Services-card">
-                        <img src={Service_two} alt="Self-drive rental" />
-                        <h6>Self-drive rental</h6>
+                        <img src={Service_two} alt="Chauffeur service" />
+                        <h6>Chauffeur service</h6>
                         <p>A professional driver for business trips, city tours or long journeys, so you can relax.</p>
                         <Link to="/car-details" className="Services-card-Link">Learn more →</Link>
                     </div>
 
                     <div className="Services-card">
-                        <img src={Service_three} alt="Self-drive rental" />
-                        <h6>Self-drive rental</h6>
+                        <img src={Service_three} alt="Airport transfer" />
+                        <h6>Airport transfer</h6>
                         <p>Meet your car at arrivals or return it on departure, with timing matched to your flight.</p>
                         <Link to="/car-details" className="Services-card-Link">Learn more →</Link>
                     </div>
 
                     <div className="Services-card">
-                        <img src={Service_four} alt="Self-drive rental" />
-                        <h6>Self-drive rental</h6>
+                        <img src={Service_four} alt="Monthly car rental" />
+                        <h6>Monthly car rental</h6>
                         <p>Longer stays at better rates, with maintenance and support handled for you.</p>
                         <Link to="/car-details" className="Services-card-Link">Learn more →</Link>
                     </div>
 
                     <div className="Services-card">
-                        <img src={Service_five} alt="Self-drive rental" />
-                        <h6>Self-drive rental</h6>
+                        <img src={Service_five} alt="Corporate and event fleet" />
+                        <h6>Corporate & event fleet</h6>
                         <p>Vehicles for teams and events, with simple invoicing and a dedicated contact.</p>
                         <Link to="/car-details" className="Services-card-Link">Learn more →</Link>
                     </div>
 
                     <div className="Services-card">
-                        <img src={Service_six} alt="Self-drive rental" />
-                        <h6>Self-drive rental</h6>
+                        <img src={Service_six} alt="Wedding and special occasions" />
+                        <h6>Wedding & special occasions</h6>
                         <p>Decorated, well-kept cars for weddings and celebrations, with or without a driver.</p>
                         <Link to="/car-details" className="Services-card-Link">Learn more →</Link>
                     </div>

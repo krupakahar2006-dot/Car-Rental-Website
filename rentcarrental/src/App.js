@@ -7,6 +7,7 @@ import { Aboutus } from './pages/Aboutus';
 import { Blog } from './pages/Blog';
 import { Services } from './pages/Services';
 import { LoginPage } from './pages/LoginPage/LoginPage';
+import { NotFound } from './pages/NotFound/NotFound';
 
 function App() {
   return (
@@ -39,8 +40,8 @@ function App() {
         {/* Login Page */}
         <Route path="/login" element={<LoginPage />} />
 
-        {/* Fallback route */}
-        <Route path="*" element={<Home />} />
+        {/* Fallback 404 route */}
+        <Route path="*" element={<NotFound />} />
 
       </Routes>
     </BrowserRouter>

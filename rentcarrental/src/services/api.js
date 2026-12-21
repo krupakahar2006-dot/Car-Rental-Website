@@ -151,3 +151,17 @@ export function loginUser(credentials) {
     body: JSON.stringify(credentials),
   });
 }
+
+export function registerUser(userData) {
+  return request('/auth/register', {
+    method: 'POST',
+    body: JSON.stringify(userData),
+  });
+}
+
+export function subscribeNewsletter(email) {
+  return request('/newsletter', {
+    method: 'POST',
+    body: JSON.stringify({ email }),
+  });
+}
