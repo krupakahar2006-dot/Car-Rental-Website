@@ -94,7 +94,8 @@
 .img_Comtainer {
     width: 50%;
     min-width: 0;
-    height: 340px;
+    aspect-ratio: 16 / 9;
+    height: auto;
     flex-shrink: 0;
     border-radius: 16px;
     overflow: hidden;
@@ -243,7 +244,8 @@
 
 .magazine-img-wrapper {
     width: 100%;
-    height: 220px;
+    aspect-ratio: 16 / 9;
+    height: auto;
     overflow: hidden;
 }
 
@@ -252,6 +254,7 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: left center;
     transition: transform 0.4s ease;
 }
 
@@ -418,7 +421,7 @@
     }
 
     .img_Comtainer {
-        height: 440px;
+        height: auto;
         border-radius: 20px;
     }
 
@@ -475,7 +478,7 @@
     }
 
     .magazine-img-wrapper {
-        height: 280px;
+        height: auto;
     }
 
     .magazine-content {
@@ -550,14 +553,14 @@
 
     .img_Comtainer {
         width: 48%;
-        height: 300px;
+        height: auto;
         border-radius: 16px;
         overflow: hidden;
     }
 
     .magazine-img-wrapper {
         width: 100%;
-        height: 200px;
+        height: auto;
         overflow: hidden;
     }
 }
@@ -589,7 +592,7 @@
 
     .img_Comtainer {
         width: 48%;
-        height: 260px;
+        height: auto;
     }
 
     .Experience-text-button {
@@ -648,7 +651,7 @@
 
     .img_Comtainer {
         width: 100%;
-        height: 220px;
+        height: auto;
     }
 
     .Experience-text h4 {
@@ -688,7 +691,7 @@
     }
 
     .magazine-img-wrapper {
-        height: 200px;
+        height: auto;
     }
 
     .magazine-content {

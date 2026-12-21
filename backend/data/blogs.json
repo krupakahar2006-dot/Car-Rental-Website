@@ -59,13 +59,115 @@
     "date": "February 24, 2026",
     "readTime": "6 Min",
     "views": "2,104",
-    "image": "article3.webp",
+    "image": "family-road-trip.png",
     "featured": false,
     "excerpt": "Learn how to balance passenger seating, trunk volume, fuel efficiency, and safety features before your next highway getaway.",
     "content": [
       "When traveling with family, cabin comfort and luggage space quickly become the most important specs. Count both large suitcases and carry-on bags before choosing a sedan over a crossover or SUV.",
       "Check driver-assistance features like cruise control, lane assist, rear-view cameras, and strong air conditioning for long highway stretches.",
       "SUVs like the Toyota Land Cruiser shine on longer routes, while compact crossovers like the Hyundai Tucson keep fuel expenses manageable."
+    ]
+  },
+  {
+    "id": 5,
+    "slug": "save-on-fuel-with-economy-cars",
+    "title": "How to Save on Fuel & Daily Rates with Economy Cars",
+    "category": "Tips",
+    "date": "February 18, 2026",
+    "readTime": "4 Min",
+    "views": "1,940",
+    "image": "economy-car-rental-fuel-savings.png",
+    "featured": false,
+    "excerpt": "Discover smart ways to cut daily rental expenses and fuel bills by choosing compact economy vehicles and planning longer stays.",
+    "content": [
+      "If most of your driving happens inside the city, economy vehicles deliver easy parking, lower security deposits, and noticeably better fuel economy.",
+      "Booking for a full week or switching to a monthly tier reduces your effective daily cost compared to booking single days separately.",
+      "Keeping steady speeds on highways, avoiding excessive idling, and returning the tank full as delivered also protect your budget from extra charges."
+    ]
+  },
+  {
+    "id": 6,
+    "slug": "long-distance-highway-comfort-sedans",
+    "title": "Long-Distance Highway Comfort: Best Sedans Compared",
+    "category": "Guides",
+    "date": "February 11, 2026",
+    "readTime": "5 Min",
+    "views": "1,678",
+    "image": "long-distance-sedan-comparison.png",
+    "featured": false,
+    "excerpt": "Compare cabin quietness, seat support, and suspension tuning across our top comfort and executive sedans for multi-hour drives.",
+    "content": [
+      "Hours on the open highway quickly highlight the difference between a basic compact and a well-tuned comfort sedan.",
+      "Look for supportive front seating, smooth automatic transmissions, reliable Bluetooth navigation, and dual-zone climate control so every passenger stays refreshed.",
+      "Models such as the BMW 528 and Mercedes-Benz E350 balance responsive passing power with composed, hushed cruising at expressway speeds."
+    ]
+  },
+  {
+    "id": 7,
+    "slug": "when-to-rent-an-suv-instead-of-sedan",
+    "title": "When Should You Rent an SUV Instead of a Sedan?",
+    "category": "Guides",
+    "date": "February 02, 2026",
+    "readTime": "4 Min",
+    "views": "2,315",
+    "image": "suv-vs-sedan-rental-guide.png",
+    "featured": false,
+    "excerpt": "Traveling with extra luggage, mountain roads, or five-plus passengers? Here is how to decide if an SUV is worth the upgrade.",
+    "content": [
+      "SUVs offer higher ground clearance, commanding visibility, and flexible cargo space that sedans simply cannot match when traveling in a group.",
+      "For steep mountain passes, rural excursions, or trips involving strollers and outdoor gear, an SUV like the Toyota Land Cruiser pays for itself in comfort and peace of mind.",
+      "For solo business trips on paved city highways, a sedan remains lighter on fuel and easier to maneuver in tight garages."
+    ]
+  },
+  {
+    "id": 8,
+    "slug": "tips-renting-luxury-car-weddings-events",
+    "title": "Top Tips for Renting a Luxury Car for Weddings & Events",
+    "category": "Tips",
+    "date": "January 26, 2026",
+    "readTime": "4 Min",
+    "views": "2,890",
+    "image": "luxury-car-weddings-events.png",
+    "featured": false,
+    "excerpt": "Coordinate pickup timing, decoration guidelines, chauffeur service, and insurance before booking a luxury vehicle for your big day.",
+    "content": [
+      "Reserve ceremonial vehicles at least three to four weeks ahead—especially convertible models like the Mercedes SL or flagship sedans like the Benz S500.",
+      "Confirm whether you prefer a chauffeur-driven arrival so you can enjoy photos and celebrations without worrying about city traffic or parking.",
+      "Always use paint-safe ribbons and floral clips when decorating a rental car, and share your venue schedule with our support team in advance."
+    ]
+  },
+  {
+    "id": 9,
+    "slug": "airport-pickup-vs-doorstep-delivery",
+    "title": "Airport Pickup vs Doorstep Delivery: Which Fits Your Trip?",
+    "category": "Travel",
+    "date": "January 18, 2026",
+    "readTime": "3 Min",
+    "views": "1,412",
+    "image": "airport-pickup-vs-doorstep-delivery.png",
+    "featured": false,
+    "excerpt": "Weigh convenience, flight timing, and return logistics to choose between meeting your car at arrivals or having it brought home.",
+    "content": [
+      "Airport meet-and-greet pickup is unbeatable for travelers arriving on a flight who want to start driving straight from the terminal without taxi queues.",
+      "Doorstep delivery shines for locals, families packing heavy luggage at home, and executives who want a clean car parked outside their office before a meeting.",
+      "With AutoRent, you can even pick up at the airport and schedule a doorstep or city-center return to fit your exact itinerary."
+    ]
+  },
+  {
+    "id": 10,
+    "slug": "scenic-weekend-routes-flagship-sedan",
+    "title": "Scenic Weekend Routes Worth Driving in a Flagship Sedan",
+    "category": "Travel",
+    "date": "January 09, 2026",
+    "readTime": "5 Min",
+    "views": "2,670",
+    "image": "scenic-weekend-routes-flagship-sedan.webp",
+    "featured": false,
+    "excerpt": "Turn an ordinary weekend into a memorable two-day road escape with smooth highway stretches, rest stops, and panoramic views.",
+    "content": [
+      "Start early on Friday morning to beat city traffic and enjoy calm, clear highways during the first leg of your getaway.",
+      "Plan short coffee and viewpoint stops every two hours so everyone arrives energized rather than fatigued.",
+      "A flagship sedan like the Mercedes-Benz S500 pairs air-suspension smoothness with serene cabin acoustics, turning every mile into part of the destination."
     ]
   }
 ]
