@@ -4,10 +4,10 @@
     border-bottom-left-radius: 16px;
     border-bottom-right-radius: 16px;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-    max-width: 1200px;
-    width: 100%;
+    max-width: 1140px;
+    width: 90%;
     margin: 0 auto;
-    padding: 8px 10px;
+    padding: 8px 14px;
     box-sizing: border-box;
 }
 
@@ -333,8 +333,8 @@
 /* SMALL MOBILE */
 @media (max-width: 575px) {
 
-    .navbar {
-        width: 96%;
+    .navbar-container .navbar {
+        width: 94%;
         gap: 5px;
     }
 

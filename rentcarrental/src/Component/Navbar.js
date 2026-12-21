@@ -126,6 +126,8 @@ function Navbar() {
                 <div className="search-wrap" ref={searchWrapRef}>
                     <form className="search-form" onSubmit={handleSearchSubmit}>
                         <input
+                            id="navbar-car-search"
+                            name="carSearch"
                             className="search-input"
                             placeholder="Search..."
                             value={query}

@@ -1,17 +1,20 @@
 import { useEffect, useState } from "react";
 import "../styles/Customer_reviews.css";
 import img from '../assets/img.png'
-import img1 from '../assets/img1.png'
-import img2 from '../assets/img2.png'
-import img3 from '../assets/img3.png'
+import img1 from '../assets/img1.webp'
+import img2 from '../assets/img2.webp'
+import img3 from '../assets/img3.webp'
 import img4 from '../assets/img4.png'
 import { getReviews } from '../services/api';
 
 const avatarMap = {
   'img.png': img,
   'img1.png': img1,
+  'img1.webp': img1,
   'img2.png': img2,
+  'img2.webp': img2,
   'img3.png': img3,
+  'img3.webp': img3,
   'img4.png': img4,
 };
 
@@ -21,8 +24,8 @@ const fallbackReviews = [
     name: 'Mohammad Javad Amini',
     date: 'January 16, 2025',
     rating: 5,
-    avatar: 'img1.png',
-    tabAvatar: 'img1.png',
+    avatar: 'img1.webp',
+    tabAvatar: 'img1.webp',
     text: 'Booking with AutoRent was smooth from start to finish. The car arrived spotless and right on schedule, and the support team answered every question promptly.',
   },
   {
@@ -30,8 +33,8 @@ const fallbackReviews = [
     name: 'Farzaneh Heydari',
     date: 'February 02, 2025',
     rating: 5,
-    avatar: 'img2.png',
-    tabAvatar: 'img2.png',
+    avatar: 'img2.webp',
+    tabAvatar: 'img2.webp',
     text: 'Great fleet selection and very transparent pricing with no hidden fees. I rented an SUV for our family trip and it performed flawlessly the entire week.',
   },
   {
@@ -39,8 +42,8 @@ const fallbackReviews = [
     name: 'Fatemeh Ebrahimifar',
     date: 'March 11, 2025',
     rating: 4,
-    avatar: 'img3.png',
-    tabAvatar: 'img3.png',
+    avatar: 'img3.webp',
+    tabAvatar: 'img3.webp',
     text: 'Convenient airport delivery and an easy return process. I appreciated how quickly the team handled my reservation change and kept everything hassle-free.',
   },
   {
@@ -57,37 +60,38 @@ const fallbackReviews = [
 
 export function CustomerReviews() {
   const [reviews, setReviews] = useState(fallbackReviews);
-  const [activeReviewId, setActiveReviewId] = useState(4);
+  const [activeReviewId, setActiveReviewId] = useState(fallbackReviews[0].id);
 
-  useEffect(() => {
+  useEffect(function () {
     let isMounted = true;
     getReviews()
-      .then((data) => {
+      .then(function (data) {
         if (!isMounted || !Array.isArray(data) || data.length === 0) return;
         const limited = data.slice(0, 4);
         setReviews(limited);
-        const defaultItem = limited.find((r) => r.isDefault) || limited[0];
-        if (defaultItem) {
-          setActiveReviewId(defaultItem.id);
-        }
+        setActiveReviewId(limited[0].id);
       })
-      .catch(() => {
+      .catch(function () {
         // Keep fallback reviews if backend is unreachable
       });
 
-    return () => {
+    return function () {
       isMounted = false;
     };
   }, []);
 
   const activeReview =
-    reviews.find((review) => review.id === activeReviewId) || reviews[0];
+    reviews.find(function (review) { return review.id === activeReviewId; }) || reviews[0];
 
-  const handleImageError = (e) => {
+  function handleImageError(e) {
     if (e.currentTarget.src !== img) {
       e.currentTarget.src = img;
     }
-  };
+  }
+
+  function handleSelectReview(reviewId) {
+    setActiveReviewId(reviewId);
+  }
 
   return (
     <>
@@ -112,7 +116,7 @@ export function CustomerReviews() {
                   <img
                     src={avatarMap[activeReview.avatar] || img}
                     alt={`${activeReview.name} avatar`}
-                    className="customer-avatar"
+                    className="customer-avatar active"
                     onError={handleImageError}
                   />
                 </div>
@@ -122,14 +126,16 @@ export function CustomerReviews() {
                 </h3>
 
                 <div className="star-rating">
-                  {[1, 2, 3, 4, 5].map((star) => (
-                    <span
-                      key={star}
-                      className={`star-icon ${star <= activeReview.rating ? 'filled' : 'empty'}`}
-                    >
-                      ★
-                    </span>
-                  ))}
+                  {[1, 2, 3, 4, 5].map(function (star) {
+                    return (
+                      <span
+                        key={star}
+                        className={`star-icon ${star <= activeReview.rating ? 'filled' : 'empty'}`}
+                      >
+                        ★
+                      </span>
+                    );
+                  })}
                 </div>
 
                 <p className="review-text-r">
@@ -142,29 +148,32 @@ export function CustomerReviews() {
             {/* Reviewer tabs */}
             <div className="reviewer-tabs">
 
-              {reviews.slice(0, 4).map((review) => (
-                <button
-                  type="button"
-                  className={`reviewer-tab-card ${review.id === activeReview.id ? 'active' : ''}`}
-                  key={review.id}
-                  onClick={() => setActiveReviewId(review.id)}
-                >
-                  <img
-                    src={avatarMap[review.tabAvatar || review.avatar] || img1}
-                    alt={review.name}
-                    className="tab-avatar"
-                    onError={handleImageError}
-                  />
-                  <span className="tab-info">
-                    <span className="tab-name">
-                      {review.name}
+              {reviews.slice(0, 4).map(function (review) {
+                const isActive = review.id === activeReview.id;
+                return (
+                  <button
+                    type="button"
+                    className={`reviewer-tab-card ${isActive ? 'active' : 'inactive'}`}
+                    key={review.id}
+                    onClick={function () { handleSelectReview(review.id); }}
+                  >
+                    <img
+                      src={avatarMap[review.tabAvatar || review.avatar] || img1}
+                      alt={review.name}
+                      className={`tab-avatar ${isActive ? 'active' : 'inactive'}`}
+                      onError={handleImageError}
+                    />
+                    <span className="tab-info">
+                      <span className="tab-name">
+                        {review.name}
+                      </span>
+                      <span className="tab-date">
+                        {review.date}
+                      </span>
                     </span>
-                    <span className="tab-date">
-                      {review.date}
-                    </span>
-                  </span>
-                </button>
-              ))}
+                  </button>
+                );
+              })}
 
             </div>
           </div>

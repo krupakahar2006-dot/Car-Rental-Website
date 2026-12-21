@@ -137,6 +137,7 @@ export function Contactus() {
                                         <Form.Group className="mb-3" controlId="formFullName">
                                             <Form.Label>Full name</Form.Label>
                                             <Form.Control
+                                                name="name"
                                                 type="text"
                                                 placeholder="e.g. Ali Rezaei"
                                                 value={formData.name}
@@ -148,6 +149,7 @@ export function Contactus() {
                                         <Form.Group className="mb-3" controlId="formPhoneNumber">
                                             <Form.Label>Phone number</Form.Label>
                                             <Form.Control
+                                                name="phone"
                                                 type="tel"
                                                 placeholder="09xx xxx xxxx"
                                                 value={formData.phone}
@@ -160,6 +162,7 @@ export function Contactus() {
                                         <Form.Group className="mb-3" controlId="formEmail">
                                             <Form.Label>Email</Form.Label>
                                             <Form.Control
+                                                name="email"
                                                 type="email"
                                                 placeholder="name@example.com"
                                                 value={formData.email}
@@ -171,6 +174,7 @@ export function Contactus() {
                                         <Form.Group className="mb-3" controlId="formSubject">
                                             <Form.Label>Subject</Form.Label>
                                             <Form.Select
+                                                name="subject"
                                                 value={formData.subject}
                                                 onChange={handleChange('subject')}
                                             >
@@ -185,6 +189,7 @@ export function Contactus() {
                                     <Form.Group className="mb-3" controlId="formLocation">
                                         <Form.Label>Location / City</Form.Label>
                                         <Form.Control
+                                            name="location"
                                             type="text"
                                             placeholder="e.g. Tehran - Shadman St. / Surat / Ahmedabad"
                                             value={formData.location}
@@ -195,6 +200,7 @@ export function Contactus() {
                                     <Form.Group className="mb-3" controlId="formMessage">
                                         <Form.Label>Message</Form.Label>
                                         <Form.Control
+                                            name="message"
                                             as="textarea"
                                             placeholder="Write Your Message Here...."
                                             style={{ height: '120px' }}

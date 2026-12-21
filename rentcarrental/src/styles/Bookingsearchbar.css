@@ -124,18 +124,21 @@
   border-radius: 12px;
   padding: 0 12px;
   height: 48px;
+  min-width: 0;
   background-color: #ffffff;
 }
 
 .field-icon {
   width: 20px;
   height: auto;
+  flex-shrink: 0;
   cursor: pointer;
 }
 
 .field-input-box input,
 .field-input-box select {
   width: 100%;
+  min-width: 0;
   border: none;
   outline: none;
   background: transparent;
@@ -470,6 +473,24 @@
 }
 
 
+/* ====== LAPTOP (Max 1024px) ====== */
+
+@media (max-width: 1024px) {
+  .booking-wrapper,
+  .brands-section {
+    width: 92%;
+  }
+
+  .booking-field {
+    flex: 1 1 160px;
+    min-width: 0;
+  }
+
+  .booking-field.location-field {
+    flex: 1 1 100%;
+  }
+}
+
 /* ====== SMALL MOBILE (Max 575px) ====== */
 
 @media (max-width: 575px) {
@@ -493,6 +514,13 @@
     display: flex;
     flex-wrap: wrap;
     gap: 7px;
+  }
+
+  .booking-button {
+    flex: 1 1 100%;
+    text-align: center;
+    padding: 10px 14px;
+    font-size: 13px;
   }
 
   .booking-tab {

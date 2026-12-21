@@ -105,6 +105,7 @@ export function LoginPage() {
               </label>
               <input
                 id="login-identifier"
+                name="identifier"
                 type="text"
                 className={`login-input ${errors.identifier ? 'has-error' : ''}`}
                 placeholder="e.g. demo@autorent.com or 09123456789"
@@ -127,6 +128,7 @@ export function LoginPage() {
               </label>
               <input
                 id="login-password"
+                name="password"
                 type="password"
                 className={`login-input ${errors.password ? 'has-error' : ''}`}
                 placeholder="Minimum 6 characters"

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import search from '../assets/search_yellow.svg'
 import clock from '../assets/clock.svg'
@@ -15,20 +15,41 @@ const locationLabelMap = {
     Surat: 'Surat',
 };
 
-const normalizeDateForInput = (value) => value.replace(/\//g, '-');
+function normalizeDateForInput(value) {
+    return value.replace(/\//g, '-');
+}
+
+function openPicker(inputRef) {
+    const input = inputRef.current;
+    if (!input) return;
+    if (typeof input.showPicker === 'function') {
+        try {
+            input.showPicker();
+            return;
+        } catch {
+            // Fallback to focus when showPicker is not supported or blocked
+        }
+    }
+    input.focus();
+}
 
 export function Bookingsearchbar() {
     const navigate = useNavigate();
+    const pickupDateRef = useRef(null);
+    const pickupTimeRef = useRef(null);
+    const returnDateRef = useRef(null);
+    const returnTimeRef = useRef(null);
+
     const [pickupLocation, setPickupLocation] = useState('imam');
-    const [pickupDate, setPickupDate] = useState('2024/04/29');
+    const [pickupDate, setPickupDate] = useState('2024-04-29');
     const [pickupTime, setPickupTime] = useState('07:00');
-    const [returnDate, setReturnDate] = useState('2024/05/01');
+    const [returnDate, setReturnDate] = useState('2024-05-01');
     const [returnTime, setReturnTime] = useState('07:00');
     const [serviceType, setServiceType] = useState('Self-Drive Car Rental');
     const [validationMsg, setValidationMsg] = useState('');
     const [searching, setSearching] = useState(false);
 
-    const handleSearch = async (e) => {
+    async function handleSearch(e) {
         e.preventDefault();
         setValidationMsg('');
 
@@ -78,7 +99,25 @@ export function Bookingsearchbar() {
         } finally {
             setSearching(false);
         }
-    };
+    }
+
+    function handlePickupDateChange(e) {
+        setPickupDate(e.target.value);
+        if (validationMsg) setValidationMsg('');
+    }
+
+    function handleReturnDateChange(e) {
+        setReturnDate(e.target.value);
+        if (validationMsg) setValidationMsg('');
+    }
+
+    function handlePickupTimeChange(e) {
+        setPickupTime(e.target.value);
+    }
+
+    function handleReturnTimeChange(e) {
+        setReturnTime(e.target.value);
+    }
 
     return (
         <>
@@ -90,21 +129,21 @@ export function Bookingsearchbar() {
                             <button
                                 type="button"
                                 className={`booking-button ${serviceType === 'Car Rental with Driver' ? 'active' : ''}`}
-                                onClick={() => setServiceType('Car Rental with Driver')}
+                                onClick={function () { setServiceType('Car Rental with Driver'); }}
                             >
                                 Car Rental with Driver
                             </button>
                             <button
                                 type="button"
                                 className={`booking-button ${serviceType === 'Self-Drive Car Rental' ? 'active' : ''}`}
-                                onClick={() => setServiceType('Self-Drive Car Rental')}
+                                onClick={function () { setServiceType('Self-Drive Car Rental'); }}
                             >
                                 Self-Drive Car Rental
                             </button>
                             <button
                                 type="button"
                                 className={`booking-button ${serviceType === 'Wedding Car Rental' ? 'active' : ''}`}
-                                onClick={() => setServiceType('Wedding Car Rental')}
+                                onClick={function () { setServiceType('Wedding Car Rental'); }}
                             >
                                 Wedding Car Rental
                             </button>
@@ -118,13 +157,15 @@ export function Bookingsearchbar() {
                     {/* Bottom Row: Search Inputs & Yellow Button */}
                     <form className="booking-form" onSubmit={handleSearch}>
                         <div className="booking-field location-field">
-                            <label className="field-label">
+                            <label htmlFor="booking-pickup-location" className="field-label">
                                 Pick-up Location <span><img src={aroow} className="arrow_icon" alt="aroow_icon" /></span>
                             </label>
                             <div className="field-input-box">
                                 <select
+                                    id="booking-pickup-location"
+                                    name="pickupLocation"
                                     value={pickupLocation}
-                                    onChange={(e) => setPickupLocation(e.target.value)}
+                                    onChange={function (e) { setPickupLocation(e.target.value); }}
                                     className="location-select"
                                 >
                                     <option value="imam">Tehran - Imam Khomeini Airport</option>
@@ -137,73 +178,99 @@ export function Bookingsearchbar() {
                         </div>
 
                         <div className="booking-field">
-                            <label className="field-label">
+                            <label htmlFor="booking-pickup-date" className="field-label">
                                 Pick-up Date <span><img src={aroow} className="arrow_icon" alt="aroow_icon" /></span>
                             </label>
                             <div className="field-input-box">
-                                <span><img src={calendar} className="field-icon" alt="calendar_icon" /></span>
+                                <span
+                                    onClick={function () { openPicker(pickupDateRef); }}
+                                    style={{ cursor: 'pointer' }}
+                                >
+                                    <img src={calendar} className="field-icon" alt="calendar_icon" />
+                                </span>
                                 <input
-                                    type="text"
+                                    id="booking-pickup-date"
+                                    name="pickupDate"
+                                    ref={pickupDateRef}
+                                    type="date"
                                     value={pickupDate}
-                                    onChange={(e) => {
-                                        setPickupDate(e.target.value);
-                                        if (validationMsg) setValidationMsg('');
-                                    }}
-                                    placeholder="YYYY/MM/DD"
+                                    onChange={handlePickupDateChange}
+                                    onClick={function () { openPicker(pickupDateRef); }}
                                 />
                             </div>
                         </div>
 
                         <div className="booking-field">
-                            <label className="field-label">
+                            <label htmlFor="booking-pickup-time" className="field-label">
                                 Pick-up Time <span><img src={aroow} className="arrow_icon" alt="aroow_icon" /></span>
                             </label>
                             <div className="field-input-box">
-                                <span><img src={clock} className="field-icon" alt='clock_icon' /></span>
+                                <span
+                                    onClick={function () { openPicker(pickupTimeRef); }}
+                                    style={{ cursor: 'pointer' }}
+                                >
+                                    <img src={clock} className="field-icon" alt="clock_icon" />
+                                </span>
                                 <input
-                                    type="text"
+                                    id="booking-pickup-time"
+                                    name="pickupTime"
+                                    ref={pickupTimeRef}
+                                    type="time"
                                     value={pickupTime}
-                                    onChange={(e) => setPickupTime(e.target.value)}
-                                    placeholder="HH:MM"
+                                    onChange={handlePickupTimeChange}
+                                    onClick={function () { openPicker(pickupTimeRef); }}
                                 />
                             </div>
                         </div>
 
                         <div className="booking-field">
-                            <label className="field-label">
-                                Return Date <span><img src={aroow} className="arrow_icon" alt='arrow_icon' /></span>
+                            <label htmlFor="booking-return-date" className="field-label">
+                                Return Date <span><img src={aroow} className="arrow_icon" alt="arrow_icon" /></span>
                             </label>
                             <div className="field-input-box">
-                                <span><img src={calendar} className="field-icon" alt='calendar_icon' /></span>
+                                <span
+                                    onClick={function () { openPicker(returnDateRef); }}
+                                    style={{ cursor: 'pointer' }}
+                                >
+                                    <img src={calendar} className="field-icon" alt="calendar_icon" />
+                                </span>
                                 <input
-                                    type="text"
+                                    id="booking-return-date"
+                                    name="returnDate"
+                                    ref={returnDateRef}
+                                    type="date"
                                     value={returnDate}
-                                    onChange={(e) => {
-                                        setReturnDate(e.target.value);
-                                        if (validationMsg) setValidationMsg('');
-                                    }}
-                                    placeholder="YYYY/MM/DD"
+                                    onChange={handleReturnDateChange}
+                                    onClick={function () { openPicker(returnDateRef); }}
                                 />
                             </div>
                         </div>
 
                         <div className="booking-field">
-                            <label className="field-label">
-                                Return Time <span><img src={aroow} className="arrow_icon" alt='arrow_icon' /></span>
+                            <label htmlFor="booking-return-time" className="field-label">
+                                Return Time <span><img src={aroow} className="arrow_icon" alt="arrow_icon" /></span>
                             </label>
                             <div className="field-input-box">
-                                <span><img src={clock} className="field-icon" alt='clock_icon' /></span>
+                                <span
+                                    onClick={function () { openPicker(returnTimeRef); }}
+                                    style={{ cursor: 'pointer' }}
+                                >
+                                    <img src={clock} className="field-icon" alt="clock_icon" />
+                                </span>
                                 <input
-                                    type="text"
+                                    id="booking-return-time"
+                                    name="returnTime"
+                                    ref={returnTimeRef}
+                                    type="time"
                                     value={returnTime}
-                                    onChange={(e) => setReturnTime(e.target.value)}
-                                    placeholder="HH:MM"
+                                    onChange={handleReturnTimeChange}
+                                    onClick={function () { openPicker(returnTimeRef); }}
                                 />
                             </div>
                         </div>
 
                         <button type="submit" className="booking-search-btn" disabled={searching}>
-                            <img src={search} alt='search_icon' className='search-btn-icon'/>
+                            <img src={search} alt="search_icon" className="search-btn-icon" />
                             <span className="search-btn-text">{searching ? '...' : 'Search'}</span>
                         </button>
                     </form>
