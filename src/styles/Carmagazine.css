@@ -22,7 +22,7 @@
 
 .magazine-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 24px;
 }
 
@@ -109,13 +109,13 @@
 
 /* ========== LARGE DESKTOP (1921px - 2560px) ======== */
 
-@media screen and (min-width: 2560px) {
+@media screen and (min-width: 1921px) {
   .magazine-section {
     padding: 80px 0;
   }
 
   .magazine-container {
-    width: 85%;
+    width: 88%;
     max-width: 1800px;
   }
 

@@ -75,7 +75,10 @@ function Footer() {
                         <h4>Newsletter</h4>
                         <form className="newsletter-form" onSubmit={handleNewsletterSubmit}>
                             <input
+                                id="footer-newsletter-email"
+                                name="newsletterEmail"
                                 type="email"
+                                aria-label="Newsletter email address"
                                 placeholder={subscribed ? "Subscribed! Thank you." : "Enter your email"}
                                 value={newsletterEmail}
                                 onChange={(e) => {

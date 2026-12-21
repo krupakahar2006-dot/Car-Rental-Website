@@ -312,8 +312,10 @@ export function Cardetail() {
                                 </button>
                             </div>
 
-                            <label>Pickup Location</label>
+                            <label htmlFor="pdp-pickup-location">Pickup Location</label>
                             <select
+                                id="pdp-pickup-location"
+                                name="pickupLocation"
                                 className="form-select"
                                 value={pickupLocation}
                                 onChange={(e) => setPickupLocation(e.target.value)}
@@ -324,8 +326,10 @@ export function Cardetail() {
                                 ))}
                             </select>
 
-                            <label>Return Location</label>
+                            <label htmlFor="pdp-return-location">Return Location</label>
                             <select
+                                id="pdp-return-location"
+                                name="returnLocation"
                                 className="form-select"
                                 value={returnLocation}
                                 onChange={(e) => setReturnLocation(e.target.value)}
@@ -336,32 +340,40 @@ export function Cardetail() {
                                 ))}
                             </select>
 
-                            <label>Pickup Date</label>
+                            <label htmlFor="pdp-pickup-date">Pickup Date</label>
                             <input
+                                id="pdp-pickup-date"
+                                name="pickupDate"
                                 type="date"
                                 className="form-control"
                                 value={pickupDate}
                                 onChange={(e) => setPickupDate(e.target.value)}
                             />
 
-                            <label>Pickup Time</label>
+                            <label htmlFor="pdp-pickup-time">Pickup Time</label>
                             <input
+                                id="pdp-pickup-time"
+                                name="pickupTime"
                                 type="time"
                                 className="form-control"
                                 value={pickupTime}
                                 onChange={(e) => setPickupTime(e.target.value)}
                             />
 
-                            <label>Return Date</label>
+                            <label htmlFor="pdp-return-date">Return Date</label>
                             <input
+                                id="pdp-return-date"
+                                name="returnDate"
                                 type="date"
                                 className="form-control"
                                 value={returnDate}
                                 onChange={(e) => setReturnDate(e.target.value)}
                             />
 
-                            <label>Return Time</label>
+                            <label htmlFor="pdp-return-time">Return Time</label>
                             <input
+                                id="pdp-return-time"
+                                name="returnTime"
                                 type="time"
                                 className="form-control"
                                 value={returnTime}
@@ -369,8 +381,9 @@ export function Cardetail() {
                             />
 
                             <div className="booking-option">
-                                <label>
+                                <label htmlFor="delivery-self-pickup">
                                     <input
+                                        id="delivery-self-pickup"
                                         type="radio"
                                         name="delivery"
                                         checked={deliveryOption === 'Self Pickup'}
@@ -379,8 +392,9 @@ export function Cardetail() {
                                     Self Pickup
                                 </label>
 
-                                <label>
+                                <label htmlFor="delivery-home-delivery">
                                     <input
+                                        id="delivery-home-delivery"
                                         type="radio"
                                         name="delivery"
                                         checked={deliveryOption === 'Home Delivery'}
@@ -555,8 +569,9 @@ export function Cardetail() {
                                     <div>Feature</div>
 
                                     <div>
-                                        <label className="insurance-option">
+                                        <label htmlFor="insurance-basic" className="insurance-option">
                                             <input
+                                                id="insurance-basic"
                                                 type="radio"
                                                 name="insurance"
                                                 checked={insuranceType === 'Basic Insurance'}
@@ -567,8 +582,9 @@ export function Cardetail() {
                                     </div>
 
                                     <div>
-                                        <label className="insurance-option">
+                                        <label htmlFor="insurance-full" className="insurance-option">
                                             <input
+                                                id="insurance-full"
                                                 type="radio"
                                                 name="insurance"
                                                 checked={insuranceType === 'Full Insurance'}

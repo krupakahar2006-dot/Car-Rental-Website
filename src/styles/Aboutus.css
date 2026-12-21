@@ -661,6 +661,94 @@
 
 
 /* =========================================
+   MOBILE (481px - 767px)
+========================================= */
+
+@media (min-width: 481px) and (max-width: 767px) {
+
+    .About-hero-section {
+        height: 400px;
+    }
+
+    .easy-Section {
+        flex-direction: column;
+        width: 94%;
+        margin: 30px auto;
+        padding: 18px;
+        gap: 16px;
+    }
+
+    .easy-text-container,
+    .easy-img {
+        width: 100%;
+        height: auto;
+        margin: 0;
+        flex: none;
+    }
+
+    .easy-img {
+        height: 260px;
+        min-height: 260px;
+    }
+
+    .score-container,
+    .viewcar-header,
+    .why-choose-card-container,
+    .mivi-container,
+    .four-step-container {
+        width: 94%;
+    }
+
+    .score-container {
+        gap: 24px 12px;
+        padding: 26px 18px;
+    }
+
+    .Score-Table {
+        width: 45%;
+        text-align: center;
+    }
+
+    .why-choose-card-container,
+    .four-step-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+        padding: 0;
+    }
+
+    .mivi-container {
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    .mission-section,
+    .vision-section {
+        width: 100%;
+        padding: 24px;
+    }
+
+    .About-yellow-main-contaner {
+        width: 94%;
+        padding: 0;
+        margin: 35px auto 0;
+    }
+
+    .About-yellow-contaner {
+        margin: 0;
+        padding: 24px 20px;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 16px;
+    }
+
+    .button-container {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+/* =========================================
    SMALL MOBILE (480px AND BELOW)
 ========================================= */
 

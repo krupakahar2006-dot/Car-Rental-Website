@@ -299,7 +299,10 @@ export function Blog() {
                         <div className='Search-articles'>
                             <h4>Search articles</h4>
                             <input
+                                id="blog-article-search"
+                                name="articleSearch"
                                 type='text'
+                                aria-label="Search blog articles"
                                 placeholder='Search...'
                                 value={searchTerm}
                                 onChange={handleSearchChange}
