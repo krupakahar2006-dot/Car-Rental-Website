@@ -26,7 +26,7 @@ const ensureFile = (filePath, defaultData) => {
 
 const initializeStorage = () => {
   // 1. Auto-create upload subdirectories if missing
-  for (const sub of ['cars', 'articles', 'reviews']) {
+  for (const sub of ['cars', 'articles', 'reviews', 'avatars']) {
     fs.mkdirSync(path.join(UPLOADS_DIR, sub), { recursive: true });
   }
 

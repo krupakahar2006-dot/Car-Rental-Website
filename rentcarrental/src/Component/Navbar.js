@@ -113,6 +113,7 @@ function Navbar() {
   }
 
   const displayName = user && user.name ? user.name.split(' ')[0] : 'Account';
+  const navAvatar = user && user.avatar ? resolveMediaUrl(user.avatar, null, '') : '';
 
   return (
     <div className="navbar-container">
@@ -199,6 +200,14 @@ function Navbar() {
         {user ? (
           <Dropdown align="end" className="user-menu-dropdown">
             <Dropdown.Toggle variant="primary" id="navbar-user-menu" className="user-menu-toggle">
+              {navAvatar && (
+                <img
+                  src={navAvatar}
+                  alt={displayName}
+                  style={{ width: '22px', height: '22px', borderRadius: '50%', objectFit: 'cover', marginRight: '6px' }}
+                  onError={function (e) { e.currentTarget.style.display = 'none'; }}
+                />
+              )}
               {displayName}
             </Dropdown.Toggle>
             <Dropdown.Menu>
@@ -206,6 +215,9 @@ function Navbar() {
                 <p className="user-menu-name">{user.name || 'Customer'}</p>
                 <p className="user-menu-email">{user.email}</p>
               </div>
+              <Dropdown.Item as={Link} to="/profile">
+                My Profile
+              </Dropdown.Item>
               <Dropdown.Item as={Link} to="/my-bookings">
                 My Bookings
               </Dropdown.Item>

@@ -8,6 +8,7 @@ import { Aboutus } from './pages/Aboutus';
 import { Blog } from './pages/Blog';
 import { Services } from './pages/Services';
 import { MyBookings } from './pages/MyBookings';
+import { ProfilePage } from './pages/ProfilePage';
 import { NotFound } from './pages/NotFound/NotFound';
 import { LoginPage } from './pages/auth/LoginPage';
 import { RegisterPage } from './pages/auth/RegisterPage';
@@ -24,6 +25,7 @@ import { ManageReviews } from './pages/admin/ManageReviews';
 import { ManageFaqs } from './pages/admin/ManageFaqs';
 import { ManageMessages } from './pages/admin/ManageMessages';
 import { ManageUsers } from './pages/admin/ManageUsers';
+import { AdminProfile } from './pages/admin/AdminProfile';
 
 function RootEntry() {
   const { user, loading, isAdmin } = useAuth();
@@ -167,6 +169,14 @@ function App() {
               </ProtectedUserRoute>
             }
           />
+          <Route
+            path="/profile"
+            element={
+              <ProtectedUserRoute>
+                <ProfilePage />
+              </ProtectedUserRoute>
+            }
+          />
 
           {/* Protected Admin CMS Routes (no public Navbar or Footer) */}
           <Route
@@ -185,6 +195,7 @@ function App() {
             <Route path="faqs" element={<ManageFaqs />} />
             <Route path="messages" element={<ManageMessages />} />
             <Route path="users" element={<ManageUsers />} />
+            <Route path="profile" element={<AdminProfile />} />
           </Route>
 
           {/* Fallback 404 route */}

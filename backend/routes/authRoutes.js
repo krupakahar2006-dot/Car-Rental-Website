@@ -9,9 +9,12 @@ const {
   resetPassword,
   logoutUser,
   getCurrentUser,
+  getProfile,
+  updateProfile,
+  changePassword,
   updateAdminProfile,
 } = require('../controllers/authController');
-const { requireAdmin } = require('../middleware/authMiddleware');
+const { requireAdmin, requireAuth } = require('../middleware/authMiddleware');
 
 const router = express.Router();
 
@@ -22,6 +25,9 @@ router.post('/google', googleLogin);
 router.post('/login', loginUser);
 router.post('/logout', logoutUser);
 router.get('/me', getCurrentUser);
+router.get('/profile', requireAuth, getProfile);
+router.put('/profile', requireAuth, updateProfile);
+router.put('/change-password', requireAuth, changePassword);
 router.post('/forgot-password', forgotPassword);
 router.post('/reset-password', resetPassword);
 router.put('/admin-profile', requireAdmin, updateAdminProfile);

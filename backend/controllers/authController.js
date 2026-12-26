@@ -819,6 +819,163 @@ const updateAdminProfile = (req, res) => {
   }
 };
 
+const getProfile = (req, res) => {
+  try {
+    const userId = req.session && req.session.user ? String(req.session.user.id) : '';
+    const users = readUsers();
+    const user = users.find((u) => String(u.id) === userId);
+    if (!user) {
+      return res.status(404).json({
+        success: false,
+        message: 'User profile not found.',
+      });
+    }
+    return res.status(200).json({
+      success: true,
+      user: sanitizeUser(user),
+    });
+  } catch (error) {
+    console.error('Error loading profile:', error);
+    return res.status(500).json({
+      success: false,
+      message: 'Failed to load profile.',
+    });
+  }
+};
+
+const updateProfile = (req, res) => {
+  try {
+    const userId = req.session && req.session.user ? String(req.session.user.id) : '';
+    const { name, email, phone, avatar } = req.body || {};
+
+    const users = readUsers();
+    const userIndex = users.findIndex((u) => String(u.id) === userId);
+    if (userIndex === -1) {
+      return res.status(404).json({
+        success: false,
+        message: 'User profile not found.',
+      });
+    }
+
+    const user = users[userIndex];
+    const cleanName = name !== undefined ? String(name).trim() : user.name;
+    const cleanEmail = email !== undefined ? String(email).trim().toLowerCase() : user.email;
+    const cleanPhone = phone !== undefined ? String(phone).trim() : (user.phone || '');
+    const cleanAvatar = avatar !== undefined ? String(avatar).trim() : (user.avatar || '');
+
+    if (!cleanName) {
+      return res.status(400).json({
+        success: false,
+        message: 'Full name is required.',
+      });
+    }
+
+    if (!cleanEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) {
+      return res.status(400).json({
+        success: false,
+        message: 'Please provide a valid email address.',
+      });
+    }
+
+    const duplicate = users.some(
+      (u, idx) =>
+        idx !== userIndex &&
+        ((u.email && u.email.toLowerCase() === cleanEmail) ||
+          (cleanPhone && u.phone && u.phone === cleanPhone))
+    );
+    if (duplicate) {
+      return res.status(400).json({
+        success: false,
+        message: 'Another account already uses this email or phone number.',
+      });
+    }
+
+    users[userIndex].name = cleanName;
+    users[userIndex].email = cleanEmail;
+    users[userIndex].phone = cleanPhone;
+    users[userIndex].avatar = cleanAvatar;
+    writeUsers(users);
+
+    const safeUser = sanitizeUser(users[userIndex]);
+    req.session.user = safeUser;
+
+    return req.session.save((saveErr) => {
+      if (saveErr) {
+        console.error('Session save error after profile update:', saveErr);
+      }
+      return res.status(200).json({
+        success: true,
+        message: 'Profile updated successfully.',
+        user: safeUser,
+      });
+    });
+  } catch (error) {
+    console.error('Error updating profile:', error);
+    return res.status(500).json({
+      success: false,
+      message: 'Failed to update profile.',
+    });
+  }
+};
+
+const changePassword = (req, res) => {
+  try {
+    const userId = req.session && req.session.user ? String(req.session.user.id) : '';
+    const { currentPassword, newPassword } = req.body || {};
+
+    if (!newPassword || String(newPassword).length < 6) {
+      return res.status(400).json({
+        success: false,
+        message: 'New password must be at least 6 characters long.',
+      });
+    }
+
+    const users = readUsers();
+    const userIndex = users.findIndex((u) => String(u.id) === userId);
+    if (userIndex === -1) {
+      return res.status(404).json({
+        success: false,
+        message: 'Account not found.',
+      });
+    }
+
+    const user = users[userIndex];
+    const hash = user.passwordHash || user.password;
+
+    if (user.authProvider !== 'google') {
+      if (!currentPassword) {
+        return res.status(400).json({
+          success: false,
+          message: 'Current password is required.',
+        });
+      }
+      if (!verifyPassword(currentPassword, hash)) {
+        return res.status(400).json({
+          success: false,
+          message: 'Current password is incorrect.',
+        });
+      }
+    }
+
+    users[userIndex].passwordHash = bcrypt.hashSync(String(newPassword), 10);
+    delete users[userIndex].password;
+    users[userIndex].resetToken = null;
+    users[userIndex].resetTokenExpiry = null;
+    writeUsers(users);
+
+    return res.status(200).json({
+      success: true,
+      message: 'Password changed successfully.',
+    });
+  } catch (error) {
+    console.error('Error changing password:', error);
+    return res.status(500).json({
+      success: false,
+      message: 'Failed to change password.',
+    });
+  }
+};
+
 module.exports = {
   loginUser,
   registerUser,
@@ -829,6 +986,9 @@ module.exports = {
   resetPassword,
   logoutUser,
   getCurrentUser,
+  getProfile,
+  updateProfile,
+  changePassword,
   getAllUsers,
   updateUserByAdmin,
   updateAdminProfile,
