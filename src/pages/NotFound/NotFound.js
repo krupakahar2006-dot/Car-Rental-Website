@@ -15,7 +15,7 @@ export function NotFound() {
             The page you are looking for might have been moved or no longer exists.
           </p>
           <div className="notfound-actions">
-            <Link to="/" className="notfound-btn-primary">
+            <Link to="/home" className="notfound-btn-primary">
               Back to Home
             </Link>
             <Link to="/car-details" className="notfound-btn-secondary">

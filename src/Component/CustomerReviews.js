@@ -5,6 +5,7 @@ import img1 from '../assets/img1.webp'
 import img2 from '../assets/img2.webp'
 import img3 from '../assets/img3.webp'
 import { getReviews } from '../services/api';
+import { resolveMediaUrl } from '../utils/imageUrl';
 
 const avatarMap = {
   'img.webp': img,
@@ -109,7 +110,7 @@ export function CustomerReviews() {
               <article className="review-card" data-review={activeReview.id}>
                 <div className="avatar-wrapper">
                   <img
-                    src={avatarMap[activeReview.avatar] || img}
+                    src={resolveMediaUrl(activeReview.avatar, avatarMap, img)}
                     alt={`${activeReview.name} avatar`}
                     className="customer-avatar active"
                     onError={handleImageError}
@@ -119,6 +120,10 @@ export function CustomerReviews() {
                 <h3 className="customer-name">
                   {activeReview.name}
                 </h3>
+
+                {activeReview.role && (
+                  <p className="text-muted small mb-1">{activeReview.role}</p>
+                )}
 
                 <div className="star-rating">
                   {[1, 2, 3, 4, 5].map(function (star) {
@@ -134,7 +139,7 @@ export function CustomerReviews() {
                 </div>
 
                 <p className="review-text-r">
-                  {activeReview.text}
+                  {activeReview.text || activeReview.comment}
                 </p>
               </article>
 
@@ -153,7 +158,7 @@ export function CustomerReviews() {
                     onClick={function () { handleSelectReview(review.id); }}
                   >
                     <img
-                      src={avatarMap[review.tabAvatar || review.avatar] || img1}
+                      src={resolveMediaUrl(review.tabAvatar || review.avatar, avatarMap, img1)}
                       alt={review.name}
                       className={`tab-avatar ${isActive ? 'active' : 'inactive'}`}
                       onError={handleImageError}

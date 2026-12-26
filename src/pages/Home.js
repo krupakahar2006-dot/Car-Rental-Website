@@ -1,14 +1,15 @@
-import { useEffect } from "react";
-import { Link, useLocation } from "react-router-dom";
-import { Viewcar } from "../Component/Viewcar";
-import Navbar from "../Component/Navbar";
-import { Howtorent } from "../Component/Howtorent";
-import Footer from "../Component/Footer";
-import Whychooseus from "../Component/Whychooseus";
-import { Frequentlyquestions } from "../Component/Frequentlyquestions";
-import { CustomerReviews } from "../Component/CustomerReviews";
-import { Carmagazine } from "../Component/Carmagazine";
-import { Bookingsearchbar } from "../Component/Bookingsearchbar";
+import { useEffect, useState } from 'react';
+import { Link, useLocation } from 'react-router-dom';
+import { Viewcar } from '../Component/Viewcar';
+import Navbar from '../Component/Navbar';
+import { Howtorent } from '../Component/Howtorent';
+import Footer from '../Component/Footer';
+import Whychooseus from '../Component/Whychooseus';
+import { Frequentlyquestions } from '../Component/Frequentlyquestions';
+import { CustomerReviews } from '../Component/CustomerReviews';
+import { Carmagazine } from '../Component/Carmagazine';
+import { Bookingsearchbar } from '../Component/Bookingsearchbar';
+import { getSiteContent } from '../services/api';
 import heroBackground from '../assets/background_img.webp';
 import '../styles/Hero.css';
 
@@ -39,10 +40,39 @@ const brandLogos = [
   { id: 10, name: 'Land Rover', src: landroverLogo },
 ];
 
+const defaultHero = {
+  title: 'AutoRent; Fast,\nEasy & Affordable',
+  subtitle: 'Car rental service in the shortest possible time!',
+  primaryCta: 'Easy Car Reservation',
+  secondaryCta: 'Contact Us',
+};
+
 export function Home() {
   const location = useLocation();
+  const [hero, setHero] = useState(defaultHero);
 
-  useEffect(() => {
+  useEffect(function () {
+    let isMounted = true;
+    getSiteContent()
+      .then(function (data) {
+        if (!isMounted || !data || !data.hero) return;
+        setHero({
+          title: data.hero.title || defaultHero.title,
+          subtitle: data.hero.subtitle || defaultHero.subtitle,
+          primaryCta: data.hero.primaryCta || defaultHero.primaryCta,
+          secondaryCta: data.hero.secondaryCta || defaultHero.secondaryCta,
+        });
+      })
+      .catch(function () {
+        // Keep fallback hero copy silently if backend is unreachable
+      });
+
+    return function () {
+      isMounted = false;
+    };
+  }, []);
+
+  useEffect(function () {
     if (!location.hash) return;
     const targetId = location.hash.replace('#', '');
     const element = document.getElementById(targetId);
@@ -51,9 +81,10 @@ export function Home() {
     }
   }, [location.hash]);
 
+  const titleLines = String(hero.title || defaultHero.title).split('\n');
+
   return (
     <div className="main">
-
       <div
         className="hero"
         style={{
@@ -69,43 +100,50 @@ export function Home() {
         <Navbar />
 
         <div className="hero-container">
-
           <div className="hero-text">
             <h1>
-              AutoRent; Fast, <br />
-              Easy & Affordable
+              {titleLines.map(function (line, idx) {
+                return (
+                  <span key={idx}>
+                    {line}
+                    {idx < titleLines.length - 1 && <br />}
+                  </span>
+                );
+              })}
             </h1>
 
-            <p>Car rental service in the shortest possible time!</p>
+            <p>{hero.subtitle}</p>
 
             <div className="hero-buttons">
-                <Link to="/car-details" className="btn-primary-yellow">
-                  <img src={carBtnIcon} alt="" className="btn-icon" />
-                  <span>Easy Car Reservation</span>
+              <Link to="/car-details" className="btn-primary-yellow">
+                <img src={carBtnIcon} alt="" className="btn-icon" />
+                <span>{hero.primaryCta}</span>
               </Link>
               <Link to="/contact" className="btn-outline-white">
                 <img src={arrowBtnIcon} alt="" className="btn-icon" />
-                <span>Contact Us</span>
-            </Link>
+                <span>{hero.secondaryCta}</span>
+              </Link>
+            </div>
           </div>
         </div>
       </div>
-    </div>
-      
-      {/* Overlaps bottom edge of .hero */ }
-  <Bookingsearchbar />
 
-  {/* Brand Logos Bar */ }
+      {/* Overlaps bottom edge of .hero */}
+      <Bookingsearchbar />
+
+      {/* Brand Logos Bar */}
       <section className="brands-section">
         <div className="brands-container">
-          {brandLogos.map((brand) => (
-            <img
-              key={brand.id}
-              src={brand.src}
-              alt={brand.name}
-              className="brand-logo"
-            />
-          ))}
+          {brandLogos.map(function (brand) {
+            return (
+              <img
+                key={brand.id}
+                src={brand.src}
+                alt={brand.name}
+                className="brand-logo"
+              />
+            );
+          })}
         </div>
       </section>
       <Whychooseus />
@@ -115,7 +153,6 @@ export function Home() {
       <CustomerReviews />
       <Carmagazine />
       <Footer />
-
-    </div >
+    </div>
   );
 }

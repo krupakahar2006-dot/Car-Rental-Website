@@ -157,6 +157,45 @@
     margin: 5px 0;
 }
 
+.user-menu-toggle {
+    margin: 5px 0;
+    white-space: nowrap;
+}
+
+.user-menu-dropdown .dropdown-menu {
+    min-width: 190px;
+    border-radius: 12px;
+    border: 1px solid #e4e7ef;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.12);
+    padding: 6px;
+}
+
+.user-menu-dropdown .dropdown-item {
+    border-radius: 8px;
+    font-size: 14px;
+    padding: 8px 12px;
+}
+
+.user-menu-header {
+    padding: 6px 12px 8px;
+    border-bottom: 1px solid #eef1f6;
+    margin-bottom: 4px;
+}
+
+.user-menu-name {
+    font-size: 13px;
+    font-weight: 700;
+    color: #1b1f2a;
+    margin: 0;
+}
+
+.user-menu-email {
+    font-size: 11px;
+    color: #6b7280;
+    margin: 0;
+    word-break: break-all;
+}
+
 .menu-checkbox,
 .hamburger {
     display: none;
@@ -269,10 +308,16 @@
         margin: 0 5px;
     }
 
-    /* Login button outside dropdown */
-    .navbar > .nav-btn {
+    /* Login / User dropdown outside dropdown */
+    .navbar > .nav-btn,
+    .navbar > .user-menu-dropdown {
         order: 4;
         width: auto;
+        margin: 0;
+    }
+
+    .navbar > .nav-btn,
+    .navbar > .user-menu-dropdown .user-menu-toggle {
         margin: 0;
         padding: 8px 12px;
         font-size: 13px;

@@ -22,7 +22,8 @@ import airportVsDoorstepImg from '../assets/airport-pickup-vs-doorstep-delivery.
 import scenicWeekendRoutesImg from '../assets/scenic-weekend-routes-flagship-sedan.webp';
 import clock from '../assets/clock.svg';
 import eyes from '../assets/eyes_icon.svg';
-import { getBlogById, getBlogs } from '../services/api';
+import { getArticleById, getArticles } from '../services/api';
+import { resolveMediaUrl } from '../utils/imageUrl';
 import '../styles/Blog.css';
 
 const blogImages = {
@@ -116,50 +117,52 @@ export function Blog() {
     const [searchTerm, setSearchTerm] = useState('');
     const [selectedBlog, setSelectedBlog] = useState(null);
 
-    useEffect(() => {
+    useEffect(function () {
         let isMounted = true;
-        getBlogs()
-            .then((data) => {
+        getArticles()
+            .then(function (data) {
                 if (!isMounted || !Array.isArray(data) || data.length === 0) return;
                 setAllBlogs(data);
                 setBlogs(data);
             })
-            .catch(() => {
+            .catch(function () {
                 // Keep fallback blogs silently if backend is unreachable
             });
 
-        return () => {
+        return function () {
             isMounted = false;
         };
     }, []);
 
-    useEffect(() => {
+    useEffect(function () {
         if (!id) {
             setSelectedBlog(null);
             return;
         }
         let isMounted = true;
-        getBlogById(id)
-            .then((data) => {
+        getArticleById(id)
+            .then(function (data) {
                 if (isMounted && data && data.title) {
                     setSelectedBlog(data);
                 }
             })
-            .catch(() => {
-                const localMatch = allBlogs.find((item) => String(item.id) === String(id));
+            .catch(function () {
+                const localMatch = allBlogs.find(function (item) {
+                    return String(item.id) === String(id);
+                });
                 if (isMounted && localMatch) {
                     setSelectedBlog(localMatch);
                 }
             });
 
-        return () => {
+        return function () {
             isMounted = false;
         };
     }, [id, allBlogs]);
 
-    const applyFilters = async (category, search) => {
+    async function applyFilters(category, search) {
         try {
-            const data = await getBlogs({ category, search });
+            const data = await getArticles({ category, search });
             if (Array.isArray(data)) {
                 setBlogs(data);
                 return;
@@ -167,19 +170,35 @@ export function Blog() {
         } catch {
             let filtered = allBlogs;
             if (category && category !== 'All') {
-                filtered = filtered.filter((b) => b.category === category);
+                filtered = filtered.filter(function (b) { return b.category === category; });
             }
             if (search && search.trim()) {
                 const term = search.trim().toLowerCase();
-                filtered = filtered.filter(
-                    (b) =>
-                        b.title.toLowerCase().includes(term) ||
-                        b.excerpt.toLowerCase().includes(term)
-                );
+                filtered = filtered.filter(function (b) {
+                    const desc = b.excerpt || b.subtitle || '';
+                    return (
+                        String(b.title || '').toLowerCase().includes(term) ||
+                        String(desc).toLowerCase().includes(term)
+                    );
+                });
             }
             setBlogs(filtered);
         }
-    };
+    }
+
+    function handleBlogImgError(e, fallbackSrc) {
+        e.currentTarget.onerror = null;
+        e.currentTarget.src = fallbackSrc;
+    }
+
+    function getArticleParagraphs(article) {
+        if (!article) return [];
+        if (Array.isArray(article.content)) return article.content;
+        if (typeof article.content === 'string' && article.content.trim()) {
+            return article.content.split(/\n+/).filter(Boolean);
+        }
+        return [article.excerpt || article.subtitle || ''];
+    }
 
     const handleCategoryClick = (category) => {
         setActiveCategory(category);
@@ -218,7 +237,7 @@ export function Blog() {
                 <div className="Blog-hero-container">
                     <div className="Blog-hero-content">
                         <p>
-                            <Link to="/" className="home-link">Home</Link><span> / Blog</span>
+                            <Link to="/home" className="home-link">Home</Link><span> / Blog</span>
                         </p>
                         <h1>AutoRent<span> Blog</span></h1>
                         <h6>Travel tips, car guides and rental advice to help you choose, book and drive with confidence.</h6>
@@ -230,9 +249,10 @@ export function Blog() {
                 <section className='Experience-main-Comtainer blog-reader-section'>
                     <div className='img_Comtainer'>
                         <img
-                            src={blogImages[selectedBlog.image] || familyCar}
+                            src={resolveMediaUrl(selectedBlog.image, blogImages, familyCar)}
                             alt={selectedBlog.title}
                             className="img_Comtainer_img"
+                            onError={function (e) { handleBlogImgError(e, familyCar); }}
                         />
                     </div>
                     <div className='Experience-text'>
@@ -240,9 +260,9 @@ export function Blog() {
                             {selectedBlog.category} · {selectedBlog.date} · {selectedBlog.readTime} · {selectedBlog.views} views
                         </p>
                         <h4>{selectedBlog.title}</h4>
-                        {(Array.isArray(selectedBlog.content) ? selectedBlog.content : [selectedBlog.excerpt]).map((paragraph, idx) => (
-                            <p key={idx}>{paragraph}</p>
-                        ))}
+                        {getArticleParagraphs(selectedBlog).map(function (paragraph, idx) {
+                            return <p key={idx}>{paragraph}</p>;
+                        })}
                         <Button className='Experience-text-button' onClick={handleCloseArticle}>
                             Back to articles
                         </Button>
@@ -254,14 +274,15 @@ export function Blog() {
                 <section className='Experience-main-Comtainer'>
                     <div className='img_Comtainer'>
                         <img
-                            src={blogImages[featuredArticle.image] || familyCar}
+                            src={resolveMediaUrl(featuredArticle.image, blogImages, familyCar)}
                             alt={featuredArticle.title}
                             className="img_Comtainer_img"
+                            onError={function (e) { handleBlogImgError(e, familyCar); }}
                         />
                     </div>
                     <div className='Experience-text'>
                         <h4>{featuredArticle.title}</h4>
-                        <p>{featuredArticle.excerpt}</p>
+                        <p>{featuredArticle.excerpt || featuredArticle.subtitle}</p>
                         <Button
                             className='Experience-text-button'
                             onClick={() => handleOpenArticle(featuredArticle)}
@@ -298,14 +319,15 @@ export function Blog() {
                                 >
                                     <div className="magazine-img-wrapper">
                                         <img
-                                            src={blogImages[blog.image] || article1}
+                                            src={resolveMediaUrl(blog.image, blogImages, article1)}
                                             alt={blog.title}
                                             className="magazine-img"
+                                            onError={function (e) { handleBlogImgError(e, article1); }}
                                         />
                                     </div>
                                     <div className="magazine-content">
                                         <h3 className="magazine-card-title">{blog.title}</h3>
-                                        <p className="magazine-card-desc">{blog.excerpt}</p>
+                                        <p className="magazine-card-desc">{blog.excerpt || blog.subtitle}</p>
 
                                         <div className="magazine-meta">
                                             <span className="meta-item">

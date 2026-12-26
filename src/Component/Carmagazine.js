@@ -21,7 +21,8 @@ import eyes from '../assets/eyes_icon.svg';
 import arrowright from '../assets/arrow-right.svg';
 import '../styles/Carmagazine.css';
 import { Link } from 'react-router-dom';
-import { getBlogs } from '../services/api';
+import { getArticles } from '../services/api';
+import { resolveMediaUrl } from '../utils/imageUrl';
 
 const blogImages = {
     'Family-Car.webp': familyCar,
@@ -73,21 +74,26 @@ const fallbackArticles = [
 export function Carmagazine() {
     const [articles, setArticles] = useState(fallbackArticles);
 
-    useEffect(() => {
+    useEffect(function () {
         let isMounted = true;
-        getBlogs()
-            .then((data) => {
+        getArticles()
+            .then(function (data) {
                 if (!isMounted || !Array.isArray(data) || data.length === 0) return;
-                setArticles(data.filter((b) => !b.featured).slice(0, 3));
+                setArticles(data.filter(function (b) { return !b.featured; }).slice(0, 3));
             })
-            .catch(() => {
+            .catch(function () {
                 // Keep fallback articles silently if backend is unreachable
             });
 
-        return () => {
+        return function () {
             isMounted = false;
         };
     }, []);
+
+    function handleImgError(e) {
+        e.currentTarget.onerror = null;
+        e.currentTarget.src = article1;
+    }
 
     return (
         <section className="magazine-section">
@@ -111,15 +117,16 @@ export function Carmagazine() {
                         <Link to={`/blog/${article.id}`} className="magazine-card" key={article.id}>
                             <div className="magazine-img-wrapper">
                                 <img
-                                    src={blogImages[article.image] || article1}
+                                    src={resolveMediaUrl(article.image, blogImages, article1)}
                                     alt={article.title}
                                     className="magazine-img"
+                                    onError={handleImgError}
                                 />
                             </div>
 
                             <div className="magazine-content">
                                 <h3 className="magazine-card-title">{article.title}</h3>
-                                <p className="magazine-card-desc">{article.excerpt}</p>
+                                <p className="magazine-card-desc">{article.excerpt || article.subtitle}</p>
 
                                 <div className="magazine-meta">
                                     <span className="meta-item">

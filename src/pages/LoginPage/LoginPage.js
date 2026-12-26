@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import Navbar from '../../Component/Navbar';
 import Footer from '../../Component/Footer';
-import { loginUser, registerUser } from '../../services/api';
+import { useAuth } from '../../context/AuthContext';
 import './LoginPage.css';
 
 const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -10,6 +10,7 @@ const phoneRegex = /^[+]?[\d\s()-]{8,15}$/;
 
 export function LoginPage() {
   const navigate = useNavigate();
+  const { login, register } = useAuth();
   const [mode, setMode] = useState('login');
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
@@ -66,32 +67,28 @@ export function LoginPage() {
     try {
       setSubmitting(true);
       const result = isRegister
-        ? await registerUser({
+        ? await register({
             name: name.trim(),
             email: identifier.trim(),
             phone: phone.trim(),
             password,
           })
-        : await loginUser({
+        : await login({
             identifier: identifier.trim(),
             password,
           });
 
-      if (result.token) {
-        localStorage.setItem('autorent_token', result.token);
-      }
-      if (result.user) {
-        localStorage.setItem('autorent_user', JSON.stringify(result.user));
-      }
+      const loggedInUser = result && result.user ? result.user : null;
 
       setStatus({
         type: 'success',
         message: result.message || (isRegister ? 'Account created! Redirecting...' : 'Login successful! Redirecting...'),
       });
 
+      const destination = loggedInUser && loggedInUser.role === 'admin' ? '/admin' : '/';
       setTimeout(function () {
-        navigate('/');
-      }, 900);
+        navigate(destination, { replace: true });
+      }, 600);
     } catch (err) {
       setStatus({
         type: 'error',
@@ -123,7 +120,7 @@ export function LoginPage() {
             <p className="login-desc">
               {isRegister
                 ? 'Register once for faster reservations and saved trip preferences.'
-                : 'Access your bookings, saved preferences, and faster car reservations.'}
+                : 'Access your bookings, saved preferences, or the admin dashboard.'}
             </p>
           </div>
 
@@ -164,7 +161,7 @@ export function LoginPage() {
                 name="identifier"
                 type="text"
                 className={`login-input ${errors.identifier ? 'has-error' : ''}`}
-                placeholder={isRegister ? 'name@example.com' : 'e.g. demo@autorent.com or 09123456789'}
+                placeholder={isRegister ? 'name@example.com' : 'e.g. admin@carrental.com'}
                 value={identifier}
                 onChange={function (e) {
                   setIdentifier(e.target.value);
@@ -235,8 +232,8 @@ export function LoginPage() {
 
           {!isRegister && (
             <div className="login-demo-hint">
-              <strong>Demo Account:</strong> demo@autorent.com / password123<br />
-              <strong>Or Phone:</strong> 09123456789 / password123
+              <strong>Demo User:</strong> demo@autorent.com / password123<br />
+              <strong>Admin Panel:</strong> admin@carrental.com / Admin@123
             </div>
           )}
 
