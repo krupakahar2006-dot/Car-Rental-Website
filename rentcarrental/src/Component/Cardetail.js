@@ -25,6 +25,7 @@ import Steering from '../assets/Steering.svg'
 import Model from '../assets/Model.svg'
 import Avtar from '../assets/img2.webp'
 import { createBooking, getCarById } from '../services/api';
+import { resolveMediaUrl } from '../utils/imageUrl';
 
 const carImageMap = {
     'mercedes_sedan.webp': mercedes_sedan,
@@ -200,7 +201,11 @@ export function Cardetail() {
             ? car.gallery
             : defaultCar.gallery;
     const safeSlideIndex = activeSlideIndex % galleryImages.length;
-    const activeImage = carImageMap[galleryImages[safeSlideIndex]] || carImageMap[car.image] || mercedes_sedan;
+    const activeImage = resolveMediaUrl(
+        galleryImages[safeSlideIndex],
+        carImageMap,
+        resolveMediaUrl(car.image, carImageMap, mercedes_sedan)
+    );
     const features = car.features || defaultCar.features;
 
     const rentalDays = calculateRentalDays(pickupDate, returnDate);
@@ -594,6 +599,10 @@ export function Cardetail() {
                                     src={activeImage}
                                     className="main-car-img"
                                     alt={`${car.name} view ${safeSlideIndex + 1}`}
+                                    onError={function (e) {
+                                        e.currentTarget.onerror = null;
+                                        e.currentTarget.src = mercedes_sedan;
+                                    }}
                                 />
 
                                 <button
@@ -614,10 +623,14 @@ export function Cardetail() {
                                 {galleryImages.map((imgName, idx) => (
                                     <img
                                         key={`${imgName}-${idx}`}
-                                        src={carImageMap[imgName] || mercedes_sedan_1}
+                                        src={resolveMediaUrl(imgName, carImageMap, mercedes_sedan_1)}
                                         alt={`${car.name} thumbnail ${idx + 1}`}
                                         className={idx === safeSlideIndex ? 'active-thumb' : ''}
                                         onClick={() => setActiveSlideIndex(idx)}
+                                        onError={function (e) {
+                                            e.currentTarget.onerror = null;
+                                            e.currentTarget.src = mercedes_sedan_1;
+                                        }}
                                     />
                                 ))}
                             </div>

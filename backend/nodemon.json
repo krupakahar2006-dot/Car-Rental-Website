@@ -1,0 +1,7 @@
+{
+  "ignore": [
+    "data/*.json",
+    "uploads/*",
+    "*.log"
+  ]
+}

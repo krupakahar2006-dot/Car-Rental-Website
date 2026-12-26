@@ -21,18 +21,36 @@
       "mercedes_rear_4.webp"
     ],
     "category": "Popular",
-    "categories": ["Popular", "Economy"],
+    "categories": [
+      "Popular",
+      "Economy"
+    ],
     "featured": true,
     "rating": 4,
     "minDriverAge": "25 Years",
     "capacity": "4 Passengers",
     "luggage": "2 large Bags",
     "coverage": {
-      "price": { "basic": "0", "full": "12,500,000" },
-      "securityDeposit": { "basic": "80,000,000", "full": "80,000,000" },
-      "minorDamage": { "basic": "80,000,000", "full": "20,000,000" },
-      "majorDamage": { "basic": "500,000,000", "full": "150,000,000" },
-      "depreciation": { "basic": "In Full", "full": "Not Charged" },
+      "price": {
+        "basic": "0",
+        "full": "12,500,000"
+      },
+      "securityDeposit": {
+        "basic": "80,000,000",
+        "full": "80,000,000"
+      },
+      "minorDamage": {
+        "basic": "80,000,000",
+        "full": "20,000,000"
+      },
+      "majorDamage": {
+        "basic": "500,000,000",
+        "full": "150,000,000"
+      },
+      "depreciation": {
+        "basic": "In Full",
+        "full": "Not Charged"
+      },
       "downtime": {
         "basic": "All days of downtime\nat rental price",
         "full": "Half of rental price\nMax 30 days"
@@ -84,18 +102,36 @@
       "mercedes_rear_5.webp"
     ],
     "category": "Luxury",
-    "categories": ["Popular", "Luxury"],
+    "categories": [
+      "Popular",
+      "Luxury"
+    ],
     "featured": true,
     "rating": 5,
     "minDriverAge": "25 Years",
     "capacity": "7 Passengers",
     "luggage": "4 large Bags",
     "coverage": {
-      "price": { "basic": "0", "full": "21,000,000" },
-      "securityDeposit": { "basic": "120,000,000", "full": "120,000,000" },
-      "minorDamage": { "basic": "120,000,000", "full": "35,000,000" },
-      "majorDamage": { "basic": "900,000,000", "full": "300,000,000" },
-      "depreciation": { "basic": "In Full", "full": "Not Charged" },
+      "price": {
+        "basic": "0",
+        "full": "21,000,000"
+      },
+      "securityDeposit": {
+        "basic": "120,000,000",
+        "full": "120,000,000"
+      },
+      "minorDamage": {
+        "basic": "120,000,000",
+        "full": "35,000,000"
+      },
+      "majorDamage": {
+        "basic": "900,000,000",
+        "full": "300,000,000"
+      },
+      "depreciation": {
+        "basic": "In Full",
+        "full": "Not Charged"
+      },
       "downtime": {
         "basic": "All days of downtime\nat rental price",
         "full": "Half of rental price\nMax 30 days"
@@ -147,18 +183,36 @@
       "mercedes_rear_5.webp"
     ],
     "category": "Luxury",
-    "categories": ["Popular", "Luxury"],
+    "categories": [
+      "Popular",
+      "Luxury"
+    ],
     "featured": true,
     "rating": 4,
     "minDriverAge": "25 Years",
     "capacity": "4 Passengers",
     "luggage": "2 large Bags",
     "coverage": {
-      "price": { "basic": "0", "full": "24,500,000" },
-      "securityDeposit": { "basic": "150,000,000", "full": "150,000,000" },
-      "minorDamage": { "basic": "150,000,000", "full": "40,000,000" },
-      "majorDamage": { "basic": "1,100,000,000", "full": "350,000,000" },
-      "depreciation": { "basic": "In Full", "full": "Not Charged" },
+      "price": {
+        "basic": "0",
+        "full": "24,500,000"
+      },
+      "securityDeposit": {
+        "basic": "150,000,000",
+        "full": "150,000,000"
+      },
+      "minorDamage": {
+        "basic": "150,000,000",
+        "full": "40,000,000"
+      },
+      "majorDamage": {
+        "basic": "1,100,000,000",
+        "full": "350,000,000"
+      },
+      "depreciation": {
+        "basic": "In Full",
+        "full": "Not Charged"
+      },
       "downtime": {
         "basic": "All days of downtime\nat rental price",
         "full": "Half of rental price\nMax 30 days"
@@ -210,18 +264,36 @@
       "mercedes_rear_5.webp"
     ],
     "category": "Luxury",
-    "categories": ["Popular", "Luxury"],
+    "categories": [
+      "Popular",
+      "Luxury"
+    ],
     "featured": true,
     "rating": 5,
     "minDriverAge": "25 Years",
     "capacity": "2 Passengers",
     "luggage": "1 large Bag",
     "coverage": {
-      "price": { "basic": "0", "full": "27,000,000" },
-      "securityDeposit": { "basic": "180,000,000", "full": "180,000,000" },
-      "minorDamage": { "basic": "180,000,000", "full": "45,000,000" },
-      "majorDamage": { "basic": "1,250,000,000", "full": "420,000,000" },
-      "depreciation": { "basic": "In Full", "full": "Not Charged" },
+      "price": {
+        "basic": "0",
+        "full": "27,000,000"
+      },
+      "securityDeposit": {
+        "basic": "180,000,000",
+        "full": "180,000,000"
+      },
+      "minorDamage": {
+        "basic": "180,000,000",
+        "full": "45,000,000"
+      },
+      "majorDamage": {
+        "basic": "1,250,000,000",
+        "full": "420,000,000"
+      },
+      "depreciation": {
+        "basic": "In Full",
+        "full": "Not Charged"
+      },
       "downtime": {
         "basic": "All days of downtime\nat rental price",
         "full": "Half of rental price\nMax 30 days"
@@ -273,18 +345,36 @@
       "mercedes_rear_5.webp"
     ],
     "category": "Economy",
-    "categories": ["Popular", "Economy"],
+    "categories": [
+      "Popular",
+      "Economy"
+    ],
     "featured": true,
     "rating": 4,
     "minDriverAge": "23 Years",
     "capacity": "5 Passengers",
     "luggage": "3 large Bags",
     "coverage": {
-      "price": { "basic": "0", "full": "10,500,000" },
-      "securityDeposit": { "basic": "60,000,000", "full": "60,000,000" },
-      "minorDamage": { "basic": "60,000,000", "full": "15,000,000" },
-      "majorDamage": { "basic": "400,000,000", "full": "120,000,000" },
-      "depreciation": { "basic": "In Full", "full": "Not Charged" },
+      "price": {
+        "basic": "0",
+        "full": "10,500,000"
+      },
+      "securityDeposit": {
+        "basic": "60,000,000",
+        "full": "60,000,000"
+      },
+      "minorDamage": {
+        "basic": "60,000,000",
+        "full": "15,000,000"
+      },
+      "majorDamage": {
+        "basic": "400,000,000",
+        "full": "120,000,000"
+      },
+      "depreciation": {
+        "basic": "In Full",
+        "full": "Not Charged"
+      },
       "downtime": {
         "basic": "All days of downtime\nat rental price",
         "full": "Half of rental price\nMax 30 days"
@@ -336,18 +426,36 @@
       "mercedes_rear_4.webp"
     ],
     "category": "Popular",
-    "categories": ["Popular", "Luxury"],
+    "categories": [
+      "Popular",
+      "Luxury"
+    ],
     "featured": true,
     "rating": 4,
     "minDriverAge": "25 Years",
     "capacity": "5 Passengers",
     "luggage": "2 large Bags",
     "coverage": {
-      "price": { "basic": "0", "full": "19,500,000" },
-      "securityDeposit": { "basic": "110,000,000", "full": "110,000,000" },
-      "minorDamage": { "basic": "110,000,000", "full": "30,000,000" },
-      "majorDamage": { "basic": "850,000,000", "full": "280,000,000" },
-      "depreciation": { "basic": "In Full", "full": "Not Charged" },
+      "price": {
+        "basic": "0",
+        "full": "19,500,000"
+      },
+      "securityDeposit": {
+        "basic": "110,000,000",
+        "full": "110,000,000"
+      },
+      "minorDamage": {
+        "basic": "110,000,000",
+        "full": "30,000,000"
+      },
+      "majorDamage": {
+        "basic": "850,000,000",
+        "full": "280,000,000"
+      },
+      "depreciation": {
+        "basic": "In Full",
+        "full": "Not Charged"
+      },
       "downtime": {
         "basic": "All days of downtime\nat rental price",
         "full": "Half of rental price\nMax 30 days"
@@ -390,7 +498,7 @@
     "monthlyPrice": "28,500,000",
     "monthlyLabel": "1 to 30 days:",
     "deposit": "250,000,000",
-    "image": "mercedes_sedan.webp",
+    "image": "/uploads/cars/mercedes-s500-black-1797937555080.webp",
     "gallery": [
       "mercedes_sedan.webp",
       "mercedes_rear_1.webp",
@@ -400,18 +508,35 @@
       "mercedes_rear_5.webp"
     ],
     "category": "Luxury",
-    "categories": ["Luxury", "Popular"],
+    "categories": [
+      "Luxury"
+    ],
     "featured": false,
     "rating": 4,
     "minDriverAge": "25 Years",
     "capacity": "4 Passengers",
     "luggage": "2 large Bags",
     "coverage": {
-      "price": { "basic": "0", "full": "32,045,275" },
-      "securityDeposit": { "basic": "250,000,000", "full": "250,000,000" },
-      "minorDamage": { "basic": "250,000,000", "full": "50,000,000" },
-      "majorDamage": { "basic": "1,500,000,000", "full": "500,000,000" },
-      "depreciation": { "basic": "In Full", "full": "Not Charged" },
+      "price": {
+        "basic": "0",
+        "full": "32,045,275"
+      },
+      "securityDeposit": {
+        "basic": "250,000,000",
+        "full": "250,000,000"
+      },
+      "minorDamage": {
+        "basic": "250,000,000",
+        "full": "50,000,000"
+      },
+      "majorDamage": {
+        "basic": "1,500,000,000",
+        "full": "500,000,000"
+      },
+      "depreciation": {
+        "basic": "In Full",
+        "full": "Not Charged"
+      },
       "downtime": {
         "basic": "All days of downtime\nat rental price",
         "full": "Half of rental price\nMax 30 days"
@@ -439,6 +564,7 @@
       "date": "Mar 12, 2024",
       "rating": "4.2",
       "text": "It was excellent! I highly recommend renting a car from you at least once."
-    }
+    },
+    "status": "Available"
   }
 ]

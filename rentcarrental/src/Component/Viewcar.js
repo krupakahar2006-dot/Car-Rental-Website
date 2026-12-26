@@ -9,6 +9,7 @@ import car5 from '../assets/car5.webp';
 import car6 from '../assets/car6.webp';
 import arrowright from '../assets/arrow-right.svg';
 import { getCars } from '../services/api';
+import { resolveMediaUrl } from '../utils/imageUrl';
 import '../styles/Viewcarsection.css';
 
 const carImages = {
@@ -209,9 +210,15 @@ export function Viewcar() {
         {cars.map((car) => (
           <div className="car-card" key={car.id}>
 
-            <img src={carImages[car.image] || car1}
+            <img
+              src={resolveMediaUrl(car.image, carImages, car1)}
               alt={car.shortName || car.name}
-              className="car-img" />
+              className="car-img"
+              onError={function (e) {
+                e.currentTarget.onerror = null;
+                e.currentTarget.src = car1;
+              }}
+            />
 
             <div className="car-card-body">
 

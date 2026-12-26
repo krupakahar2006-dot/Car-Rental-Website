@@ -12,6 +12,7 @@ import car4 from '../assets/car4.webp';
 import car5 from '../assets/car5.webp';
 import car6 from '../assets/car6.webp';
 import { getCars } from '../services/api';
+import { resolveMediaUrl } from '../utils/imageUrl';
 
 const carImages = {
     'car1.webp': car1,
@@ -96,7 +97,7 @@ export function Caryoumaylike() {
 
                 <div className="filter-div header-Section">
 
-                    <Link to="/#all-cars" className="blue-link">
+                    <Link to="/home#all-cars" className="blue-link">
                         <span>See more</span>
                         <img
                             src={arrowright}
@@ -118,9 +119,15 @@ export function Caryoumaylike() {
                                 state={{ carId: car.id }}
                                 onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
                             >
-                                <img src={carImages[car.image] || car1}
+                                <img
+                                    src={resolveMediaUrl(car.image, carImages, car1)}
                                     alt={car.shortName || car.name}
-                                    className="car-img" />
+                                    className="car-img"
+                                    onError={function (e) {
+                                        e.currentTarget.onerror = null;
+                                        e.currentTarget.src = car1;
+                                    }}
+                                />
                             </Link>
 
                             <div className="car-card-body">

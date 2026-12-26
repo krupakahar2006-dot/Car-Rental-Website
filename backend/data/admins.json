@@ -1,0 +1,11 @@
+[
+  {
+    "id": "admin-1",
+    "name": "Site Administrator",
+    "email": "admin@carrental.com",
+    "phone": "09120000000",
+    "password": "$2b$10$GMdEO0HWEcOnR.6OmEctj.rVnSdeEkTAMHVB1wThJLLLTA57LnDEC",
+    "role": "admin",
+    "createdAt": "2026-12-22T09:19:06.089Z"
+  }
+]

@@ -4,15 +4,47 @@
     "name": "Demo Customer",
     "email": "demo@autorent.com",
     "phone": "09123456789",
-    "password": "b34d45a700bccb52e07f8b723ec4624f:83361df8cf1b1ae0f8951c166ee91cff918a86658d94dd6f477c315bbb5ea78dc57cea166add7e715090982410793a3e8c0cc1543ec9a79996c6d4c11812fb71",
-    "role": "customer"
+    "passwordHash": "$2b$10$gRYmtk8pvgvZUHXGKFuOVOZ/fEr.AgmTFQbbDF/Sp2QhZL47uQpu2",
+    "role": "user",
+    "resetToken": "209734",
+    "resetTokenExpiry": 1797934726695,
+    "createdAt": "2026-12-22T09:34:52.178Z"
   },
   {
     "id": 2,
-    "name": "Ali Rezaei",
-    "email": "ali@autorent.com",
-    "phone": "09120001122",
-    "password": "78bdfa26ed0f1031eec3d189f5a82e9d:280d74c49730ed9460fd94a4cb126c80857a226e2d2f7fdb778e2fff10a33c39f5afe06192b20f3f68ee9dfda6a94dc32225653b354ae8482f0510738c056219",
-    "role": "customer"
+    "name": "Admin",
+    "email": "admin@gmail.com",
+    "phone": "09120000000",
+    "passwordHash": "$2b$10$hlzPK65uq0Gf379DwQmll.mshHPZrY.BuO87PScPPTY4fSCGrwMQO",
+    "role": "admin",
+    "resetToken": null,
+    "resetTokenExpiry": null,
+    "createdAt": "2026-12-21T10:55:49.208Z"
+  },
+  {
+    "id": 3,
+    "name": "Patel Riya",
+    "email": "riya@gmail.com",
+    "phone": "9865483615",
+    "passwordHash": "$2b$10$XnDyu4wn6cIT/e5UH.O6LOFtEz3QWbOyII1QYYp82mVmk01pyGIKO",
+    "role": "user",
+    "resetToken": null,
+    "resetTokenExpiry": null,
+    "createdAt": "2026-12-22T10:36:12.497Z"
+  },
+  {
+    "id": 4,
+    "name": "dhruv",
+    "email": "dhruvcodin3@gmail.com",
+    "phone": "8529637410",
+    "passwordHash": "$2b$10$JS1/4Yr1G7GwZkKDIX7oAOgyxHgJQftK3FQN8Zsip3w4U1/u9Boo.",
+    "role": "user",
+    "authProvider": "local",
+    "emailVerified": false,
+    "otpCode": "487929",
+    "otpExpiry": 1797940370109,
+    "resetToken": null,
+    "resetTokenExpiry": null,
+    "createdAt": "2026-12-22T11:37:50.375Z"
   }
 ]

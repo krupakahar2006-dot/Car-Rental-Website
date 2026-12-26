@@ -16,7 +16,7 @@ export function PDP() {
                     <h2>Car Rental</h2>
 
                     <p>
-                        <Link to="/" className="home-link">Home</Link>
+                        <Link to="/home" className="home-link">Home</Link>
                         <span> › </span>
                         Car Rental
                     </p>

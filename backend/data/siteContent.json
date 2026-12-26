@@ -1,0 +1,47 @@
+{
+  "hero": {
+    "title": "AutoRent; Fast,\nEasy & Affordable",
+    "subtitle": "Car rental service in the shortest possible time!",
+    "primaryCta": "Easy Car Reservation",
+    "secondaryCta": "Contact Us"
+  },
+  "whyChooseUs": {
+    "heading": "Why Choose Us",
+    "subheading": "WHY CHOOSE US",
+    "features": [
+      {
+        "id": 1,
+        "title": "Fair Pricing",
+        "description": "Our goal is to provide the best services at the most affordable price possible."
+      },
+      {
+        "id": 2,
+        "title": "24/7 Support",
+        "description": "Our experts will be answering your questions at any time and place."
+      },
+      {
+        "id": 3,
+        "title": "Delivery on Site",
+        "description": "Car delivery will be at your specified time and location."
+      }
+    ]
+  },
+  "aboutUs": {
+    "heading": "Car rental, made easy",
+    "story": "AutoRent is a car rental service for travelers, families and businesses. Whether you need a car for an important meeting, a family trip or a weekend away, we help you find the right vehicle at a fair price.",
+    "mission": "To give everyone fast, reliable and affordable access to a car, with a simple online booking experience and honest service.",
+    "vision": "To become the most trusted car rental platform in Iran, known for quality vehicles and customer care.",
+    "stats": [
+      { "id": 1, "value": "154+", "label": "Cars available" },
+      { "id": 2, "value": "200+", "label": "Happy customers" },
+      { "id": 3, "value": "12+", "label": "Cities covered" },
+      { "id": 4, "value": "24/7", "label": "Customer support" }
+    ]
+  },
+  "contactInfo": {
+    "phone": "0912-21326545",
+    "email": "autorent@info.com",
+    "address": "Tehran - Shadman St.",
+    "workingHours": "Saturday to Thursday, 8 AM - 8 PM"
+  }
+}

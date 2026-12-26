@@ -39,7 +39,7 @@ export function Services() {
                 <div className="Services-hero-container">
                     <div className="Services-hero-content">
                         <p>
-                            <Link to="/" className="home-link">Home</Link><span> / Services</span>
+                            <Link to="/home" className="home-link">Home</Link><span> / Services</span>
                         </p>
                         <h1>AutoRent<span> Services</span></h1>
                         <h6>From self-drive rentals to chauffeur service and special-occasion cars, find the right option for every journey.</h6>
