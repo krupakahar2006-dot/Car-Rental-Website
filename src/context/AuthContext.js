@@ -95,6 +95,12 @@ export function AuthProvider(props) {
     }
   }
 
+  function updateUserState(nextUser) {
+    if (nextUser) {
+      setUser(nextUser);
+    }
+  }
+
   const value = {
     user,
     loading,
@@ -104,6 +110,7 @@ export function AuthProvider(props) {
     googleSignIn,
     logout,
     refreshSession: verifySession,
+    updateUserState,
     isAdmin: Boolean(user && user.role === 'admin'),
   };
 

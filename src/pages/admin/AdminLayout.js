@@ -70,6 +70,9 @@ export function AdminLayout() {
           <NavLink to="/admin/users" className={navLinkClass} onClick={closeSidebar}>
             Users
           </NavLink>
+          <NavLink to="/admin/profile" className={navLinkClass} onClick={closeSidebar}>
+            My Profile
+          </NavLink>
           <Link to="/home" className="admin-nav-link" onClick={closeSidebar}>
             Back to Website
           </Link>

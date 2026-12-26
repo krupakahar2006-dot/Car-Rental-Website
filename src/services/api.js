@@ -112,6 +112,33 @@ export function getCurrentSession() {
   return request('/auth/me');
 }
 
+export function getProfile() {
+  return request('/auth/profile');
+}
+
+export function updateProfile(profileData) {
+  return request('/auth/profile', {
+    method: 'PUT',
+    body: JSON.stringify(profileData),
+  });
+}
+
+export function changePassword(passwordData) {
+  return request('/auth/change-password', {
+    method: 'PUT',
+    body: JSON.stringify(passwordData),
+  });
+}
+
+export function uploadAvatar(file) {
+  const formData = new FormData();
+  formData.append('image', file);
+  return request('/upload/avatar', {
+    method: 'POST',
+    body: formData,
+  });
+}
+
 export function forgotPassword(email) {
   return request('/auth/forgot-password', {
     method: 'POST',
